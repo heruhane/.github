@@ -1,8 +1,8 @@
 # heruhane/.github
 Public information and code standards for the heruhane org.
 
-- [`CONTRIBUTING.md`](CONTRIBUTING.md): how changes are made through pull requests, and how a heruhane repository adopts that rule.
-- [`STANDARDS.md`](STANDARDS.md): the heruhane software development standards, a set of separate standards for tooling, testing, privacy, security and more, in one document with one version. A repository adopts the ones it chooses.
+- [`STANDARDS.md`](STANDARDS.md): the heruhane software development standards, a set of separate standards for contributing, tooling, testing, privacy, security and more, in one document with one version. A repository adopts the ones it chooses. It is the only document a contributor needs to read.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): a short summary of the contributing standard, which says how changes are made through pull requests.
 - [`SECURITY.md`](SECURITY.md): how to report a vulnerability in a heruhane repository or website.
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): the code of conduct for heruhane's community spaces.
 - [`decisions/`](decisions/): the decisions behind the standards, one file each.

@@ -1,10 +1,10 @@
 # heruhane software development standards
 
-*Version 2026-10-30.4.*
+*Version 2026-11-30.1.*
 
-The heruhane software development standards are a set of separate standards kept in one document, with one version. The [tooling standard](#tooling-standard) names one tool for each job in each language, and one way of running it. The others cover [testing](#testing-standard), [review](#review-standard), [coding agents](#coding-agent-standard), [Japanese language content](#japanese-language-content-standard), [sites](#site-standard), [accessibility](#accessibility-standard), [privacy](#privacy-standard), [security](#security-standard), [licensing](#licensing-standard), [releases](#release-standard), [documentation](#documentation-standard), [services](#service-standard) and [public repositories](#public-repository-standard). A repository adopts the ones it chooses (see [Adopting the standards](#adopting-the-standards)). heruhane is a small Japanese language education organisation, and coding agents do much of its programming, so the rules are written to be followed by people and agents alike.
+The heruhane software development standards are a set of separate standards kept in one document, with one version. The [contributing standard](#contributing-standard) says how a change reaches `main`. The [tooling standard](#tooling-standard) names one tool for each job in each language, and one way of running it. The others cover [testing](#testing-standard), [review](#review-standard), [coding agents](#coding-agent-standard), [Japanese language content](#japanese-language-content-standard), [sites](#site-standard), [accessibility](#accessibility-standard), [privacy](#privacy-standard), [security](#security-standard), [licensing](#licensing-standard), [releases](#release-standard), [documentation](#documentation-standard), [services](#service-standard) and [public repositories](#public-repository-standard). A repository adopts the ones it chooses (see [Adopting the standards](#adopting-the-standards)). heruhane is a small Japanese language education organisation, and coding agents do much of its programming, so the rules are written to be followed by people and agents alike.
 
-How a change reaches `main` is covered by [`CONTRIBUTING.md`](CONTRIBUTING.md). The reasons behind the tool choices and policies are recorded in [`decisions/`](decisions/), one file per decision, so that this document can say only what a repository must do.
+This document is the full text of every standard, so it is the only one a contributor needs to read. [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of the contributing standard and adds no rule of its own. The reasons behind the tool choices and policies are recorded in [`decisions/`](decisions/), one file per decision, so that this document can say only what a repository must do.
 
 Rules are written as plain instructions and are required wherever they apply. "Should" marks a default: depart from it when you have a good reason, and say why in the pull request or commit message. Departing from anything else takes an [exception](#exceptions).
 
@@ -15,7 +15,7 @@ heruhane repositories come in a few kinds: TypeScript or Astro sites and apps, P
 - **The language rows** of the tooling standard's [Core tools](#core-tools) apply to each language a repository contains, apart from Git hooks, where a repository has one tool. A Python-only repository has no Node.js toolchain, and a site with no Python needs uv only to run the standard file checks.
 - **The tooling rules that do not depend on a language** apply to every repository that has the files they cover: Make, a Git hook tool with the standard file checks, Dependabot for GitHub Actions, actionlint for workflows, and the [Supply chain](#supply-chain) and [Development containers](#development-containers) rules. A repository with no code yet adopts these when it gets its first workflow or script.
 - **Writing is never formatted by a tool.** Where a repository's main content is prose, the formatters and the file-fixing hooks are kept off it (see [Rules](#rules)).
-- **The [testing](#testing-standard) and [review](#review-standard) standards** apply to every repository with code, the [coding agent standard](#coding-agent-standard) to every repository an agent works in, and the [privacy](#privacy-standard), [security](#security-standard) and [documentation](#documentation-standard) standards to every repository.
+- **The [testing](#testing-standard) and [review](#review-standard) standards** apply to every repository with code, the [coding agent standard](#coding-agent-standard) to every repository an agent works in, and the [contributing](#contributing-standard), [privacy](#privacy-standard), [security](#security-standard) and [documentation](#documentation-standard) standards to every repository.
 - **The other standards have a condition**, and apply once it is met. Each opens by saying what it is.
 
 ## Adopting the standards
@@ -42,6 +42,29 @@ Every standard here serves the same four principles.
 2. **Wrong Japanese is a serious bug.** A learner cannot tell a mistake from the truth, and may carry it for years.
 3. **Private by default.** The best personal data is data that was never collected. Most projects should collect none.
 4. **Accessible by default.** If a learner can't use it, it doesn't work.
+
+## Contributing standard
+
+This standard says how a change reaches `main`. The reasons are in [DEC-3](decisions/DEC-3.md) and [DEC-26](decisions/DEC-26.md).
+
+- **Every change reaches `main` through a pull request.** Nobody commits directly to `main`. This applies to everyone with write access, to coding agents, and to small changes such as a typo or a version bump. It also applies locally: a commit made on a local `main` has to be moved to a branch before it can be pushed, so make the branch first.
+- **Protect `main`.** Once a repository has recorded its decision to adopt this standard, an organisation owner adds branch protection to its `main` on GitHub, so that a change can reach it only through a pull request. `heruhane/.github` already has this protection.
+- **Keep the rule in a repository's own guide.** GitHub shows the organisation's [`CONTRIBUTING.md`](CONTRIBUTING.md), a short summary of this standard, on any heruhane repository that has no `CONTRIBUTING.md` of its own. A repository that adds its own guide states this standard's first rule in it, links to this standard, and adds its own rules after that.
+
+### Making a change
+
+1. Bring your local `main` up to date with `git switch main` and `git pull --ff-only`. Local `main` should always equal `origin/main`. If `--ff-only` fails, something was committed to it, and that commit belongs on a branch.
+2. Create a branch for the change with `git switch -c <branch-name>`. Name it for what it does, in lowercase words joined by hyphens, such as `extend-tooling-standard`.
+3. Commit to the branch, and run `make check` before pushing in a repository that has one.
+4. Push the branch with `git push -u origin <branch-name>` and open a pull request against `main`.
+5. Merge the pull request once its checks pass, then delete the branch. In a repository that has adopted the [review standard](#review-standard), a software change is reviewed before it is merged.
+
+### Writing a pull request
+
+- **One change per pull request.** Two unrelated changes go in two pull requests, so that each can be reviewed, merged or reverted on its own.
+- **Say what changes and why.** The description is the record of the change. Name the issue or decision it carries out, if there is one.
+- **Do not merge while a check fails.** Fix the failure on the branch and push again. If a check is wrong, fix the check in its own pull request first.
+- **Keep the branch current.** If `main` moves on while the pull request is open, bring the change up to date before merging, so that CI has run on what will actually land.
 
 ## Tooling standard
 
@@ -335,6 +358,7 @@ When the same exception appears in more than one repository, it is a sign that t
 
 ## Version history
 
+- **2026-11-30.1.** Added the [contributing standard](#contributing-standard), which holds the rules that were in `CONTRIBUTING.md` ([DEC-26](decisions/DEC-26.md)). `CONTRIBUTING.md` is now a short summary that links to it, so this document is the only one a contributor needs to read. No rule changed. A repository that adopted `CONTRIBUTING.md` has adopted the contributing standard, and names it with the others when it next records a move to a newer version.
 - **2026-10-30.4.** Added [Development containers](#development-containers) rules to the tooling standard ([DEC-25](decisions/DEC-25.md)), and moved the existing rule about development containers there. The rules cover setup, the base image, runtimes, what goes in the image, features, secrets, `PATH`, building the container in CI and comparing screenshots. A repository that has adopted the tooling standard moves to this version in the usual way, and records an exception for any rule it can't yet meet.
 - **2026-10-30.3.** Made the Git hook tool depend on the language, with Lefthook for TypeScript and pre-commit for Python ([DEC-24](decisions/DEC-24.md)). A repository with both languages uses the tool for the language of its main build, and one with neither uses pre-commit. The standard file checks are the same in both tools. A repository that has adopted the tooling standard moves to this version in the usual way, and one on pre-commit whose main build is TypeScript moves to Lefthook when it does.
 - **2026-10-30.2.** Recorded the decisions behind version 2026-10-30.1, [DEC-4](decisions/DEC-4.md) to [DEC-23](decisions/DEC-23.md), and linked them from the standards. Allowed a tool to join the tooling standard through a decision that records an exception to a criterion, as [DEC-8](decisions/DEC-8.md) does for Starlight, which has no stable release. No other rule changed.
