@@ -18,7 +18,7 @@ codified_in: STANDARDS.md
 
 **Decided.** The document in [`STANDARDS.md`](../STANDARDS.md) is renamed from the heruhane software development standards to the heruhane engineering standards. The file keeps its name, and no rule changes.
 
-"Software development" describes writing and testing software. The standards already reach further than that. The [site standard](../STANDARDS.md#site-standard) and the rule to prefer a library or a static site are about architecture, and the [service standard](../STANDARDS.md#service-standard), with its health checks, backups, runbook and incident reviews, is about keeping a service reliable. "Engineering" names the whole profession: software development, software architecture and site reliability engineering. The broader name also leaves room for later standards in those areas without another rename.
+"Software development" describes writing and testing software. The standards already reach further than that. The [site standard](../STANDARDS.md#site-standard) and the rule to prefer a library or a static site are about architecture, and the [service standard](../STANDARDS.md#service-standard), with its health checks, backups, runbook and incident reviews, is about keeping a service reliable. "Engineering" names the whole profession group: software development, software architecture and site reliability engineering. The broader name also leaves room for later standards in those areas without another rename.
 
 The alternative was to keep the name and treat architecture and reliability as parts of software development. It was rejected because the name would then describe only part of what the document asks of a repository.
 
