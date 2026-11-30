@@ -4,12 +4,12 @@ title: "Every change reaches main through a pull request"
 date: 2026-10-28
 topics: process
 holding: "In heruhane/.github and in every heruhane repository that adopts CONTRIBUTING.md by recording a decision, every change reaches main through a pull request from a branch. Nobody commits directly to main, locally or on GitHub, including coding agents and small changes. Once a repository adopts the rule, its main is protected on GitHub."
-amended_by:
+amended_by: DEC-26
 superseded_by:
 amends:
 supersedes:
 applies:
-codified_in: CONTRIBUTING.md
+codified_in: STANDARDS.md, Contributing standard
 ---
 
 ## 3. Every change reaches main through a pull request
