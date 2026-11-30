@@ -1,6 +1,6 @@
 # Contributing to heruhane repositories
 
-This page is a short summary of the [contributing standard](STANDARDS.md#contributing-standard), which is part of the [heruhane software development standards](STANDARDS.md). `STANDARDS.md` has the full rules, and it is the only document you need to read. GitHub shows this page on any heruhane repository that has no `CONTRIBUTING.md` of its own.
+This page is a short summary of the [contributing standard](STANDARDS.md#contributing-standard), which is part of the [heruhane engineering standards](STANDARDS.md). `STANDARDS.md` has the full rules, and it is the only document you need to read. GitHub shows this page on any heruhane repository that has no `CONTRIBUTING.md` of its own.
 
 In `heruhane/.github`, and in every repository that has adopted the contributing standard:
 
