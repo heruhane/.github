@@ -8,11 +8,11 @@ The [contributing standard](#contributing-standard) says how a change reaches `m
 
 heruhane is a small Japanese language education organisation, and coding agents do much of its programming. So the rules are written to be followed by both people and agents.
 
-This document is the full text of every standard, so it is the only one a contributor needs to read. [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of the contributing standard, and [`SECURITY.md`](SECURITY.md) is a short summary of the security standard. Neither adds a rule of its own. The reasons for the tool choices and policies are in [`decisions/`](decisions/), one file per decision. This lets the document say only what a repository must do.
+This document is the full text of every standard, so it is the only one a contributor needs to read. [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of the contributing standard. [`SECURITY.md`](SECURITY.md) repeats the security standard's policy for reporting a vulnerability, for the person reporting. Neither adds a rule of its own. The reasons for the tool choices and policies are in [`decisions/`](decisions/), one file per decision. This lets the document say only what a repository must do.
 
 Rules are written as plain instructions and are required wherever they apply. "Should" marks a default. When you have a good reason not to follow a default, say why in the pull request or commit message. Not following any other rule takes an [exception](#exceptions).
 
-Each rule in a standard has a code, such as `HST-SEC-1`. [Rule codes](#rule-codes) says how the codes work.
+Each rule in a list has a code, such as `HST-SEC-1`. [Rule codes](#rule-codes) says how the codes work, and what has no code.
 
 Each standard ends with a "Checked by" line. It says what checks the standard's rules: a tool, a reviewer or another person it names. The line covers the whole standard, including its subsections, and adds no rule of its own. Where it says that nothing checks a rule, the rule depends on whoever is doing the work.
 
@@ -41,7 +41,7 @@ To adopt standards, a repository records a decision. The decision names the stan
 
 To adopt another standard, a repository records a new decision.
 
-To move to a newer version, a repository reads the [Version history](#version-history) for the changes since its current version. It then records the move in a new decision, together with anything it has not yet done. A repository does not have to adopt a new version on the day it is published, but it checks for one at least once a quarter.
+To move to a newer version, a repository reads the [Version history](#version-history) for the changes since its current version. Where an entry names the code of a rule that changed, the repository reads again any exception it has to that rule, and keeps, changes or ends it. It then records the move in a new decision, together with anything it has not yet done. A repository does not have to adopt a new version on the day it is published, but it checks for one at least once a quarter.
 
 A decision can be kept in whatever form the repository already uses for its decisions, such as a file in a `docs/decisions/` folder. Each one gives at least:
 
@@ -56,10 +56,14 @@ Changes to the standards are made by pull request to this document. Each merged 
 The pull request:
 
 - updates the version line;
-- adds an entry to the version history;
+- adds an entry to the version history, which names the code of each rule it adds, changes or retires;
 - adds a decision to `decisions/` when it chooses or replaces a tool or sets a policy;
 - when it adds a rule, says what will check the rule, and whether any repository already follows it;
-- when it adds, moves or removes a rule, follows [Rule codes](#rule-codes).
+- when it adds, moves or removes a rule, follows [Rule codes](#rule-codes);
+- writes its changes in plain English, with most sentences no longer than 25 words ([DEC-29](decisions/DEC-29.md));
+- keeps this document within 64 KiB, which is 65,536 bytes ([DEC-32](decisions/DEC-32.md)).
+
+A pull request that would take the document over that size cuts words. It may also move out text that a repository does not need in order to follow its standards, as the version history was moved. It never removes a rule only to make room. The limit is raised only by a decision, and then to 128 KiB.
 
 A decision in `decisions/` is a file named `DEC-N.md`, numbered in order, in the same form as [DEC-1](decisions/DEC-1.md). It is never rewritten afterwards. A later decision that changes an earlier one names it in `amends` or `supersedes`, and the earlier file gains the matching `amended_by` or `superseded_by`.
 
@@ -80,7 +84,7 @@ This standard says how a change reaches `main`. The reasons are in [DEC-3](decis
 
 - `HST-CON-1` **Every change reaches `main` through a pull request.** Nobody commits directly to `main`. This applies to everyone with write access, to coding agents, and to small changes such as a typo or a version bump. It also applies on your own machine. A commit made on a local `main` has to be moved to a branch before it can be pushed, so make the branch first.
 - `HST-CON-2` **Protect `main`.** Once a repository has recorded its decision to adopt this standard, an organisation owner adds branch protection to its `main` on GitHub. A change can then reach `main` only through a pull request. `heruhane/.github` already has this protection.
-- `HST-CON-3` **Keep the rule in a repository's own guide.** The organisation's [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of this standard. GitHub shows it on any heruhane repository that has no `CONTRIBUTING.md` of its own. A repository that adds its own guide states this standard's first rule in it, links to this standard, and adds its own rules after that.
+- `HST-CON-3` **Keep the rule in a repository's own guide.** The organisation's [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of this standard. GitHub shows it on any heruhane repository that has no `CONTRIBUTING.md` of its own. A repository that adds its own guide states the rule `HST-CON-1` in it, links to this standard, and adds its own rules after that.
 
 ### Making a change
 
@@ -118,17 +122,17 @@ A tool joins the tooling standard only when it meets all six criteria. The only 
 
 ### Running tools
 
-1. `HST-TLG-7` **Reproducible.** A given commit gives the same results on any machine, for any person or coding agent. This is because every tool and runtime has exactly one version pin: one place that sets its version.
+1. **Reproducible.** A given commit gives the same results on any machine, for any person or coding agent. This is because every tool and runtime has exactly one version pin: one place that sets its version.
    - A tool's pin is in a lockfile wherever one can hold it.
    - A runtime's pin is in its version file, `.python-version` or `.node-version`.
    - A tool that can't be pinned in a lockfile still has exactly one pin, and the repository's documentation says where. Such tools are uv, pnpm, Make, a hook fetched from another repository, a GitHub Action, a container base image, and pre-commit or the standard file checks when they are run through `uvx` in a repository with no Python.
-2. `HST-TLG-8` **Each check runs at the earliest stage its cost allows.** Fast checks run before each commit, and slower ones in CI. Checks whose result can change without any change to the code, such as vulnerability audits, run on a schedule.
-3. `HST-TLG-9` **Strict, with exceptions written where they apply.** Checks are configured strictly. A finding is suppressed on its own line, with the reason. If a check is made less strict for the whole repository, that is recorded as a decision.
-4. `HST-TLG-10` **One way to run everything.** Every check is a `make` target. People, coding agents and CI all run the same targets, so none of them does something the others can't repeat.
-5. `HST-TLG-11` **Tools never rewrite authored content.** Prose belongs to its authors. Formatters and fixers work on code and configuration, never on writing.
-6. `HST-TLG-12` **Nothing new is trusted by default.** New releases wait before they are installed. Workflows get only the permissions they need. Every dependency is pinned exactly, by a lockfile or, where none can hold it, by its one pin.
-7. `HST-TLG-13` **Decisions are written down.** Adopting a standard, every exception, and every change to the standards are recorded where they can be found later, with their reasons.
-8. `HST-TLG-14` **Enforced wherever possible.** A rule that nothing checks slowly stops being followed. So when CI can check a rule, it does.
+2. **Each check runs at the earliest stage its cost allows.** Fast checks run before each commit, and slower ones in CI. Checks whose result can change without any change to the code, such as vulnerability audits, run on a schedule.
+3. **Strict, with exceptions written where they apply.** Checks are configured strictly. A finding is suppressed on its own line, with the reason. If a check is made less strict for the whole repository, that is recorded as a decision.
+4. **One way to run everything.** Every check is a `make` target. People, coding agents and CI all run the same targets, so none of them does something the others can't repeat.
+5. **Tools never rewrite authored content.** Prose belongs to its authors. Formatters and fixers work on code and configuration, never on writing.
+6. **Nothing new is trusted by default.** New releases wait before they are installed. Workflows get only the permissions they need. Every dependency is pinned exactly, by a lockfile or, where none can hold it, by its one pin.
+7. **Decisions are written down.** Adopting a standard, every exception, and every change to the standards are recorded where they can be found later, with their reasons.
+8. **Enforced wherever possible.** A rule that nothing checks slowly stops being followed. So when CI can check a rule, it does.
 
 ### Core tools
 
@@ -163,62 +167,62 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 
 #### Installing and pinning
 
-- `HST-TLG-15` **Install through the lockfiles.** Development tools are declared as development dependencies: `devDependencies` in `package.json`, and the `dev` group in `pyproject.toml`. They are run with `pnpm exec` and `uv run --locked`. `make setup` installs them with `pnpm install --frozen-lockfile` and `uv sync --locked`. Don't install a tool globally, through `npx`, or through `uvx` without a version.
-- `HST-TLG-16` **Keep every copy of a runtime version in step.** `.python-version` and `.node-version` are the pins. Every other copy of a version either reads its pin, or is checked against it by a test or a step of `make check`. The copies then can't become different without anyone noticing. The copies are in these places:
+- `HST-TLG-7` **Install through the lockfiles.** Development tools are declared as development dependencies: `devDependencies` in `package.json`, and the `dev` group in `pyproject.toml`. They are run with `pnpm exec` and `uv run --locked`. `make setup` installs them with `pnpm install --frozen-lockfile` and `uv sync --locked`. Don't install a tool globally, through `npx`, or through `uvx` without a version.
+- `HST-TLG-8` **Keep every copy of a runtime version in step.** `.python-version` and `.node-version` are the pins. Every other copy of a version either reads its pin, or is checked against it by a test or a step of `make check`. The copies then can't become different without anyone noticing. The copies are in these places:
   - Python's version is in `.python-version`, `requires-python`, Ruff's `target-version` and Pyrefly's `python-version`.
   - Node.js's version is in `.node-version`, in `engines` or `devEngines.runtime` in `package.json`, and often in a container image and a CI step.
-- `HST-TLG-17` **Stay on current runtimes.** Move to each new stable release of Python and each new Active LTS release of Node.js within six months of its release, once the repository's dependencies support it. Write TypeScript as ES modules.
-- `HST-TLG-18` **Turn off tools' telemetry.** Export `ASTRO_TELEMETRY_DISABLED=1` and `WRANGLER_SEND_METRICS=false` from the `Makefile`, which every check runs through. Do the same for any other tool that reports usage.
+- `HST-TLG-9` **Stay on current runtimes.** Move to each new stable release of Python and each new Active LTS release of Node.js within six months of its release, once the repository's dependencies support it. Write TypeScript as ES modules.
+- `HST-TLG-10` **Turn off tools' telemetry.** Export `ASTRO_TELEMETRY_DISABLED=1` and `WRANGLER_SEND_METRICS=false` from the `Makefile`, which every check runs through. Do the same for any other tool that reports usage.
 
 #### Checking
 
-- `HST-TLG-19` **Run checks strictly and keep them clean.** Pyrefly runs with `preset = "strict"` in `[tool.pyrefly]`, and TypeScript in the strictest preset the framework provides, such as Astro's `strictest`. Both stay at zero errors. Suppress a finding explicitly, on the line, with a reason, rather than making the configuration less strict.
-- `HST-TLG-20` **Spell out rule sets.** List Ruff's rules in `select` and the type checker's settings explicitly, instead of relying on defaults. Otherwise, a default that changes in a new release changes what the checks report, and nobody chose that. Select at least `E`, `W`, `F`, `I`, `UP`, `B`, `SIM`, `RUF` and `S`, with `S101` allowed in tests. Use typescript-eslint's type-aware configurations, `strictTypeChecked` and `stylisticTypeChecked`.
-- `HST-TLG-21` **Share settings.** Ruff and Prettier both wrap code at 100 columns. Python tools keep their settings in `pyproject.toml`, unless a tool cannot read it.
-- `HST-TLG-22` **Keep the formatters off prose and generated content.** Each repository lists in its formatter configuration anything a formatter must never touch, such as Markdown and MDX prose, manuscripts, generated files and lockfiles. Hand-aligned data tables in Python may be wrapped in `# fmt: off` and `# fmt: on`. When a formatter is first adopted, list the one large reformatting commit in `.git-blame-ignore-revs`.
-- `HST-TLG-23` **Keep the file-fixing hooks off prose too.** `trailing-whitespace` removes the two trailing spaces that make a line break in Markdown. Both it and `end-of-file-fixer` rewrite files in place. In any repository whose prose or generated files they could change, limit them to code, with `files:` or `exclude:` in pre-commit and `glob:` or `exclude:` in Lefthook. In Lefthook, also give them `file_types: text`, because unlike pre-commit it does not skip binary files by itself.
-- `HST-TLG-24` **Measure branch coverage and set a floor.** Turn on branch coverage in both languages, and set a floor: a minimum that the tests fail below. Each repository chooses its own floor, raises it as coverage grows, and lowers it only by recording a decision. Use coverage to find untested code, not as a score.
+- `HST-TLG-11` **Run checks strictly and keep them clean.** Pyrefly runs with `preset = "strict"` in `[tool.pyrefly]`, and TypeScript in the strictest preset the framework provides, such as Astro's `strictest`. Both stay at zero errors. Suppress a finding explicitly, on the line, with a reason, rather than making the configuration less strict.
+- `HST-TLG-12` **Spell out rule sets.** List Ruff's rules in `select` and the type checker's settings explicitly, instead of relying on defaults. Otherwise, a default that changes in a new release changes what the checks report, and nobody chose that. Select at least `E`, `W`, `F`, `I`, `UP`, `B`, `SIM`, `RUF` and `S`, with `S101` allowed in tests. Use typescript-eslint's type-aware configurations, `strictTypeChecked` and `stylisticTypeChecked`.
+- `HST-TLG-13` **Share settings.** Ruff and Prettier both wrap code at 100 columns. Python tools keep their settings in `pyproject.toml`, unless a tool cannot read it.
+- `HST-TLG-14` **Keep the formatters off prose and generated content.** Each repository lists in its formatter configuration anything a formatter must never touch, such as Markdown and MDX prose, manuscripts, generated files and lockfiles. Hand-aligned data tables in Python may be wrapped in `# fmt: off` and `# fmt: on`. When a formatter is first adopted, list the one large reformatting commit in `.git-blame-ignore-revs`.
+- `HST-TLG-15` **Keep the file-fixing hooks off prose too.** `trailing-whitespace` removes the two trailing spaces that make a line break in Markdown. Both it and `end-of-file-fixer` rewrite files in place. In any repository whose prose or generated files they could change, limit them to code, with `files:` or `exclude:` in pre-commit and `glob:` or `exclude:` in Lefthook. In Lefthook, also give them `file_types: text`, because unlike pre-commit it does not skip binary files by itself.
+- `HST-TLG-16` **Measure branch coverage and set a floor.** Turn on branch coverage in both languages, and set a floor: a minimum that the tests fail below. Each repository chooses its own floor, raises it as coverage grows, and lowers it only by recording a decision. Use coverage to find untested code, not as a score.
 
 #### Running
 
-- `HST-TLG-25` **Give every check a `make` target.** At minimum: `make setup`, `make lint`, `make format`, `make typecheck`, `make test` and `make check`. `make check` runs everything CI runs on each push. `make help` lists them all.
-- `HST-TLG-26` **Run only local hooks, plus the standard file checks.** Every lint, format, type-check and test hook calls a `make` target, `uv run --locked` or `pnpm exec`, so it uses the lockfile versions. The standard file checks come from `pre-commit-hooks` in both tools. They are: valid JSON, YAML and TOML, merge-conflict markers, large files, private keys, trailing whitespace and final newlines.
+- `HST-TLG-17` **Give every check a `make` target.** At minimum: `make setup`, `make lint`, `make format`, `make typecheck`, `make test` and `make check`. `make check` runs everything CI runs on each push. `make help` lists them all.
+- `HST-TLG-18` **Run only local hooks, plus the standard file checks.** Every lint, format, type-check and test hook calls a `make` target, `uv run --locked` or `pnpm exec`, so it uses the lockfile versions. The standard file checks come from `pre-commit-hooks` in both tools. They are: valid JSON, YAML and TOML, merge-conflict markers, large files, private keys, trailing whitespace and final newlines.
   - In pre-commit, each lint, format, type-check and test hook is a `repo: local` hook with `language: system` in `.pre-commit-config.yaml`. `pre-commit/pre-commit-hooks` is the one fetched repository allowed, pinned by its `rev:`.
   - In Lefthook, each of those hooks is a job with `run:` in `lefthook.yml`, with no `remotes`. For the standard file checks, jobs run the commands of the `pre-commit-hooks` package. Where the repository has Python, they run through `uv run --locked`, with the package in its `dev` group. Otherwise they run through `uvx --from pre-commit-hooks==<version>`, with that command in one entry under `templates:`, so that the version has one pin.
-- `HST-TLG-27` **Put fast checks at commit time.** The commit stage runs at least the formatters (in check mode), the linters and the type checkers. A repository may run more there, including its tests. A repository that runs its tests at push time instead records that as a decision.
-- `HST-TLG-28` **Let CI make the final call.** CI runs every part of `make check` on every push and pull request, as separate steps or jobs so that one failure doesn't hide another. It also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
-- `HST-TLG-29` **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code.
+- `HST-TLG-19` **Put fast checks at commit time.** The commit stage runs at least the formatters (in check mode), the linters and the type checkers. A repository may run more there, including its tests. A repository that runs its tests at push time instead records that as a decision.
+- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push and pull request, as separate steps or jobs so that one failure doesn't hide another. It also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
+- `HST-TLG-21` **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code.
   - A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory.
   - If the wait before a new release is installed (see [Supply chain](#supply-chain)) would delay a fix beyond the week, exempt that one version from the wait, by its name and version, in `minimumReleaseAgeExclude`.
   - An advisory that has to be ignored is ignored by its ID, with the reason and a date to look at it again written next to it.
 
 #### Supply chain
 
-- `HST-TLG-30` **Pin GitHub Actions to a full commit SHA**, with the version in a comment after it, as in `uses: actions/checkout@<sha> # vX.Y.Z`. A tag can be moved to different code, but a SHA cannot. Dependabot updates the SHA and the comment together.
-- `HST-TLG-31` **Give workflows only the permissions they need.** Set `permissions: contents: read` at the top of every workflow, and grant more to a single job only when it needs it. Check out with `persist-credentials: false` unless a later step pushes.
-- `HST-TLG-32` **Lint the CI workflows.** actionlint checks `.github/workflows/` in the commit stage and in CI. Pin it in `uv.lock` through the `actionlint-py` wheel, once that wheel has been checked like any other new dependency.
-- `HST-TLG-33` **Wait before installing a new release.** In `pnpm-workspace.yaml`, set `minimumReleaseAge` explicitly (1440 minutes, one day, or longer), so that a release that is hijacked and then withdrawn is never installed. Also set `trustPolicy: no-downgrade`, so that a version published with weaker provenance than an earlier one is refused. Give Dependabot a `cooldown` at least as long, so that it doesn't propose a version pnpm will refuse. The only release exempted from the wait is a fix that "Audit on a schedule" allows.
-- `HST-TLG-34` **Allow install scripts by name.** pnpm runs only the install scripts listed in `pnpm-workspace.yaml`.
-- `HST-TLG-35` **Update at least monthly, and review every update.** Dependabot covers every ecosystem the repository uses, including GitHub Actions, any development container images and any Dockerfiles. Every update is reviewed and merged only once CI passes. An upgrade that changes what a linter or type checker reports is reviewed like any other change.
-- `HST-TLG-36` **Add a dependency only when it is maintained, widely used and openly licensed**, judged as in [Choosing a tool](#choosing-a-tool). Say in the pull request what it is for. Don't add one for something the platform or a few lines of code already does.
+- `HST-TLG-22` **Pin GitHub Actions to a full commit SHA**, with the version in a comment after it, as in `uses: actions/checkout@<sha> # vX.Y.Z`. A tag can be moved to different code, but a SHA cannot. Dependabot updates the SHA and the comment together.
+- `HST-TLG-23` **Give workflows only the permissions they need.** Set `permissions: contents: read` at the top of every workflow, and grant more to a single job only when it needs it. Check out with `persist-credentials: false` unless a later step pushes.
+- `HST-TLG-24` **Lint the CI workflows.** actionlint checks `.github/workflows/` in the commit stage and in CI. Pin it in `uv.lock` through the `actionlint-py` wheel, once that wheel has been checked like any other new dependency.
+- `HST-TLG-25` **Wait before installing a new release.** In `pnpm-workspace.yaml`, set `minimumReleaseAge` explicitly (1440 minutes, one day, or longer), so that a release that is hijacked and then withdrawn is never installed. Also set `trustPolicy: no-downgrade`, so that a version published with weaker provenance than an earlier one is refused. Give Dependabot a `cooldown` at least as long, so that it doesn't propose a version pnpm will refuse. The only release exempted from the wait is a fix that `HST-TLG-21` allows.
+- `HST-TLG-26` **Allow install scripts by name.** pnpm runs only the install scripts listed in `pnpm-workspace.yaml`.
+- `HST-TLG-27` **Update at least monthly, and review every update.** Dependabot covers every ecosystem the repository uses, including GitHub Actions, any development container images and any Dockerfiles. Every update is reviewed and merged only once CI passes. An upgrade that changes what a linter or type checker reports is reviewed like any other change.
+- `HST-TLG-28` **Add a dependency only when it is maintained, widely used and openly licensed**, judged as in [Choosing a tool](#choosing-a-tool). Say in the pull request what it is for. Don't add one for something the platform or a few lines of code already does.
 
 #### Development containers
 
 A repository with code should have a development container in `.devcontainer/`, so that a new contributor can run the tests within ten minutes of cloning. The project also works without it on Linux, macOS and Windows through WSL. These rules say how to set one up, and each repository decides what it contains. The reasons are in [DEC-25](decisions/DEC-25.md).
 
-- `HST-TLG-37` **Set it up with `make setup`**, so that a container, a contributor's machine and CI install the same tools the same way. `postCreateCommand` runs it, directly or through a script, and installs the Git hooks. It can be run again safely, and needs no manual step apart from providing optional secrets. `make check` then passes.
-- `HST-TLG-38` **Build from a Dockerfile**, rather than naming an `image` in `devcontainer.json`, because Dependabot's `docker` updates read Dockerfiles and not `devcontainer.json`.
-- `HST-TLG-39` **Pin the base image to an exact version.** The base image should be `mcr.microsoft.com/devcontainers/base` on the current Debian stable release, because it has no language runtime to pin a second time. Name the exact version in its tag, as in `<version>-trixie`, so that the image changes only through a reviewed update.
-- `HST-TLG-40` **Let the project's own tools install the runtimes.** uv installs Python from `.python-version`. pnpm installs Node.js through `devEngines.runtime`, checked against `.node-version`. A language image, a development container feature or a version manager should not install them as well, because each adds a second pin. A repository that needs a runtime while the image builds keeps that copy the same as the pin.
-- `HST-TLG-41` **Put in the image only what `make setup` can't install:** the tools needed before it can run, such as Make, uv and pnpm; the tools the repository uses that aren't project dependencies, such as the GitHub CLI; and the system packages its checks need. A version in the image that repeats a pin elsewhere is checked against that pin. Write versions where Dependabot can see them, such as a named build stage for an image that a tool is copied from. Verify anything downloaded directly against a checksum recorded in the Dockerfile.
-- `HST-TLG-42` **Treat the Debian release as the pin for system packages.** A package installed with `apt-get`, including Make, takes its version from the release the base image names, so it needs no pin of its own.
-- `HST-TLG-43` **Lock any development container features.** Prefer the Dockerfile. A repository that does use a feature commits `devcontainer-lock.json` and adds Dependabot's `devcontainers` updates.
-- `HST-TLG-44` **Make it open on any contributor's machine.** Don't require a host path, or a file on the host that a new contributor won't have. It should work on both x86-64 and ARM64. A repository that needs something from the host records an exception.
-- `HST-TLG-45` **Keep host and container builds apart.** `.venv` and `node_modules` should be in named volumes, so that a build for one operating system doesn't overwrite a build for the other. Docker creates a new volume owned by root, so the setup script takes ownership of it.
-- `HST-TLG-46` **Keep secrets out of the image and out of Git.** Commit a `.env.example` that names each secret, keep `.env` ignored by Git, and pass the values in when the container starts. The container opens without them, and only the steps that need a secret fail. Give each token the least access that works, because everything running in the container can read it, including coding agents.
-- `HST-TLG-47` **Put the project's tools first on `PATH` in every shell.** Set `PATH` and `VIRTUAL_ENV` in `remoteEnv`, where `${containerEnv:PATH}` is expanded. Check both an editor terminal and a login shell, which is what many coding agents use.
-- `HST-TLG-48` **Build it in CI when it changes.** Whenever `.devcontainer/` changes, a workflow should build the container and run `make check` inside it. An update that breaks the container is then found before it is merged.
-- `HST-TLG-49` **Compare screenshots only in the container**, in a repository that compares them, because fonts and rendering differ between systems. Install the fonts explicitly. Have the container set an environment variable that turns the comparisons on. Record the baselines again whenever the base image or the fonts change.
+- `HST-TLG-29` **Set it up with `make setup`**, so that a container, a contributor's machine and CI install the same tools the same way. `postCreateCommand` runs it, directly or through a script, and installs the Git hooks. It can be run again safely, and needs no manual step apart from providing optional secrets. `make check` then passes.
+- `HST-TLG-30` **Build from a Dockerfile**, rather than naming an `image` in `devcontainer.json`, because Dependabot's `docker` updates read Dockerfiles and not `devcontainer.json`.
+- `HST-TLG-31` **Pin the base image to an exact version.** The base image should be `mcr.microsoft.com/devcontainers/base` on the current Debian stable release, because it has no language runtime to pin a second time. Name the exact version in its tag, as in `<version>-trixie`, so that the image changes only through a reviewed update.
+- `HST-TLG-32` **Let the project's own tools install the runtimes.** uv installs Python from `.python-version`. pnpm installs Node.js through `devEngines.runtime`, checked against `.node-version`. A language image, a development container feature or a version manager should not install them as well, because each adds a second pin. A repository that needs a runtime while the image builds keeps that copy the same as the pin.
+- `HST-TLG-33` **Put in the image only what `make setup` can't install:** the tools needed before it can run, such as Make, uv and pnpm; the tools the repository uses that aren't project dependencies, such as the GitHub CLI; and the system packages its checks need. A version in the image that repeats a pin elsewhere is checked against that pin. Write versions where Dependabot can see them, such as a named build stage for an image that a tool is copied from. Verify anything downloaded directly against a checksum recorded in the Dockerfile.
+- `HST-TLG-34` **Treat the Debian release as the pin for system packages.** A package installed with `apt-get`, including Make, takes its version from the release the base image names, so it needs no pin of its own.
+- `HST-TLG-35` **Lock any development container features.** Prefer the Dockerfile. A repository that does use a feature commits `devcontainer-lock.json` and adds Dependabot's `devcontainers` updates.
+- `HST-TLG-36` **Make it open on any contributor's machine.** Don't require a host path, or a file on the host that a new contributor won't have. It should work on both x86-64 and ARM64. A repository that needs something from the host records an exception.
+- `HST-TLG-37` **Keep host and container builds apart.** `.venv` and `node_modules` should be in named volumes, so that a build for one operating system doesn't overwrite a build for the other. Docker creates a new volume owned by root, so the setup script takes ownership of it.
+- `HST-TLG-38` **Keep secrets out of the image and out of Git.** Commit a `.env.example` that names each secret, keep `.env` ignored by Git, and pass the values in when the container starts. The container opens without them, and only the steps that need a secret fail. Give each token the least access that works, because everything running in the container can read it, including coding agents.
+- `HST-TLG-39` **Put the project's tools first on `PATH` in every shell.** Set `PATH` and `VIRTUAL_ENV` in `remoteEnv`, where `${containerEnv:PATH}` is expanded. Check both an editor terminal and a login shell, which is what many coding agents use.
+- `HST-TLG-40` **Build it in CI when it changes.** Whenever `.devcontainer/` changes, a workflow should build the container and run `make check` inside it. An update that breaks the container is then found before it is merged.
+- `HST-TLG-41` **Compare screenshots only in the container**, in a repository that compares them, because fonts and rendering differ between systems. Install the fonts explicitly. Have the container set an environment variable that turns the comparisons on. Record the baselines again whenever the base image or the fonts change.
 
 ### Conditional tools
 
@@ -317,7 +321,7 @@ The reasons are in [DEC-13](decisions/DEC-13.md) and [DEC-28](decisions/DEC-28.m
 
 These rules apply to any repository that shows, teaches or processes Japanese. The reasons are in [DEC-14](decisions/DEC-14.md) and [DEC-28](decisions/DEC-28.md).
 
-- `HST-JPN-1` **Have a native speaker check the Japanese that learners read.** No automated check can tell a natural sentence from one nobody would say. A project names who has the final decision on its language content, and records what has been checked. Content is not finished until it has been checked, and only a speaker's own judgement marks it as checked. "Say when an AI model wrote the Japanese", below, covers text that can't be checked first.
+- `HST-JPN-1` **Have a native speaker check the Japanese that learners read.** No automated check can tell a natural sentence from one nobody would say. A project names who has the final decision on its language content, and records what has been checked. Content is not finished until it has been checked, and only a speaker's own judgement marks it as checked. `HST-JPN-7` covers text that can't be checked first.
 - `HST-JPN-2` **Keep known answers for anything that scores, marks or explains Japanese.** A fixture set of questions and answers, checked by a language expert, runs in the tests. A fixture changes only with that expert's agreement.
 - `HST-JPN-3` **Mark the language.** Put `lang="ja"` on every stretch of Japanese text in a page whose language is something else. Otherwise, a screen reader may use the wrong voice, and a browser may draw the text with Chinese forms of the characters. Do this in the build where possible, and check it with a browser test.
 - `HST-JPN-4` **Use real text.** Japanese is text, never an image of text. Furigana placed above the line uses `<ruby>`, `<rt>` and `<rp>` rather than positioned elements. The text then reflows, and can be searched, copied and read aloud.
@@ -325,7 +329,7 @@ These rules apply to any repository that shows, teaches or processes Japanese. T
 - `HST-JPN-6` **Compare and count deliberately.** が can be one code point or two, so normalise to NFC before comparing, searching or counting, without rewriting the stored text. Count characters with `Intl.Segmenter` rather than `.length`, which counts 𠮷 as two. Japanese has no spaces between words, so splitting on whitespace does not find them.
 - `HST-JPN-7` **Say when an AI model wrote the Japanese.** This rule covers Japanese that an AI model writes when the learner asks for it, which a native speaker can't check before the learner reads it.
   - Before a feature shows such text, the repository records a decision, with a review date no more than a year away.
-  - The decision is not an exception to the first rule of this standard, which still covers all other Japanese.
+  - The decision is not an exception to `HST-JPN-1`, which still covers all other Japanese.
   - The decision says how a native speaker checks a sample of the text afterwards.
   - Wherever the learner's request leaves their device, the decision includes a privacy review, which confirms that learner data does not train an AI model (see the [privacy standard](#privacy-standard)).
   - The feature tells the learner that an AI model wrote the text, and gives a way to report a mistake.
@@ -390,7 +394,7 @@ The reasons are in [DEC-18](decisions/DEC-18.md).
 
 ### Reporting a vulnerability
 
-This is heruhane's policy for reports from outside. It covers heruhane's repositories and websites. The reasons are in [DEC-31](decisions/DEC-31.md).
+This is heruhane's policy for reports from outside. It covers heruhane's repositories and websites. [`SECURITY.md`](SECURITY.md) repeats it for the person reporting, so a change to one is made in both. If they differ, this standard is right. The reasons are in [DEC-31](decisions/DEC-31.md).
 
 - **Report a vulnerability privately**, not in a public issue, discussion or pull request.
 - **Use [private vulnerability reporting](https://github.com/heruhane/.github/security/advisories/new) on `heruhane/.github`**, even if the problem is in another heruhane repository or on a heruhane website.
@@ -477,7 +481,7 @@ Before a repository becomes public:
 
 A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception.
 
-The decision says where the repository differs. It names the tool, or cites the rule by its code, as in `HST-WEB-1` (see [Rule codes](#rule-codes)). Something with no code is cited by its standard and its section, as in: tooling standard, "Development containers", first paragraph. An exception recorded before version 2026-12-01.2 stays valid as it was written.
+The decision says where the repository differs. It names the tool, or cites the rule by its code, as in `HST-WEB-1` (see [Rule codes](#rule-codes)). Where the rule has several parts, the decision says which part. Something with no code is cited by its standard and its section, as in: tooling standard, "Development containers", first paragraph. An exception recorded before version 2026-12-01.2 stays valid as it was written.
 
 The decision also says why, and when the exception ends:
 
@@ -488,7 +492,7 @@ When the same exception appears in more than one repository, it is a sign that t
 
 ## Rule codes
 
-Each rule in a standard has a code, so that it can be cited briefly and exactly. A code has three parts, as in `HST-SEC-1`: `HST` for the heruhane standards, three letters for the standard, and a number. The reasons are in [DEC-30](decisions/DEC-30.md).
+Each rule that is an item in a list in a standard has a code, so that it can be cited briefly and exactly. A code has three parts, as in `HST-SEC-1`: `HST` for the heruhane standards, three letters for the standard, and a number. The reasons are in [DEC-30](decisions/DEC-30.md).
 
 | Standard | Code |
 |---|---|
@@ -510,11 +514,18 @@ Each rule in a standard has a code, so that it can be cited briefly and exactly.
 
 - **A code is given once.** It is never given to another rule, and rules are never renumbered.
 - **A new rule takes the next unused number in its standard**, wherever it is placed. So the numbers are not always in reading order.
-- **A rule keeps its code when it changes.** This covers a change to its wording and a change to what it asks. The version history records the change, and a decision that cites a code also names the version of this document it follows.
+- **A rule keeps its code when it changes.** This covers a change to its wording and a change to what it asks. The version history entry for the change names the code. A repository with an exception to that rule then reads the exception again when it moves to the new version (see [Adopting the standards](#adopting-the-standards)).
+- **A rule that changes too much is replaced.** If an exception to the old rule could not sensibly apply to the new one, the old code is retired and the new rule takes a new code.
 - **A rule that moves to another standard gets a new code there.** Its old code is retired.
+- **When a rule is split, one part keeps the code**, and each other part takes a new one. When two rules are joined, the result keeps one of the codes and the other is retired.
 - **A removed rule's code is retired.** When a whole standard is removed, its three letters are retired too.
-- **The tooling standard has one run of numbers**, which covers its criteria for choosing a tool, its principles for running tools and its rules.
-- **Some things have no code.** They are the tools in the tables, the opening paragraphs of a standard or section, the policy for reporting a vulnerability, and everything outside the fifteen standards. [Exceptions](#exceptions) says how to cite them.
+- **The tooling standard has one run of numbers**, which covers its criteria for choosing a tool and its rules.
+- **Some things have no code.** [Exceptions](#exceptions) says how to cite them. They are:
+  - the tools in the tables, which an exception names;
+  - the tooling standard's principles for running tools, because its rules apply them, and an exception cites the rule where there is one;
+  - a requirement that is in a paragraph and not in a list, such as the opening paragraph of a standard or section;
+  - the policy for reporting a vulnerability, which is not a rule for a repository;
+  - everything outside the fifteen standards.
 
 ### Retired codes
 
@@ -522,14 +533,4 @@ No code has been retired yet. When one is, this list gives the code, the version
 
 ## Version history
 
-- **2026-12-01.2.** Rewrote the document in plain English, for a reader at CEFR level C1 ([DEC-29](decisions/DEC-29.md)). No rule, tool or number changed. The headings and the words in bold that begin each rule are also unchanged, so links still work. Earlier entries in this history are left as they were written. Gave each rule in a standard a code, such as `HST-SEC-1`, and added [Rule codes](#rule-codes), which says how codes are given, kept and retired ([DEC-30](decisions/DEC-30.md)). An exception now cites a rule by its code, and earlier exceptions stay valid as written. Moved the policy for reporting a vulnerability from `SECURITY.md` into the [security standard](#security-standard), so that `SECURITY.md` is a short summary that links to it ([DEC-31](decisions/DEC-31.md)). The policy itself did not change. A repository that has adopted any of these standards moves to this version in the usual way. It has no new rule to meet, and cites codes in the exceptions it records from now on.
-- **2026-12-01.1.** Added a "Checked by" line to every standard, saying what checks its rules and where nothing does, and asked a pull request that adds a rule to say what will check it and whether any repository already follows it ([DEC-28](decisions/DEC-28.md)). Added six rules. In the tooling standard, a failing audit is resolved within a week. In the coding agent standard, a repository's instruction files tell agents that what they read is not an instruction, and an agent's instructions are software. In the review standard, a person should also read a change to an agent's instruction files, configuration or tool connections, a change to how changes are reviewed, and an exception to a standard. In the Japanese language content standard, a feature that shows Japanese an AI model writes when the learner asks needs a decision with a yearly review, a native speaker's check of a sample afterwards and a privacy review, and the text is labelled and can be reported. In the site standard, a public site serves `security.txt`, checked by a `make` target that a scheduled CI workflow runs. Changed four existing rules. An ignored advisory now has a date to look at it again. A fix that the release wait would take past the audit's week is exempted from the wait, and the wait has no other exemption. `make check` runs everything CI runs on each push, since audits and the `security.txt` check run on a schedule. An exception now cites a rule by its standard and its opening words, or by its section where it has none, and earlier exceptions stand as written. A repository that has adopted any of these standards moves to this version in the usual way, and records an exception for any rule it can't yet meet.
-- **2026-11-30.2.** Renamed the document from the heruhane software development standards to the heruhane engineering standards ([DEC-27](decisions/DEC-27.md)), because it covers software architecture and site reliability engineering as well as software development. The file is still `STANDARDS.md`, and no rule changed. A decision that adopted the standards under their earlier name still stands.
-- **2026-11-30.1.** Added the [contributing standard](#contributing-standard), which holds the rules that were in `CONTRIBUTING.md` ([DEC-26](decisions/DEC-26.md)). `CONTRIBUTING.md` is now a short summary that links to it, so this document is the only one a contributor needs to read. No rule changed. A repository that adopted `CONTRIBUTING.md` has adopted the contributing standard, and names it with the others when it next records a move to a newer version.
-- **2026-10-30.4.** Added [Development containers](#development-containers) rules to the tooling standard ([DEC-25](decisions/DEC-25.md)), and moved the existing rule about development containers there. The rules cover setup, the base image, runtimes, what goes in the image, features, secrets, `PATH`, building the container in CI and comparing screenshots. A repository that has adopted the tooling standard moves to this version in the usual way, and records an exception for any rule it can't yet meet.
-- **2026-10-30.3.** Made the Git hook tool depend on the language, with Lefthook for TypeScript and pre-commit for Python ([DEC-24](decisions/DEC-24.md)). A repository with both languages uses the tool for the language of its main build, and one with neither uses pre-commit. The standard file checks are the same in both tools. A repository that has adopted the tooling standard moves to this version in the usual way, and one on pre-commit whose main build is TypeScript moves to Lefthook when it does.
-- **2026-10-30.2.** Recorded the decisions behind version 2026-10-30.1, [DEC-4](decisions/DEC-4.md) to [DEC-23](decisions/DEC-23.md), and linked them from the standards. Allowed a tool to join the tooling standard through a decision that records an exception to a criterion, as [DEC-8](decisions/DEC-8.md) does for Starlight, which has no stable release. No other rule changed.
-- **2026-10-30.1.** Moved the tooling standard into this document, `STANDARDS.md`, as the first of a set of separate standards with one version between them. It keeps the rules of version 2026-10-28.3, apart from moving the Node.js pin from `devEngines.runtime` to `.node-version`. A repository can adopt any of the standards, and one that adopted an earlier version has adopted the tooling standard, and moves to this version in the usual way. Added standards for testing, review, coding agents, Japanese language content, sites, accessibility, privacy, security, licensing, releases, documentation, services and public repositories, with principles behind them all. The whole document is now reviewed once a quarter, a change that sets a policy adds a decision, and every version ends in a count that starts from 1 each day. In the tooling standard, added Astro and Cloudflare hosting to the core tools, and Starlight and React to the conditional tools. Added a principle that rules are enforced wherever possible, private-key detection in the standard file checks, a minimum Ruff rule set, type-aware linting, one line width, Python tool settings in `pyproject.toml`, a six-month window for moving to new runtimes, ES modules for TypeScript, a development container by default, telemetry turned off, a ten-minute target for CI, and no dependency for what the platform or a few lines of code already does. Added six jobs to the list not yet covered.
-- **2026-10-28.3.** Split the principles into criteria for choosing a tool, each with a test, and principles for running tools, with the maintenance a tool needs scaled to the cost of replacing it; moved the Pyrefly rationale to [DEC-1](decisions/DEC-1.md), the first file in [`decisions/`](decisions/). Added a scope section covering repositories of every kind, rules for moving to a newer version, and what a decision record contains. Grouped the rules, and added [Supply chain](#supply-chain) rules: actions pinned to a commit SHA, least-privilege workflow permissions, a minimum release age for pnpm and a matching Dependabot cooldown. Required runtime versions to be kept in step, rule sets to be spelled out, file-fixing hooks to be kept off prose, and coverage floors only to rise. Changed updates from monthly to at least monthly. Added ShellCheck as a conditional tool ([DEC-2](decisions/DEC-2.md)), a list of jobs not yet covered, and a review process for the tools to watch. Allowed lasting exceptions with a yearly review.
-- **2026-10-28.2.** Made Pyrefly the standard Python type checker, in place of Pyright, and replaced version numbers with the merge date.
-- **Version 1**, 28 October 2026. First version.
+The version history is in [`STANDARDS-HISTORY.md`](STANDARDS-HISTORY.md), with one entry for each version and the newest first. It has its own file so that this document stays within its size limit ([DEC-32](decisions/DEC-32.md)).

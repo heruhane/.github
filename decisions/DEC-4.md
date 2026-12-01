@@ -4,7 +4,7 @@ title: "The standards are separate standards in one document, with one version"
 date: 2026-10-30
 topics: process
 holding: "STANDARDS.md holds a set of separate standards, such as the tooling standard and the security standard. A repository adopts whichever it chooses. The document has one version, which covers every standard in it, written as the merge date followed by a count of that day's changes, starting from 1."
-amended_by: DEC-28
+amended_by: DEC-28, DEC-29, DEC-30, DEC-32
 superseded_by:
 amends:
 supersedes:
