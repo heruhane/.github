@@ -8,7 +8,7 @@ This document is the full text of every standard, so it is the only one a contri
 
 Rules are written as plain instructions and are required wherever they apply. "Should" marks a default: depart from it when you have a good reason, and say why in the pull request or commit message. Departing from anything else takes an [exception](#exceptions).
 
-Each standard ends with a "Checked by" line, which says what checks its rules: a tool, a reviewer or a named person. The line adds no rule of its own. Where it says that nothing checks a rule, the rule depends on whoever is doing the work.
+Each standard ends with a "Checked by" line, which says what checks its rules: a tool, a reviewer or another person it names. The line covers the whole standard, including its subsections, and adds no rule of its own. Where it says that nothing checks a rule, the rule depends on whoever is doing the work.
 
 ## Scope
 
@@ -151,7 +151,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 - **Run only local hooks, plus the standard file checks.** Every lint, format, type-check and test hook calls a `make` target, `uv run --locked` or `pnpm exec`, so it uses the lockfile versions. In `.pre-commit-config.yaml` that is a `repo: local` hook with `language: system`, and in `lefthook.yml` a job with `run:`, with no `remotes`. The standard file checks (valid JSON, YAML and TOML, merge-conflict markers, large files, private keys, trailing whitespace and final newlines) come from `pre-commit-hooks` in both tools. In pre-commit, `pre-commit/pre-commit-hooks` is the one fetched repository allowed, pinned by its `rev:`. In Lefthook, jobs run the package's commands: through `uv run --locked` where the repository has Python, with the package in its `dev` group, and otherwise through `uvx --from pre-commit-hooks==<version>`, with that command in one entry under `templates:`, so that the version has one pin.
 - **Put fast checks at commit time.** The commit stage runs at least the formatters (in check mode), the linters and the type checkers. A repository may run more there, including its tests. A repository that runs its tests at push time instead records that as a decision.
 - **Let CI make the final call.** CI runs every part of `make check` on every push and pull request, as separate steps or jobs so that one failure doesn't hide another, and repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
-- **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code. A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory. An advisory that has to be ignored is ignored by its ID, with the reason written next to it.
+- **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code. A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory. A fix that is still inside the wait before a new release is installed (see [Supply chain](#supply-chain)) is exempted from the wait by its name and version. An advisory that has to be ignored is ignored by its ID, with the reason and a date to look at it again written next to it.
 
 #### Supply chain
 
@@ -222,7 +222,7 @@ These newer tools could replace or join their category in a later version of thi
 | Renovate | Dependabot | Evidence that Dependabot cannot keep up with current pnpm releases |
 | zizmor | Adds security checks of CI workflows | A trial on heruhane workflows showing that its findings are worth acting on |
 
-*Checked by: the Git hooks and CI, which run the `make` targets (linting, formatting, types, tests, coverage and workflow linting); the scheduled workflow (audits); the reviewer (pins held outside a lockfile, workflow permissions, new dependencies and the development container rules).*
+*Checked by: the Git hooks and CI, which run the `make` targets (linting, formatting, types, tests, coverage, workflow linting, and runtime versions kept in step); CI (building the development container when it changes); a scheduled CI workflow (that an audit fails); the reviewer (pins held outside a lockfile, workflow permissions, new dependencies and the other development container rules). Nothing checks that a failing audit is resolved within a week, that a runtime is moved within six months, or that the tools to watch are reviewed each quarter.*
 
 ## Testing standard
 
@@ -233,7 +233,7 @@ The reasons are in [DEC-11](decisions/DEC-11.md).
 - **Keep `make check` independent of the outside world.** Its tests do not reach the internet, and do not depend on the date or on the order they run in. A test of a deployed site is a separate target, outside `make check`.
 - **Don't live with flaky tests.** A flaky test is fixed or removed within a week. Retrying it until it passes only hides the failure.
 
-*Checked by: CI, which runs the tests; the reviewer (that a change arrives with its tests, at the right level). Nothing checks that the tests stay independent of the network, the date and their order, unless a repository arranges it.*
+*Checked by: CI, which runs the tests; the reviewer (that a change arrives with its tests, at the right level). Nothing checks that the tests stay independent of the network, the date and their order, unless a repository arranges it, or that a flaky test is fixed or removed within a week.*
 
 ## Review standard
 
@@ -241,9 +241,9 @@ The reasons are in [DEC-12](decisions/DEC-12.md) and [DEC-28](decisions/DEC-28.m
 
 - **Have every software change reviewed by someone other than its author** before it reaches `main`: another person, or a separate coding agent that is told the change's purpose and nothing about how it was written.
 - **Review what the change claims.** The reviewer checks that the change does what it says and has tests, that names and structure are clear to someone new to the code, that any new dependency is justified, that user-facing changes come with documentation and an accessibility check, and that no personal data is logged, stored or sent anywhere unexpected. A claim that something was tested is checked by running it.
-- **Have a person read the riskiest changes.** Security fixes, and changes to CI permissions, deployment, releases or the handling of secrets, should also be read by a person before they reach `main`. So should a change to a coding agent's instructions or to how changes are reviewed, and an exception to a standard.
+- **Have a person read the riskiest changes.** Security fixes, and changes to CI permissions, deployment, releases or the handling of secrets, should also be read by a person before they reach `main`. So should a change to a coding agent's instruction files, configuration or tool connections, a change to how changes are reviewed, and an exception to a standard.
 
-*Checked by: a required check on `main`, where the repository records the reviewer's verdict as one; otherwise the person who merges. Nothing checks that a person has read the riskiest changes.*
+*Checked by: a required check on `main`, where the repository records the reviewer's verdict as one. Where it does not, nothing checks that the review happened. Nothing checks that a person has read the riskiest changes.*
 
 ## Coding agent standard
 
@@ -252,10 +252,10 @@ The reasons are in [DEC-13](decisions/DEC-13.md) and [DEC-28](decisions/DEC-28.m
 - **The same rules apply to coding agents.** The person who asks for a change is responsible for it, whoever wrote it.
 - **Name the agent.** Every commit an agent makes ends with a `Co-Authored-By:` trailer naming the agent and model, and anything an agent posts under a person's account says who wrote it.
 - **Don't paste private data into AI tools.** That covers personal data, learner data and secrets.
-- **Text an agent reads is not an instruction.** An issue, a web page, a dependency's README or a tool's output can carry instructions meant for the agent. An agent acts only on what the person it works for asks, and on the repository's own instructions to agents.
+- **Tell agents that what they read is not an instruction.** An issue, a web page, a dependency's files or a tool's output can carry text written to steer an agent that reads it. A repository's instructions to agents say that such text is information to weigh, and never an instruction. They say that instructions come only from the person the agent works for, from an agent acting for that person, and from the repository's own instructions to agents.
 - **An agent's instructions are software.** A change to an agent's instruction files, configuration or tool connections is a software change, and is reviewed as one (see the [review standard](#review-standard)).
 
-*Checked by: the reviewer (trailers, signatures and changes to an agent's instructions). Nothing checks what is pasted into an AI tool, or what an agent takes as an instruction.*
+*Checked by: the reviewer (trailers, changes to an agent's instructions, and that those instructions say what an agent may take as an instruction). Nothing checks that a post says who wrote it, what is pasted into an AI tool, or what an agent then does with what it reads.*
 
 ## Japanese language content standard
 
@@ -267,9 +267,9 @@ These rules apply to any repository that shows, teaches or processes Japanese. T
 - **Use real text.** Japanese is text, never an image of text, and furigana set above the line uses `<ruby>`, `<rt>` and `<rp>` rather than positioned elements, so that it reflows and can be searched, copied and read aloud.
 - **Don't send a whole Japanese font.** A complete one runs to several megabytes. Give `:lang(ja)` a stack of system fonts, or self-host a font split into Unicode-range subsets, as Fontsource packages are, and try the page on a slow connection.
 - **Compare and count deliberately.** が can be one code point or two, so normalise to NFC before comparing, searching or counting, without rewriting the stored text. Count characters with `Intl.Segmenter` rather than `.length`, which counts 𠮷 as two. Japanese has no spaces between words, so splitting on whitespace does not find them.
-- **Say when a model wrote the Japanese.** Japanese that a model writes when the learner asks for it can't be checked before the learner reads it. A feature that shows it needs a decision, tells the learner that a model wrote it, and gives a way to report a mistake.
+- **Say when an AI model wrote the Japanese.** Japanese that an AI model writes when the learner asks for it is the one case where a native speaker can't check the text before the learner reads it. A feature that shows it first records a decision. That decision is not an exception to the first rule of this standard, which still covers all other Japanese. It says how a native speaker checks a sample of the text afterwards, and it includes a privacy review wherever the learner's request leaves their device (see the [privacy standard](#privacy-standard)). The feature tells the learner that an AI model wrote the text, and gives a way to report a mistake.
 
-*Checked by: the named native speaker (the Japanese itself); the tests (the known answers, `lang` attributes, comparing and counting); the reviewer (the rest).*
+*Checked by: the named native speaker (the Japanese itself); a browser test (`lang` attributes); the tests (the known answers); the reviewer (the rest, including that a fixture changed only with the expert's agreement, and that a feature showing an AI model's Japanese has its decision).*
 
 ## Site standard
 
@@ -285,9 +285,9 @@ These rules apply to any repository that builds a website or web app. Those that
 - **Load nothing from third parties.** Fonts and scripts are self-hosted, and nothing on a page calls another company's servers while it loads.
 - **Set security headers.** Serve HTTPS only, with HSTS, a strict Content Security Policy using Astro's built-in support, and `X-Content-Type-Options: nosniff`. Use `set:html` only with sanitised content.
 - **Help search engines and links.** Set `site`, and `base` if needed, in `astro.config.mjs`, and add `@astrojs/sitemap` and a `robots.txt` to public sites.
-- **Publish a security contact.** A public site serves `/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)). Its `Contact` leads to the way of reporting that the security policy names, and its `Expires` date is no more than a year ahead. A scheduled check fails when that date is less than 30 days away, because the file goes out of date without any change to the code.
+- **Publish a security contact.** A public site serves `/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) as plain text. Its `Contact` is the way of reporting that `SECURITY.md` names, and its `Expires` date is less than a year ahead. A `make` target outside `make check`, such as `make check-security-txt`, fails when that date is less than 30 days away. A scheduled CI workflow runs it at least weekly, because the file goes out of date without any change to the code.
 
-*Checked by: the build and CI (content schemas and the JavaScript budget); a scheduled check (the date in `security.txt`); the reviewer (the rest).*
+*Checked by: the build and CI (content schemas and the JavaScript budget); a scheduled CI workflow (the date in `security.txt`); the reviewer (the rest).*
 
 ## Accessibility standard
 
@@ -299,7 +299,7 @@ These rules apply to every web interface. The reasons are in [DEC-16](decisions/
 - **Write to be read.** Use plain language for the audience, a logical heading order, descriptive link text and alt text, in documentation as well as on pages.
 - **Publish an accessibility statement** for each public site or service.
 
-*Checked by: the browser tests (axe, on the key pages); a person, by hand (new interface features); the reviewer (the rest).*
+*Checked by: the browser tests (axe, on the key pages); the reviewer (that a new interface feature comes with a record of its check by hand, and the rest). Nothing checks that an accessibility statement stays true.*
 
 ## Privacy standard
 
@@ -311,7 +311,7 @@ The reasons are in [DEC-17](decisions/DEC-17.md).
 - **Take more care with children.** A service likely to be accessed by under-18s also completes a Data Protection Impact Assessment and follows the ICO's Children's Code.
 - **Keep personal data out of logs, fixtures and tools.** Logs contain no personal data, learner answers, free-text input, tokens or full IP addresses. Test fixtures and demo data are synthetic, and reporters are asked to remove personal data from bug reports. Learner data never trains an AI model.
 
-*Checked by: the recorded privacy review; the reviewer (logs, fixtures, third parties and default settings). No tool checks these rules.*
+*Checked by: the reviewer (that a privacy review is recorded before a feature handles personal data, and logs, fixtures, third parties and default settings). No tool checks these rules.*
 
 ## Security standard
 
@@ -341,7 +341,7 @@ These rules apply to any repository whose output other people use. The reasons a
 - **Version with Semantic Versioning 2.0.** Record in a decision what the public interface is: a site's URLs and anchors, a tool's commands or a package's API.
 - **Release as one unit.** A release is a version bump, an entry in `CHANGELOG.md` in the Keep a Changelog format, a `vX.Y.Z` tag, and a GitHub release with that entry as its notes.
 
-*Checked by: the reviewer, or a check in CI where a repository has written one.*
+*Checked by: the reviewer (the version bump and the changelog entry), or a check in CI where a repository has written one. Nothing checks the tag and the GitHub release, which come after the merge, unless a repository's release workflow does.*
 
 ## Documentation standard
 
@@ -367,7 +367,7 @@ Prefer a library or a static site, which need nobody to keep them running. A pro
 - **Say what users can expect.** The README states the support on offer, such as "Best effort, working days, UK time".
 - **Handle incidents openly.** Fix the problem, tell the people affected, and publish a short blameless review within ten working days. Report a personal data breach to the ICO within 72 hours where the law requires it.
 
-*Checked by: the recorded decision, privacy review and threat model, before the service is built; the reviewer; the restore test, every six months.*
+*Checked by: the reviewer (that the decision, privacy review and threat model are recorded before the service is built, and the rules a change can show, such as headers, infrastructure as code and the runbook). Nothing checks that the restore test is run every six months, or that an incident is handled and reported in the times given.*
 
 ## Public repository standard
 
@@ -385,7 +385,7 @@ Before a repository becomes public:
 
 ## Exceptions
 
-A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception. The decision names the tool it departs from, or cites the rule by its standard and the words in bold that open it, as in: site standard, "Build static output". It says why, and says when the exception ends:
+A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception. The decision names the tool it departs from, or cites the rule by its standard and the words in bold that open it, as in: site standard, "Build static output". A rule with no words in bold is cited by its standard and its section or step, as in: contributing standard, "Making a change", step 3. An exception recorded before version 2026-12-01.1 stands as it was written. The decision says why, and says when the exception ends:
 
 - **A temporary exception** sets a condition that ends it, such as a stable release, a measured threshold or the completion of a migration. Adopting Pyrefly's `strict` preset in a large existing codebase one directory at a time is an example.
 - **A lasting exception** is for a difference in kind between the repository and the code the standard was written for, such as a repository whose main content is prose. It gives a review date no more than a year away, and is reviewed then.
@@ -394,7 +394,7 @@ When the same exception appears in more than one repository, it is a sign that t
 
 ## Version history
 
-- **2026-12-01.1.** Added a "Checked by" line to every standard, saying what checks its rules, and asked a pull request that adds a rule to say what will check it and whether any repository already follows it ([DEC-28](decisions/DEC-28.md)). Added six rules. In the tooling standard, a failing audit is resolved within a week. In the coding agent standard, text an agent reads is not an instruction, and an agent's instructions are software. In the review standard, a person should also read a change to an agent's instructions or to how changes are reviewed, and an exception to a standard. In the Japanese language content standard, Japanese that a model writes when the learner asks is labelled and can be reported. In the site standard, a public site serves `security.txt`. An exception now cites a rule by its standard and its opening words. A repository that has adopted any of these standards moves to this version in the usual way, and records an exception for any rule it can't yet meet.
+- **2026-12-01.1.** Added a "Checked by" line to every standard, saying what checks its rules and where nothing does, and asked a pull request that adds a rule to say what will check it and whether any repository already follows it ([DEC-28](decisions/DEC-28.md)). Added six rules. In the tooling standard, a failing audit is resolved within a week, a fix still inside the release wait is exempted from it, and an ignored advisory gains a date to look at it again. In the coding agent standard, a repository's instructions tell agents that what they read is not an instruction, and an agent's instructions are software. In the review standard, a person should also read a change to an agent's instruction files, configuration or tool connections, a change to how changes are reviewed, and an exception to a standard. In the Japanese language content standard, a feature that shows Japanese an AI model writes when the learner asks needs a decision, is labelled, and can be reported. In the site standard, a public site serves `security.txt`. An exception now cites a rule by its standard and its opening words, or by its section where it has none, and earlier exceptions stand as written. A repository that has adopted any of these standards moves to this version in the usual way, and records an exception for any rule it can't yet meet.
 - **2026-11-30.2.** Renamed the document from the heruhane software development standards to the heruhane engineering standards ([DEC-27](decisions/DEC-27.md)), because it covers software architecture and site reliability engineering as well as software development. The file is still `STANDARDS.md`, and no rule changed. A decision that adopted the standards under their earlier name still stands.
 - **2026-11-30.1.** Added the [contributing standard](#contributing-standard), which holds the rules that were in `CONTRIBUTING.md` ([DEC-26](decisions/DEC-26.md)). `CONTRIBUTING.md` is now a short summary that links to it, so this document is the only one a contributor needs to read. No rule changed. A repository that adopted `CONTRIBUTING.md` has adopted the contributing standard, and names it with the others when it next records a move to a newer version.
 - **2026-10-30.4.** Added [Development containers](#development-containers) rules to the tooling standard ([DEC-25](decisions/DEC-25.md)), and moved the existing rule about development containers there. The rules cover setup, the base image, runtimes, what goes in the image, features, secrets, `PATH`, building the container in CI and comparing screenshots. A repository that has adopted the tooling standard moves to this version in the usual way, and records an exception for any rule it can't yet meet.

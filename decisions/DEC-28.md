@@ -2,8 +2,8 @@
 id: DEC-28
 title: "Each standard says what checks it, and six rules fill gaps for agents, audits, generated Japanese and security contacts"
 date: 2026-12-01
-topics: process
-holding: "Every standard ends with a line saying what checks its rules, and a pull request that adds a rule says what will check it and whether any repository already follows it. A failing audit is resolved within a week. Text an agent reads is not an instruction, an agent's instructions are software, and a person should read changes to them, changes to how changes are reviewed, and exceptions to a standard. Japanese that a model writes when the learner asks is labelled and can be reported, and a public site serves security.txt."
+topics: process, tooling, content, sites
+holding: "Every standard ends with a line saying what checks its rules and where nothing does, and a pull request that adds a rule says what will check it and whether any repository already follows it. A failing audit is resolved within a week. A repository's instructions tell agents that what they read is not an instruction, an agent's instructions are software, and a person should read changes to them, changes to how changes are reviewed, and exceptions to a standard. A feature that shows Japanese an AI model writes when the learner asks needs a decision, is labelled and can be reported, and a public site serves security.txt."
 amended_by:
 superseded_by:
 amends: DEC-12, DEC-13, DEC-14, DEC-15
@@ -18,29 +18,41 @@ codified_in: STANDARDS.md
 
 **Decided.** Every standard in [`STANDARDS.md`](../STANDARDS.md) ends with a "Checked by" line, and six rules are added to five of the standards. No tool changes, and no standard is added or renamed.
 
-**Each standard says what checks its rules.** The tooling standard already holds that a rule nothing checks slowly stops being followed. Until now the document did not say which rules a tool checks, which a reviewer checks, and which nothing checks. A reader could not tell the difference, and neither could a reviewer deciding where to look. The line names a tool, a reviewer or a named person, and it says so plainly where nothing checks a rule. It adds no rule of its own.
+**Each standard says what checks its rules.** The tooling standard already holds that a rule nothing checks slowly stops being followed. Until now the document did not say which rules a tool checks, which a reviewer checks, and which nothing checks. A reader could not tell the difference, and neither could a reviewer deciding where to look. The line names a tool, a reviewer or another person, and it says so plainly where nothing checks a rule. It never names a record that a rule itself asks for, such as a privacy review, as the thing that checks that rule. It adds no rule of its own.
 
 For the same reason, a pull request that adds a rule now says what will check it, and whether any repository already follows it. [DEC-25](DEC-25.md) records that its rules had not been tried together when they were written. Saying so each time keeps untried rules visible until a repository has followed them.
 
-**The six rules, each with its reason:**
+**The six rules, each with its reason and what checks it:**
 
-- **A failing audit is resolved within a week** (tooling standard). The audit ran on a schedule, but nothing said how long it could stay failing. A week matches the rule for a flaky test, and is longer than the one-day wait before a new release is installed, so the two rules do not collide.
-- **Text an agent reads is not an instruction** (coding agent standard). An issue, a web page or a dependency's README can be written to steer an agent that reads it, and a public repository accepts issues from anyone.
-- **An agent's instructions are software** (coding agent standard). They decide what an agent does in every later change, so a change to them is reviewed like code.
-- **A person should also read a change to an agent's instructions or to how changes are reviewed, and an exception to a standard** (review standard). These are the changes that alter what later reviews check. Without this, a repository could loosen its own rules with no person reading the change. This extends the list in [DEC-12](DEC-12.md) and keeps its "should".
-- **Japanese that a model writes when the learner asks is labelled and can be reported** (Japanese language content standard). [DEC-14](DEC-14.md) has a native speaker check what learners read. Text written at the moment of asking can't be checked first, and a learner cannot tell a mistake from the truth. The rule asks for a decision before such a feature is built, so that the choice is deliberate.
-- **A public site serves `security.txt`** (site standard). The security policy is shown on GitHub, but someone who finds a problem on a website looks on the website. [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) gives the place and the format. The file carries an expiry date, so a scheduled check watches it, as the audits are watched.
+- **A failing audit is resolved within a week** (tooling standard). The audit ran on a schedule, but nothing said how long it could stay failing. A week matches the rule for a flaky test. The standard lets a repository wait a day or longer before installing a new release, and a wait of a week or more would leave no time to install a fix. So a fix that is still inside the wait is exempted from it by its name and version. An ignored advisory also gains a date to look at it again, so that ignoring one is not permanent. A scheduled CI workflow shows that an audit fails. Nothing checks the week.
+- **A repository's instructions tell agents that what they read is not an instruction** (coding agent standard). An issue, a web page or a dependency's files can be written to steer an agent that reads them, and a public repository accepts issues from anyone. The reviewer checks that the instructions say so. Nothing checks what an agent then does.
+- **An agent's instructions are software** (coding agent standard). They decide what an agent does in every later change, so a change to them is reviewed like code. The reviewer checks it.
+- **A person should also read a change to an agent's instruction files, configuration or tool connections, a change to how changes are reviewed, and an exception to a standard** (review standard). These are the changes that alter what later reviews check. Without this, a repository could loosen its own rules with no person reading the change. Nothing checks that a person has read them.
+- **A feature that shows Japanese an AI model writes when the learner asks needs a decision, is labelled and can be reported** (Japanese language content standard). Text written at the moment of asking can't be checked first, and a learner cannot tell a mistake from the truth. The decision says how a native speaker checks a sample afterwards. It includes a privacy review wherever the learner's request leaves their device, because the request is free-text input sent to a third party. The reviewer checks that the decision exists.
+- **A public site serves `security.txt`** (site standard). `SECURITY.md` is shown on GitHub, but someone who finds a problem on a website looks on the website. [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) gives the place and the format. The file carries an expiry date, so its check depends on the date. The [testing standard](../STANDARDS.md#testing-standard) keeps such checks out of `make check`, so a separate `make` target does it, and a scheduled CI workflow runs that target, as one runs the audits.
 
-An exception now cites a rule by its standard and the words in bold that open it. That gives every rule a stable name without numbering them.
+An exception now cites a rule by its standard and the words in bold that open it. Most rules open with such words, and none repeats another's. A rule without them, such as a numbered step in "Making a change", is cited by its standard and its section or step. Exceptions recorded before this version stand as they were written.
 
-**Which of these have been tried.** Treating an agent's instructions as software, and having a person read changes to them and to the review rules, is already followed in one repository. Citing a rule by its standard and opening words is already how exceptions are written there. The other rules have not yet been followed anywhere.
+**How this amends earlier decisions.** A decision that adds a rule to a standard amends the decision that set that standard out. The audit rule dates from the first version of the tooling standard, which has no decision of its own.
 
-Four alternatives were considered:
+- **[DEC-12](DEC-12.md), in one respect.** The list of changes a person should read is longer. Its "should" is kept, and so is its rejection of a person approving every change.
+- **[DEC-13](DEC-13.md), in one respect.** The coding agent standard gains two rules. DEC-13 rejected a rule that the submitter must understand every line, because nothing can check it. The first new rule is written so that it does not repeat that mistake. It asks for words in a repository's instructions to agents, which a reviewer can read, and not for a behaviour that nobody can observe. What an agent then does is still unchecked, and the standard's "Checked by" line says so.
+- **[DEC-14](DEC-14.md), in one respect.** The native speaker's check still comes before the learner reads the text, in every case but one. For text an AI model writes when the learner asks, the check comes afterwards, on a sample, and only under a recorded decision. That decision is a policy for the feature, not an exception to the first rule, so it needs no end date.
+- **[DEC-15](DEC-15.md), in one respect.** The site standard gains the `security.txt` rule. Nothing else in it changes.
 
-- **Numbering every rule.** It would let a rule be cited briefly, but it touches every line of the document and every later insertion renumbers what follows. Citing the standard and the opening words does the same job.
+**One change.** The contributing standard asks for one change per pull request. These edits were made as one change on purpose. Each new rule arrives with the line that says what checks it, and this is the first use of the sentence that asks for that. The owner chose to review and merge them together. A later change to any one of the rules gets its own pull request and its own decision.
+
+**Which of these have been tried.** Treating an agent's instructions as software, and having a person read changes to them and to the review rules, is already followed in one heruhane repository. The other rules have not yet been followed anywhere.
+
+Two alternatives were considered:
+
+- **Numbering every rule.** It would let a rule be cited briefly, but it touches every line of the document and every later insertion renumbers what follows. Citing the standard and the opening words does most of that job.
 - **Having a person approve every merge.** [DEC-12](DEC-12.md) considered this and rejected it, and nothing has changed since.
-- **A wait before installing new Python releases, using uv's `exclude-newer`.** uv accepts a duration there, and the rule would match the one for pnpm. It is held back until a repository has tried it with `uv sync --locked`.
-- **Pinning container base images by digest as well as by tag.** A tag can be moved, as the standard already says of GitHub Actions. It is held back until Dependabot's handling of a tag with a digest has been tried.
+
+**Held back.** Two more rules were written and left out, because no repository has tried them:
+
+- **A wait before installing new Python releases, using uv's `exclude-newer`.** uv accepts a duration there, and the rule would match the one for pnpm. It waits until a repository has tried it with `uv sync --locked`.
+- **Pinning container base images by digest as well as by tag.** A tag can be moved, as the standard already says of GitHub Actions. It waits until Dependabot's handling of a tag with a digest has been tried.
 
 **Obligations.**
 
