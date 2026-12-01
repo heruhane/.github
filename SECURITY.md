@@ -1,6 +1,6 @@
 # Security policy
 
-This policy covers heruhane's repositories and websites. GitHub shows it on any heruhane repository that has no `SECURITY.md` of its own.
+This policy covers heruhane's repositories and websites. GitHub shows it on any heruhane repository that has no `SECURITY.md` of its own. It repeats [Reporting a vulnerability](https://github.com/heruhane/.github/blob/main/STANDARDS.md#reporting-a-vulnerability) in the security standard of the [heruhane engineering standards](https://github.com/heruhane/.github/blob/main/STANDARDS.md), so you do not need to read anything else to make a report.
 
 ## Reporting a vulnerability
 
