@@ -4,7 +4,7 @@ title: "The security standard: protected accounts, recoverable access and no sec
 date: 2026-10-30
 topics: security
 holding: "Accounts with admin or publishing rights use phishing-resistant two-factor authentication, at least two people can recover every repository, domain, hosting account and package, secrets stay out of repositories and are revoked first if they leak, and data from outside a program is validated at the boundary."
-amended_by:
+amended_by: DEC-31
 superseded_by:
 amends:
 supersedes:
