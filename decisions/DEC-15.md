@@ -4,7 +4,7 @@ title: "The site standard: light static pages that call nobody else"
 date: 2026-10-30
 topics: sites
 holding: "Sites build static output and send no JavaScript unless a feature needs it, staying under 200 KB of compressed JavaScript on first load on public pages. Repeated content is validated at build time, logic stays out of components, nothing loads from third parties, and security headers are set."
-amended_by:
+amended_by: DEC-28
 superseded_by:
 amends:
 supersedes:

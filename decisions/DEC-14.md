@@ -4,7 +4,7 @@ title: "The Japanese language content standard: a native speaker checks what lea
 date: 2026-10-30
 topics: content
 holding: "Japanese that learners read is checked by a native speaker, and a project names who has the final word on its language content. Anything that scores, marks or explains Japanese has known answers checked by a language expert. Japanese is marked with lang=ja, stays real text, is not sent with a whole font, and is compared and counted deliberately."
-amended_by:
+amended_by: DEC-28
 superseded_by:
 amends:
 supersedes:

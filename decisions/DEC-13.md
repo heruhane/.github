@@ -4,7 +4,7 @@ title: "The coding agent standard: agents follow the same rules and are named"
 date: 2026-10-30
 topics: process
 holding: "Coding agents follow the same rules as people, and the person who asks for a change is responsible for it. Every commit an agent makes names it in a Co-Authored-By trailer, anything it posts under a person's account says who wrote it, and personal data, learner data and secrets are not pasted into AI tools."
-amended_by:
+amended_by: DEC-28
 superseded_by:
 amends:
 supersedes:

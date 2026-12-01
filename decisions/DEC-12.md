@@ -4,7 +4,7 @@ title: "The review standard: someone other than the author reviews every softwar
 date: 2026-10-30
 topics: process
 holding: "Every software change is reviewed by someone other than its author before it reaches main: another person, or a separate coding agent that is told the change's purpose and nothing about how it was written. Security fixes and changes to CI permissions, deployment, releases or secrets should also be read by a person."
-amended_by:
+amended_by: DEC-28
 superseded_by:
 amends:
 supersedes:
