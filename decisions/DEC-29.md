@@ -34,9 +34,9 @@ The document had grown to about 9,600 words. The owner was concerned that it was
 - **The headings.** Other documents link to them.
 - **The words in bold that begin each rule.** Until this version an exception cited a rule by these words ([DEC-28](DEC-28.md)), and exceptions recorded that way stay valid. So they work as the rule's name. A few of them use an idiom, such as "Let CI make the final call" and "Don't live with flaky tests". They are kept as names, and the sentences after each one say what the rule asks.
 - **Sentences that were already short and plain.**
-- **The earlier entries in the version history**, which are left as they were written, as [DEC-27](DEC-27.md) left them. [DEC-32](DEC-32.md) moves them to their own file. The decisions are not rewritten either.
+- **The earlier entries in the version history**, which are left as they were written, as [DEC-27](DEC-27.md) left them. [DEC-32](DEC-32.md) moves them to `README.md`. The decisions are not rewritten either.
 
-**The rewrite does not make the document shorter.** By itself it made the document about 4% longer, from about 9,600 words to about 10,000. A short sentence often has to repeat a subject that a long sentence gives once. The length comes from the number of rules. Removing a rule would change what a repository must do. That is a different decision, and this one does not make it. The other decisions of this version change the size again. [DEC-30](DEC-30.md) and [DEC-31](DEC-31.md) add text. [DEC-32](DEC-32.md) sets a size limit for the document, and moves the version history to its own file to meet it.
+**The rewrite does not make the document shorter.** By itself it made the document about 4% longer, from about 9,600 words to about 10,000. A short sentence often has to repeat a subject that a long sentence gives once. The length comes from the number of rules. Removing a rule would change what a repository must do. That is a different decision, and this one does not make it. The other decisions of this version change the size again. [DEC-30](DEC-30.md) and [DEC-31](DEC-31.md) add text. [DEC-32](DEC-32.md) sets a size limit for the document, and moves the version history to `README.md` to meet it.
 
 Two alternatives were considered:
 

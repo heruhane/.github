@@ -1,9 +1,9 @@
 ---
 id: DEC-32
-title: "STANDARDS.md is kept within 64 KiB, and the version history has its own file"
+title: "STANDARDS.md is kept within 64 KiB, and the version history is in README.md"
 date: 2026-12-01
 topics: process
-holding: "STANDARDS.md is kept within 64 KiB, which is 65,536 bytes. A pull request that would take it over the limit cuts words, or moves out text that a repository does not need in order to follow its standards. It never removes a rule only to make room. The limit is raised only by a decision, to the next power of two. The version history is in STANDARDS-HISTORY.md."
+holding: "STANDARDS.md is kept within 64 KiB, which is 65,536 bytes. A pull request that would take it over the limit cuts words, or moves out text that a repository does not need in order to follow its standards. It never removes a rule only to make room. The limit is raised only by a decision, to the next power of two. The version history is in README.md."
 amended_by:
 superseded_by:
 amends: DEC-4
@@ -12,11 +12,11 @@ applies:
 codified_in: STANDARDS.md, Adopting the standards
 ---
 
-## 32. STANDARDS.md is kept within 64 KiB, and the version history has its own file
+## 32. STANDARDS.md is kept within 64 KiB, and the version history is in README.md
 
 *Decided 1 December 2026, in standards version 2026-12-01.2.*
 
-**Decided.** [`STANDARDS.md`](../STANDARDS.md) is kept within 64 KiB, which is 65,536 bytes. The size is that of the file itself, as `wc -c STANDARDS.md` gives it. The version history moves to its own file, [`STANDARDS-HISTORY.md`](../STANDARDS-HISTORY.md).
+**Decided.** [`STANDARDS.md`](../STANDARDS.md) is kept within 64 KiB, which is 65,536 bytes. The size is that of the file itself, as `wc -c STANDARDS.md` gives it. The version history moves to the repository's [`README.md`](../README.md#version-history-of-the-standards).
 
 The owner was concerned that the standards were becoming too long for projects to follow. The document has grown with every version, and nothing limited it. At version 2026-12-01.1 it was 60,106 bytes, or 58.7 KiB. The plain English of [DEC-29](DEC-29.md) made each sentence easier, but it did not make the document shorter. A limit does a different job. Once the document is full, a new rule can be added only by making room for it.
 
@@ -26,11 +26,13 @@ The owner was concerned that the standards were becoming too long for projects t
 
 **Why the version history moves.** With the other changes of this version, the document reached about 67 KiB, of which the version history was about 7.6 KiB. The history is the one part of the document that can only grow, because an entry is not rewritten once it is written. Inside a limited file, it would take room from the rules with every version. It is also read at a different time: by a repository that is moving to a newer version, and not by a contributor who is following a rule. The document is now about 60 KiB.
 
-The entries are moved as they were written. Only the targets of their links to sections of the standards change, so that the links still work from the new file. The heading "Version history" stays in `STANDARDS.md`, with a link to the file, so that links to that heading still work.
+The entries are moved as they were written, and are set out as a table. Only the targets of their links to sections of the standards change, so that the links still work from `README.md`. The heading "Version history" stays in `STANDARDS.md`, with a link to the history, so that links to that heading still work.
+
+The history is in `README.md` and not in a file of its own. The owner preferred that the repository gain no new document for it.
 
 **What a pull request does at the limit.** It cuts words. It may also move out text that a repository does not need in order to follow its standards, as this decision does with the version history. The rules themselves stay in the one document, which is still the only one a contributor needs to read. A pull request never removes a rule only to make room. A rule is removed because it is no longer useful, in the quarterly review or in a pull request that says why.
 
-**How this amends [DEC-4](DEC-4.md), in two respects.** DEC-4 has each merged change added to the version history, which was then part of the document. The entry now goes in `STANDARDS-HISTORY.md`. The list of what a pull request to the standards does also gains one item: the pull request keeps the document within the limit.
+**How this amends [DEC-4](DEC-4.md), in two respects.** DEC-4 has each merged change added to the version history, which was then part of the document. The entry now goes in `README.md`. The list of what a pull request to the standards does also gains one item: the pull request keeps the document within the limit.
 
 Three alternatives were considered:
 
@@ -45,5 +47,5 @@ Three alternatives were considered:
 **Obligations.**
 
 - **Keep `STANDARDS.md` within 65,536 bytes.**
-- **Add each version's entry to `STANDARDS-HISTORY.md`**, at the top, and leave the earlier entries as they were written.
+- **Add each version's entry to the version history in `README.md`**, at the top, and leave the earlier entries as they were written.
 - **Raise the limit only by a decision**, and only to the next power of two.

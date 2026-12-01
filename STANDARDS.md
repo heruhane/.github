@@ -533,4 +533,4 @@ No code has been retired yet. When one is, this list gives the code, the version
 
 ## Version history
 
-The version history is in [`STANDARDS-HISTORY.md`](STANDARDS-HISTORY.md), with one entry for each version and the newest first. It has its own file so that this document stays within its size limit ([DEC-32](decisions/DEC-32.md)).
+The version history is in [`README.md`](README.md#version-history-of-the-standards), with one entry for each version and the newest first. It is kept there so that this document stays within its size limit ([DEC-32](decisions/DEC-32.md)).
