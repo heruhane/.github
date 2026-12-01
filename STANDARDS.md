@@ -82,24 +82,24 @@ Every standard here supports the same four principles.
 
 This standard says how a change reaches `main`. The reasons are in [DEC-3](decisions/DEC-3.md) and [DEC-26](decisions/DEC-26.md).
 
-- `HST-CON-1` **Every change reaches `main` through a pull request.** Nobody commits directly to `main`. This applies to everyone with write access, to coding agents, and to small changes such as a typo or a version bump. It also applies on your own machine. A commit made on a local `main` has to be moved to a branch before it can be pushed, so make the branch first.
-- `HST-CON-2` **Protect `main`.** Once a repository has recorded its decision to adopt this standard, an organisation owner adds branch protection to its `main` on GitHub. A change can then reach `main` only through a pull request. `heruhane/.github` already has this protection.
-- `HST-CON-3` **Keep the rule in a repository's own guide.** The organisation's [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of this standard. GitHub shows it on any heruhane repository that has no `CONTRIBUTING.md` of its own. A repository that adds its own guide states the rule `HST-CON-1` in it, links to this standard, and adds its own rules after that.
+- `HST-CTG-1` **Every change reaches `main` through a pull request.** Nobody commits directly to `main`. This applies to everyone with write access, to coding agents, and to small changes such as a typo or a version bump. It also applies on your own machine. A commit made on a local `main` has to be moved to a branch before it can be pushed, so make the branch first.
+- `HST-CTG-2` **Protect `main`.** Once a repository has recorded its decision to adopt this standard, an organisation owner adds branch protection to its `main` on GitHub. A change can then reach `main` only through a pull request. `heruhane/.github` already has this protection.
+- `HST-CTG-3` **Keep the rule in a repository's own guide.** The organisation's [`CONTRIBUTING.md`](CONTRIBUTING.md) is a short summary of this standard. GitHub shows it on any heruhane repository that has no `CONTRIBUTING.md` of its own. A repository that adds its own guide states the rule `HST-CTG-1` in it, links to this standard, and adds its own rules after that.
 
 ### Making a change
 
-1. `HST-CON-4` Update your local `main` with `git switch main` and `git pull --ff-only`. Local `main` should always equal `origin/main`. If `--ff-only` fails, something was committed to local `main`, and that commit belongs on a branch.
-2. `HST-CON-5` Create a branch for the change with `git switch -c <branch-name>`. Name it after what the change does, in lowercase words joined by hyphens, such as `extend-tooling-standard`.
-3. `HST-CON-6` Commit to the branch. In a repository that has `make check`, run it before pushing.
-4. `HST-CON-7` Push the branch with `git push -u origin <branch-name>` and open a pull request against `main`.
-5. `HST-CON-8` Merge the pull request once its checks pass, then delete the branch. In a repository that has adopted the [review standard](#review-standard), a software change is reviewed before it is merged.
+1. `HST-CTG-4` Update your local `main` with `git switch main` and `git pull --ff-only`. Local `main` should always equal `origin/main`. If `--ff-only` fails, something was committed to local `main`, and that commit belongs on a branch.
+2. `HST-CTG-5` Create a branch for the change with `git switch -c <branch-name>`. Name it after what the change does, in lowercase words joined by hyphens, such as `extend-tooling-standard`.
+3. `HST-CTG-6` Commit to the branch. In a repository that has `make check`, run it before pushing.
+4. `HST-CTG-7` Push the branch with `git push -u origin <branch-name>` and open a pull request against `main`.
+5. `HST-CTG-8` Merge the pull request once its checks pass, then delete the branch. In a repository that has adopted the [review standard](#review-standard), a software change is reviewed before it is merged.
 
 ### Writing a pull request
 
-- `HST-CON-9` **One change per pull request.** Two unrelated changes go in two pull requests, so that each can be reviewed, merged or reverted on its own.
-- `HST-CON-10` **Say what changes and why.** The description is the record of the change. Name the issue or decision it carries out, if there is one.
-- `HST-CON-11` **Do not merge while a check fails.** Fix the failure on the branch and push again. If a check is wrong, fix the check first, in its own pull request.
-- `HST-CON-12` **Keep the branch current.** If `main` changes while the pull request is open, update the branch before merging, so that CI has run on what will actually reach `main`.
+- `HST-CTG-9` **One change per pull request.** Two unrelated changes go in two pull requests, so that each can be reviewed, merged or reverted on its own.
+- `HST-CTG-10` **Say what changes and why.** The description is the record of the change. Name the issue or decision it carries out, if there is one.
+- `HST-CTG-11` **Do not merge while a check fails.** Fix the failure on the branch and push again. If a check is wrong, fix the check first, in its own pull request.
+- `HST-CTG-12` **Keep the branch current.** If `main` changes while the pull request is open, update the branch before merging, so that CI has run on what will actually reach `main`.
 
 *Checked by: branch protection on `main`, which makes sure that a change comes through a pull request, and that its checks have passed where the repository requires them. The reviewer checks the rest, where the repository has adopted the review standard. Where it has not, nothing checks the rest.*
 
@@ -408,9 +408,9 @@ This is heruhane's policy for reports from outside. It covers heruhane's reposit
 
 These rules apply from the first time a repository uses third-party material, because it is hard to find out later where something came from. A repository has its own licences by the time it [becomes public](#public-repository-standard). The reasons are in [DEC-19](decisions/DEC-19.md).
 
-- `HST-LIC-1` **Code is MIT. Books and question banks are CC BY-SA 4.0.** A repository with both keeps them in `LICENSE` for the content and `LICENSE-CODE` for the code. Anything else, including lessons, needs a decision.
-- `HST-LIC-2` **Record third-party content.** Images, datasets and fonts have their source and licence recorded in `ATTRIBUTION.md` or its equivalent. Check the licence before using them, because a share-alike dataset, such as JMdict, places conditions on what is built from it.
-- `HST-LIC-3` **Keep what ships compatible.** Anything distributed to users has a licence compatible with the repository's. GPL, AGPL, SSPL or a non-commercial licence in distributed code needs a decision. A development tool only needs an open licence (see [Choosing a tool](#choosing-a-tool)).
+- `HST-LCG-1` **Code is MIT. Books and question banks are CC BY-SA 4.0.** A repository with both keeps them in `LICENSE` for the content and `LICENSE-CODE` for the code. Anything else, including lessons, needs a decision.
+- `HST-LCG-2` **Record third-party content.** Images, datasets and fonts have their source and licence recorded in `ATTRIBUTION.md` or its equivalent. Check the licence before using them, because a share-alike dataset, such as JMdict, places conditions on what is built from it.
+- `HST-LCG-3` **Keep what ships compatible.** Anything distributed to users has a licence compatible with the repository's. GPL, AGPL, SSPL or a non-commercial licence in distributed code needs a decision. A development tool only needs an open licence (see [Choosing a tool](#choosing-a-tool)).
 
 *Checked by: the reviewer, when third-party material or a dependency is added. No tool checks licences yet.*
 
@@ -496,7 +496,7 @@ Each rule that is an item in a list in a standard has a code, so that it can be 
 
 | Standard | Code |
 |---|---|
-| Contributing | `CON` |
+| Contributing | `CTG` |
 | Tooling | `TLG` |
 | Testing | `TST` |
 | Review | `REV` |
@@ -506,7 +506,7 @@ Each rule that is an item in a list in a standard has a code, so that it can be 
 | Accessibility | `ACC` |
 | Privacy | `PRV` |
 | Security | `SEC` |
-| Licensing | `LIC` |
+| Licensing | `LCG` |
 | Release | `REL` |
 | Documentation | `DOC` |
 | Service | `SVC` |

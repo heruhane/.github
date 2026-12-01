@@ -38,7 +38,7 @@ Two alternatives were considered:
 - **Keeping the policy only in `SECURITY.md`.** That leaves text that is in no version of the standards.
 - **Shortening `SECURITY.md` to a summary with the link for reporting.** This was drafted, and rejected on review. The person reporting would have had to open the standards to learn what to include and what to expect.
 
-**One change.** The contributing standard asks for one change per pull request (`HST-CON-9`). This change does not depend on the others of this version. It is in the same pull request because the owner chose to review and merge them together.
+**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). This change does not depend on the others of this version. It is in the same pull request because the owner chose to review and merge them together.
 
 **What checks this.** Nothing checks how a report is handled, and the standard's "Checked by" line now says so. The reviewer of a pull request checks that `SECURITY.md` still matches the standard. No tool compares them.
 

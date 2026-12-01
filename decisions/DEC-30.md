@@ -38,7 +38,7 @@ Until now a rule was cited by its standard and the words in bold that begin it (
 - **The policy for reporting a vulnerability** ([DEC-31](DEC-31.md)). It is the organisation's policy towards people outside it, and not a rule for a repository.
 - **The principles, the scope and the other parts outside the fifteen standards.** They are not rules that an exception can cite.
 
-**The letters.** The three letters are chosen to be easy to recognise, and they are not always the first three letters of a standard's name. `TLG` is tooling, and `SVC` is service, which keeps it apart from `SEC` for security. `JPN` is Japanese language content. `WEB` is the site standard, which covers websites and web apps. The letters name the subject and not the title, so a standard can be renamed and keep them. They cannot change after this version, because a code is never reused.
+**The letters.** The three letters are chosen to be easy to recognise, and they are not always the first three letters of a standard's name. `CTG` is contributing, `TLG` is tooling and `LCG` is licensing, each ending in the G of the name. `SVC` is service, which keeps it apart from `SEC` for security. `JPN` is Japanese language content. `WEB` is the site standard, which covers websites and web apps. The letters name the subject and not the title, so a standard can be renamed and keep them. They cannot change after this version, because a code is never reused.
 
 **How this amends earlier decisions.**
 
@@ -51,7 +51,7 @@ Three alternatives were considered:
 - **A run of numbers for each subsection of the tooling standard.** The codes would be shorter, but a rule would need a new code whenever the subsections were rearranged.
 - **A new code whenever a rule changes what it asks.** It would make every code mean exactly one text. It was rejected because most changes are small, and each would break every citation of the rule. Naming the changed codes in the version history protects an exception without that cost.
 
-**One change.** The contributing standard asks for one change per pull request (`HST-CON-9`). The codes were added in the same pull request as the plain English rewrite of [DEC-29](DEC-29.md), because the owner chose to review and merge them together. Both touch every rule, and the codes are what allow the rule names to be reworded later.
+**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). The codes were added in the same pull request as the plain English rewrite of [DEC-29](DEC-29.md), because the owner chose to review and merge them together. Both touch every rule, and the codes are what allow the rule names to be reworded later.
 
 **What checks this, and whether it has been tried.** The reviewer of a pull request to the standards checks three things: that a new rule has the next unused code, that no code is reused or renumbered, and that the version history entry names the codes. No tool checks them yet. Nothing checks that a repository reads its exceptions again when it moves to a newer version. That depends on whoever records the move. No repository has cited a code yet.
 

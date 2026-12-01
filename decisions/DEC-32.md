@@ -40,7 +40,7 @@ Three alternatives were considered:
 - **A limit on words or on the number of rules.** Either is closer to what a reader feels. But words can be counted in more than one way, and a limit on rules would encourage joining two rules into one.
 - **One file for each standard.** Each file would be short. But [DEC-4](DEC-4.md) keeps the standards in one document with one version, and a contributor would again have several documents to read.
 
-**One change.** The contributing standard asks for one change per pull request (`HST-CON-9`). The limit is in the same pull request as the other changes of this version because the owner chose to review and merge them together. Those changes took the document over 64 KiB, so the limit could not have been met without this one.
+**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). The limit is in the same pull request as the other changes of this version because the owner chose to review and merge them together. Those changes took the document over 64 KiB, so the limit could not have been met without this one.
 
 **What checks this.** The reviewer of a pull request to the standards checks the size, with `wc -c STANDARDS.md`. This repository has no CI, so no tool checks it here.
 
