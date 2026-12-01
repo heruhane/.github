@@ -321,15 +321,15 @@ The reasons are in [DEC-13](decisions/DEC-13.md) and [DEC-28](decisions/DEC-28.m
 
 These rules apply to any repository that shows, teaches or processes Japanese. The reasons are in [DEC-14](decisions/DEC-14.md) and [DEC-28](decisions/DEC-28.md).
 
-- `HST-JPN-1` **Have a native speaker check the Japanese that learners read.** No automated check can tell a natural sentence from one nobody would say. A project names who has the final decision on its language content, and records what has been checked. Content is not finished until it has been checked, and only a speaker's own judgement marks it as checked. `HST-JPN-7` covers text that can't be checked first.
-- `HST-JPN-2` **Keep known answers for anything that scores, marks or explains Japanese.** A fixture set of questions and answers, checked by a language expert, runs in the tests. A fixture changes only with that expert's agreement.
-- `HST-JPN-3` **Mark the language.** Put `lang="ja"` on every stretch of Japanese text in a page whose language is something else. Otherwise, a screen reader may use the wrong voice, and a browser may draw the text with Chinese forms of the characters. Do this in the build where possible, and check it with a browser test.
-- `HST-JPN-4` **Use real text.** Japanese is text, never an image of text. Furigana placed above the line uses `<ruby>`, `<rt>` and `<rp>` rather than positioned elements. The text then reflows, and can be searched, copied and read aloud.
-- `HST-JPN-5` **Don't send a whole Japanese font.** A complete one is several megabytes. Give `:lang(ja)` a stack of system fonts, or self-host a font split into Unicode-range subsets, as Fontsource packages are, and try the page on a slow connection.
-- `HST-JPN-6` **Compare and count deliberately.** が can be one code point or two, so normalise to NFC before comparing, searching or counting, without rewriting the stored text. Count characters with `Intl.Segmenter` rather than `.length`, which counts 𠮷 as two. Japanese has no spaces between words, so splitting on whitespace does not find them.
-- `HST-JPN-7` **Say when an AI model wrote the Japanese.** This rule covers Japanese that an AI model writes when the learner asks for it, which a native speaker can't check before the learner reads it.
+- `HST-JPL-1` **Have a native speaker check the Japanese that learners read.** No automated check can tell a natural sentence from one nobody would say. A project names who has the final decision on its language content, and records what has been checked. Content is not finished until it has been checked, and only a speaker's own judgement marks it as checked. `HST-JPL-7` covers text that can't be checked first.
+- `HST-JPL-2` **Keep known answers for anything that scores, marks or explains Japanese.** A fixture set of questions and answers, checked by a language expert, runs in the tests. A fixture changes only with that expert's agreement.
+- `HST-JPL-3` **Mark the language.** Put `lang="ja"` on every stretch of Japanese text in a page whose language is something else. Otherwise, a screen reader may use the wrong voice, and a browser may draw the text with Chinese forms of the characters. Do this in the build where possible, and check it with a browser test.
+- `HST-JPL-4` **Use real text.** Japanese is text, never an image of text. Furigana placed above the line uses `<ruby>`, `<rt>` and `<rp>` rather than positioned elements. The text then reflows, and can be searched, copied and read aloud.
+- `HST-JPL-5` **Don't send a whole Japanese font.** A complete one is several megabytes. Give `:lang(ja)` a stack of system fonts, or self-host a font split into Unicode-range subsets, as Fontsource packages are, and try the page on a slow connection.
+- `HST-JPL-6` **Compare and count deliberately.** が can be one code point or two, so normalise to NFC before comparing, searching or counting, without rewriting the stored text. Count characters with `Intl.Segmenter` rather than `.length`, which counts 𠮷 as two. Japanese has no spaces between words, so splitting on whitespace does not find them.
+- `HST-JPL-7` **Say when an AI model wrote the Japanese.** This rule covers Japanese that an AI model writes when the learner asks for it, which a native speaker can't check before the learner reads it.
   - Before a feature shows such text, the repository records a decision, with a review date no more than a year away.
-  - The decision is not an exception to `HST-JPN-1`, which still covers all other Japanese.
+  - The decision is not an exception to `HST-JPL-1`, which still covers all other Japanese.
   - The decision says how a native speaker checks a sample of the text afterwards.
   - Wherever the learner's request leaves their device, the decision includes a privacy review, which confirms that learner data does not train an AI model (see the [privacy standard](#privacy-standard)).
   - The feature tells the learner that an AI model wrote the text, and gives a way to report a mistake.
@@ -501,7 +501,7 @@ Each rule that is an item in a list in a standard has a code, so that it can be 
 | Testing | `TST` |
 | Review | `REV` |
 | Coding agent | `AGT` |
-| Japanese language content | `JPN` |
+| Japanese language content | `JPL` |
 | Site | `WEB` |
 | Accessibility | `ACC` |
 | Privacy | `PRV` |

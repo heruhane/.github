@@ -38,7 +38,7 @@ Until now a rule was cited by its standard and the words in bold that begin it (
 - **The policy for reporting a vulnerability** ([DEC-31](DEC-31.md)). It is the organisation's policy towards people outside it, and not a rule for a repository.
 - **The principles, the scope and the other parts outside the fifteen standards.** They are not rules that an exception can cite.
 
-**The letters.** The three letters are chosen to be easy to recognise, and they are not always the first three letters of a standard's name. `CTG` is contributing, `TLG` is tooling and `LCG` is licensing, each ending in the G of the name. `SVC` is service, which keeps it apart from `SEC` for security. `JPN` is Japanese language content. `WEB` is the site standard, which covers websites and web apps. The letters name the subject and not the title, so a standard can be renamed and keep them. They cannot change after this version, because a code is never reused.
+**The letters.** The three letters are chosen to be easy to recognise, and they are not always the first three letters of a standard's name. `CTG` is contributing, `TLG` is tooling and `LCG` is licensing, each ending in the G of the name. `SVC` is service, which keeps it apart from `SEC` for security. `JPL` is Japanese language content. `WEB` is the site standard, which covers websites and web apps. The letters name the subject and not the title, so a standard can be renamed and keep them. They cannot change after this version, because a code is never reused.
 
 **How this amends earlier decisions.**
 
