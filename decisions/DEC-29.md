@@ -32,18 +32,18 @@ The document had grown to about 9,600 words. The owner was concerned that it was
 
 - **The rules.** Every rule, tool, file name, command and number is the same. "Should" is used exactly where it was, because it marks a default.
 - **The headings.** Other documents link to them.
-- **The words in bold that begin each rule.** An exception cites a rule by these words ([DEC-28](DEC-28.md)), so they work as the rule's name. A few of them use an idiom, such as "Let CI make the final call" and "Don't live with flaky tests". They are kept as names, and the sentences after each one say what the rule asks.
+- **The words in bold that begin each rule.** Until this version an exception cited a rule by these words ([DEC-28](DEC-28.md)), and exceptions recorded that way stay valid. So they work as the rule's name. A few of them use an idiom, such as "Let CI make the final call" and "Don't live with flaky tests". They are kept as names, and the sentences after each one say what the rule asks.
 - **Sentences that were already short and plain.**
 - **The earlier entries in the version history**, which are left as they were written, as [DEC-27](DEC-27.md) left them. The decisions are not rewritten either.
 
-**The document is not shorter.** It is about 4% longer, at about 10,000 words. A short sentence often has to repeat a subject that a long sentence gives once, and the new version history entry adds its own words. The length comes from the number of rules. Removing a rule, or moving rules to another document, would change what a repository must do or where it must look. That is a different decision, and this one does not make it.
+**The document is not shorter.** Before the rule codes of [DEC-30](DEC-30.md) were added, it was about 4% longer, at about 10,000 words. A short sentence often has to repeat a subject that a long sentence gives once, and the new version history entry adds its own words. The length comes from the number of rules. Removing a rule, or moving rules to another document, would change what a repository must do or where it must look. That is a different decision, and this one does not make it.
 
 Two alternatives were considered:
 
 - **A second, simplified text of the whole document, beside the full one.** It would be easier to read. But two full texts can become different, with nothing to say which is right. [DEC-26](DEC-26.md) rejected keeping the full contributing rules in two documents for the same reason.
-- **Changing the opening words in bold that use an idiom.** They would be plainer, but every exception that cites one would then name a rule that no longer exists under that name. This can be done later, if there is another way to cite a rule.
+- **Changing the opening words in bold that use an idiom.** They would be plainer, but every exception that cites one would then name a rule that no longer exists under that name. This can be done later, because [DEC-30](DEC-30.md) gives each rule a code.
 
-**How the rewrite was checked.** A script compared the two versions, standard by standard. The headings, the words in bold, the code, the link targets and the numbers are the same, and "should" appears in the same rules. Two reviewers that had not seen the rewrite being made then compared every rule in both versions. They found no rule added, removed, strengthened or weakened. They found about thirty places where the new wording changed a shade of meaning or made a reference less clear, and those were corrected, often by going back to the original sentence. The one table cell that changed, for React, was checked against [DEC-7](DEC-7.md).
+**How the rewrite was checked.** A script compared the two versions, standard by standard. The headings, the words in bold, the code, the link targets and the numbers are the same, apart from the rule codes that [DEC-30](DEC-30.md) adds, and "should" appears in the same rules. Two reviewers that had not seen the rewrite being made then compared every rule in both versions. They found no rule added, removed, strengthened or weakened. They found about thirty places where the new wording changed a shade of meaning or made a reference less clear, and those were corrected, often by going back to the original sentence. The one table cell that changed, for React, was checked against [DEC-7](DEC-7.md).
 
 **Obligations.**
 
