@@ -204,13 +204,15 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 - `HST-TLG-25` **Wait before installing a new release.** In `pnpm-workspace.yaml`, set `minimumReleaseAge` explicitly (1440 minutes, one day, or longer), so that a release that is hijacked and then withdrawn is never installed. Also set `trustPolicy: no-downgrade`, so that a version published with weaker provenance than an earlier one is refused. Give Dependabot a `cooldown` in every ecosystem. It is at least three days and should be seven, and is never shorter than pnpm's wait, so that Dependabot doesn't propose a version pnpm will refuse. The only release exempted from the wait is a fix that `HST-TLG-21` allows.
 - `HST-TLG-26` **Allow install scripts by name.** pnpm runs only the install scripts listed in `pnpm-workspace.yaml`.
 - `HST-TLG-27` **Update weekly, in groups.** Dependabot covers every ecosystem the repository uses, including GitHub Actions, any development container images and any Dockerfiles. It should check weekly, and checks at least monthly. In each ecosystem, it groups minor and patch updates into one pull request, and gives each major update its own. An update is merged only once CI passes.
-- `HST-TLG-42` **Merge routine updates without waiting for a person.** A fix that waits for someone to remember it leaves a known vulnerability open. So a workflow turns on GitHub's auto-merge for a Dependabot pull request when all of these are true:
-  - it updates only packages pinned in a lockfile;
-  - it is a security update, or a minor or patch update, and moves no package to a new major version;
-  - it updates no package that the repository keeps for a person;
-  - Dependabot opened it, and nobody else has pushed to it.
+- `HST-TLG-42` **Merge routine updates without waiting for a person.** A workflow turns on GitHub's auto-merge for a Dependabot pull request, unless it is one of these. A person merges those, and each is reviewed like any other change:
+  - an update to anything that no lockfile pins, such as a GitHub Action or a container image;
+  - an update that moves a package to a new major version, even to fix a vulnerability;
+  - an update to a package that the repository keeps for a person;
+  - a pull request that anyone but Dependabot has pushed to, as when an update needs another change before its checks pass.
 
-  The workflow runs again on each push, and turns auto-merge off if one of these stops being true. GitHub merges the pull request once every check that `main` requires has passed. Those checks include everything `make check` runs. They stand in for the review (`HST-REV-1`), and a repository may add an automated review to them. The job that turns on auto-merge is the only one with write permission, and it never checks out or runs the pull request's code. A person merges every other update, which is reviewed like any other change: a major update, an update to a GitHub Action or a container image, and one that needs another change before its checks pass. A repository keeps for a person each package that its required checks never run, and each tool that runs with the secrets of a deployment or a release. It may keep others, such as a package below version 1.0 whose minor releases break.
+  A repository keeps for a person each package that its required checks never run, and each tool that runs with the secrets of a deployment or a release. It may keep others, such as a package below version 1.0 whose minor releases break.
+
+  The workflow runs again on each push, and turns auto-merge off if the pull request has become one of these. GitHub merges the pull request once every check that `main` requires has passed. Those checks include everything `make check` runs, and a repository may add an automated review to them. The job that turns on auto-merge is the only one with write permission, and it never checks out or runs the pull request's code.
 - `HST-TLG-28` **Add a dependency only when it is maintained, widely used and openly licensed**, judged as in [Choosing a tool](#choosing-a-tool). Say in the pull request what it is for. Don't add one for something the platform or a few lines of code already does.
 
 #### Development containers
