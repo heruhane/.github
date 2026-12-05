@@ -206,7 +206,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 - `HST-TLG-27` **Update weekly, in groups.** Dependabot covers every ecosystem the repository uses, including GitHub Actions, any development container images and any Dockerfiles. It should check weekly, and checks at least monthly. In each ecosystem, it groups minor and patch updates into one pull request, and gives each major update its own. An update is merged only once CI passes.
 - `HST-TLG-42` **Merge routine updates without waiting for a person.** A workflow turns on GitHub's auto-merge for a Dependabot pull request, unless it is one of these. A person merges those, and each is reviewed like any other change:
   - an update to anything that no lockfile pins, such as a GitHub Action or a container image;
-  - an update that moves a package to a new major version, even to fix a vulnerability;
+  - an update that is not a security, minor or patch update, or that moves a package to a new major version, even to fix a vulnerability;
   - an update to a package that the repository keeps for a person;
   - a pull request that anyone but Dependabot has pushed to, as when an update needs another change before its checks pass.
 
