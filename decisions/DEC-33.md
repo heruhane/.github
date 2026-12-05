@@ -3,7 +3,7 @@ id: DEC-33
 title: "Routine dependency updates merge without waiting for a person, and dependency alerts are on in every repository"
 date: 2026-12-05
 topics: tooling, security, process
-holding: "A workflow turns on GitHub's auto-merge for a Dependabot pull request that is a security update, or a minor or patch update, to packages pinned in a lockfile. It merges once every required check passes, and those checks stand in for the review. A person merges major updates, and updates to GitHub Actions and container images. Dependabot should check weekly, groups minor and patch updates, and has a cooldown of at least three days, which should be seven. The dependency graph, Dependabot alerts, Dependabot security updates and malware alerts are on in every repository, private or public. An alert is resolved within a week, and a malware alert at once. A fix to something a site or service runs or serves is released within the audit's week."
+holding: "A workflow turns on GitHub's auto-merge for a Dependabot pull request that is a security update, or a minor or patch update, to packages pinned in a lockfile, and that moves no package to a new major version. It merges once every required check passes, and those checks stand in for the review. A person merges major updates, updates to GitHub Actions and container images, and updates to the packages a repository keeps for a person. Dependabot should check weekly, groups minor and patch updates, and has a cooldown of at least three days, which should be seven. The dependency graph, Dependabot alerts, Dependabot security updates and malware alerts are on in every repository, private or public. An alert is resolved within a week, and a malware alert at once. A fix to something a site or service runs or serves is released within the audit's week."
 amended_by:
 superseded_by:
 amends: DEC-12, DEC-18, DEC-23, DEC-28
@@ -16,7 +16,7 @@ codified_in: STANDARDS.md, Supply chain; Review standard; Security standard; Pub
 
 *Decided 5 December 2026, in standards version 2026-12-05.1.*
 
-**Decided.** A Dependabot pull request merges automatically when it is a security update, or a minor or patch update, to packages pinned in a lockfile. A person merges the other updates. GitHub's dependency alerts are turned on in every repository, and not only in public ones. Two rules are added and six are changed, in four of the standards in [`STANDARDS.md`](../STANDARDS.md). No tool changes.
+**Decided.** A Dependabot pull request merges automatically when it is a security update, or a minor or patch update, to packages pinned in a lockfile, and moves no package to a new major version. A person merges the other updates, and any update to a package that the repository keeps for a person. GitHub's dependency alerts are turned on in every repository, and not only in public ones. Two rules are added and six are changed, in four of the standards in [`STANDARDS.md`](../STANDARDS.md). No tool changes.
 
 **Why.** The standards asked for every update to be reviewed, and then merged by whoever did the review. In a small organisation, that means a fix waits until someone remembers it. Three things make that wait the larger risk:
 
@@ -34,11 +34,13 @@ GOV.UK's developer documentation cites the advice of the UK's National Cyber Sec
 
 These guard packages that a lockfile pins. Nothing like them guards a GitHub Action or a container image, whose pins the reviewer checks. So a person still merges updates to those, and they are few. A person also merges a major update, because it often needs changes to the code. That includes a security update whose fix is only in a new major version. A person merges any update that needs another change before its checks pass.
 
+**Packages a repository keeps for a person.** The required checks protect only what they run. A lockfile can also pin packages that no required check runs, such as the dependencies of an occasional job. An update to one would merge untested, so a person merges it. A lockfile can also pin a tool that runs with the secrets of a deployment or a release. Such a tool is in the same position as a GitHub Action, and `HST-REV-3` already asks a person to read changes to deployment, so a person merges it too. A repository may keep other packages for a person without recording an exception. The usual case is a package below version 1.0, whose minor releases may break. Its `dependabot.yml` gives these packages a group of their own, so that they do not hold up the rest.
+
 **How this differs from what [DEC-12](DEC-12.md) rejected.** DEC-12 rejected letting an author merge their own work after a waiting period, because time passing is not a review. That still holds for work a person or agent writes. An update from Dependabot is a different kind of change. Nobody in the repository wrote it, it changes only versions, and its checks say whether it works. The wait is not counted as a review here. It gives others time to find a bad release.
 
 **The rules, each with what checks it:**
 
-- **`HST-TLG-42`, new: merge routine updates without waiting for a person.** A workflow turns on GitHub's auto-merge for a Dependabot pull request that meets the three conditions in the rule. It runs again on each push, and turns auto-merge off if someone other than Dependabot has pushed. GitHub does that itself only when the push comes from someone without write access. The job that does so is the only one with write permission, and it never checks out or runs the pull request's code. Branch protection checks that the update passed its required checks. The reviewer checks the workflow when it is added or changed.
+- **`HST-TLG-42`, new: merge routine updates without waiting for a person.** A workflow turns on GitHub's auto-merge for a Dependabot pull request that meets the four conditions in the rule. It runs again on each push, and turns auto-merge off if someone other than Dependabot has pushed. GitHub does that itself only when the push comes from someone without write access. The job that turns auto-merge on or off is the only one with write permission, and it never checks out or runs the pull request's code. Branch protection checks that the update passed its required checks. The reviewer checks the workflow when it is added or changed.
 - **`HST-TLG-27`, changed: update weekly, in groups.** Dependabot should check weekly, and still checks at least monthly. Weekly updates are smaller, and easier to trace when one breaks something. Minor and patch updates are grouped, one pull request for each ecosystem, so that weekly checks do not mean many pull requests. Each major update has its own, so that it does not hold up the others. The rule no longer asks for every update to be reviewed, because `HST-TLG-42` now says which are. The reviewer checks `dependabot.yml`.
 - **`HST-TLG-25`, changed: a cooldown in every ecosystem.** It was asked for only where pnpm had a wait. The reviewer checks `dependabot.yml`.
 - **`HST-TLG-21`, changed: the audit's week includes the release.** A fix on `main` protects nobody until it is deployed. Where a fix changes what a site or service runs or serves, it is released within the same week. Nothing checks this.
@@ -58,11 +60,12 @@ A repository may add an automated review to its required checks. A repository th
 
 **One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). These edits are one change: they move dependency fixes from waiting for a person to arriving automatically. The alerts open the pull requests, the workflow merges them, and the cooldown and groups make that safe and manageable. None of the parts does its job without the others.
 
-**Which of these have been tried.** One heruhane repository already has Dependabot security updates on while it is private, and sets the cooldown in every ecosystem, at three days. Nothing else here has been tried in a heruhane repository. The first repository to adopt this version checks three things in particular:
+**Which of these have been tried.** One heruhane repository already has Dependabot security updates on while it is private, and sets the cooldown in every ecosystem, at three days. Nothing else here has been tried in a heruhane repository. The first repository to adopt this version checks four things in particular:
 
 - **A security update that arrives less than a day after its release.** pnpm's wait fails its checks, and they must run again the next day before it can merge.
 - **Workflows that run on each merge to `main`.** GitHub does not start a workflow for an event made with a workflow's own token. A repository that deploys or runs checks on each merge confirms that they still run after an automatic merge.
 - **Groups and the cooldown together.** A grouped pull request should hold no release newer than the cooldown allows.
+- **A required check that needs an up-to-date branch.** Where `main` requires that, a pull request cannot merge while it is behind `main`. The repository confirms how soon Dependabot brings its branch up to date, so that a fix does not wait with nobody looking at it.
 
 Four alternatives were considered:
 
@@ -78,5 +81,6 @@ Four alternatives were considered:
 - **Add the workflow that turns on auto-merge**, with write permission in that one job, and require the checks of `make check` on `main`.
 - **Set a weekly schedule, groups and a cooldown** for each ecosystem in `dependabot.yml`, or say in the pull request why the schedule is monthly.
 - **Turn on the dependency alerts** in every repository, and as the organisation's default for new ones.
-- **Keep merging by hand** major updates and updates to GitHub Actions and container images, each reviewed like any other change.
+- **Keep merging by hand** major updates, updates to GitHub Actions and container images, and updates to the packages the repository keeps for a person, each reviewed like any other change.
+- **Name the packages kept for a person**: those the required checks never run, and tools that run with the secrets of a deployment or a release.
 - **Record what the first trial finds**, in the decision that adopts this version.
