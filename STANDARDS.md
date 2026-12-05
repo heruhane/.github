@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-01.2.*
+*Version 2026-12-05.1.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -163,7 +163,7 @@ These apply whatever the language:
 
 ### Rules
 
-The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decisions/DEC-10.md).
+The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decisions/DEC-10.md). Those for merging updates automatically are in [DEC-33](decisions/DEC-33.md).
 
 #### Installing and pinning
 
@@ -192,7 +192,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 - `HST-TLG-19` **Put fast checks at commit time.** The commit stage runs at least the formatters (in check mode), the linters and the type checkers. A repository may run more there, including its tests. A repository that runs its tests at push time instead records that as a decision.
 - `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push and pull request, as separate steps or jobs so that one failure doesn't hide another. It also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
 - `HST-TLG-21` **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code.
-  - A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory.
+  - A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory. A fix to something a site or service runs or serves is also released within that week.
   - If the wait before a new release is installed (see [Supply chain](#supply-chain)) would delay a fix beyond the week, exempt that one version from the wait, by its name and version, in `minimumReleaseAgeExclude`.
   - An advisory that has to be ignored is ignored by its ID, with the reason and a date to look at it again written next to it.
 
@@ -201,9 +201,18 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 - `HST-TLG-22` **Pin GitHub Actions to a full commit SHA**, with the version in a comment after it, as in `uses: actions/checkout@<sha> # vX.Y.Z`. A tag can be moved to different code, but a SHA cannot. Dependabot updates the SHA and the comment together.
 - `HST-TLG-23` **Give workflows only the permissions they need.** Set `permissions: contents: read` at the top of every workflow, and grant more to a single job only when it needs it. Check out with `persist-credentials: false` unless a later step pushes.
 - `HST-TLG-24` **Lint the CI workflows.** actionlint checks `.github/workflows/` in the commit stage and in CI. Pin it in `uv.lock` through the `actionlint-py` wheel, once that wheel has been checked like any other new dependency.
-- `HST-TLG-25` **Wait before installing a new release.** In `pnpm-workspace.yaml`, set `minimumReleaseAge` explicitly (1440 minutes, one day, or longer), so that a release that is hijacked and then withdrawn is never installed. Also set `trustPolicy: no-downgrade`, so that a version published with weaker provenance than an earlier one is refused. Give Dependabot a `cooldown` at least as long, so that it doesn't propose a version pnpm will refuse. The only release exempted from the wait is a fix that `HST-TLG-21` allows.
+- `HST-TLG-25` **Wait before installing a new release.** In `pnpm-workspace.yaml`, set `minimumReleaseAge` explicitly (1440 minutes, one day, or longer), so that a release that is hijacked and then withdrawn is never installed. Also set `trustPolicy: no-downgrade`, so that a version published with weaker provenance than an earlier one is refused. Give Dependabot a `cooldown` in every ecosystem. It is at least three days and should be seven, and is never shorter than pnpm's wait, so that Dependabot doesn't propose a version pnpm will refuse. The only release exempted from the wait is a fix that `HST-TLG-21` allows.
 - `HST-TLG-26` **Allow install scripts by name.** pnpm runs only the install scripts listed in `pnpm-workspace.yaml`.
-- `HST-TLG-27` **Update at least monthly, and review every update.** Dependabot covers every ecosystem the repository uses, including GitHub Actions, any development container images and any Dockerfiles. Every update is reviewed and merged only once CI passes. An upgrade that changes what a linter or type checker reports is reviewed like any other change.
+- `HST-TLG-27` **Update weekly, in groups.** Dependabot covers every ecosystem the repository uses, including GitHub Actions, any development container images and any Dockerfiles. It should check weekly, and checks at least monthly. In each ecosystem, it groups minor and patch updates into one pull request, and gives each major update its own. An update is merged only once CI passes.
+- `HST-TLG-42` **Merge routine updates without waiting for a person.** A workflow turns on GitHub's auto-merge for a Dependabot pull request, unless it is one of these. A person merges those, and each is reviewed like any other change:
+  - an update to anything that no lockfile pins, such as a GitHub Action or a container image;
+  - an update that is not a security, minor or patch update, or that moves a package to a new major version, even to fix a vulnerability;
+  - an update to a package that the repository keeps for a person;
+  - a pull request that anyone but Dependabot has pushed to, as when an update needs another change before its checks pass.
+
+  A repository keeps for a person each package that its required checks never run, and each tool that runs with the secrets of a deployment or a release. It may keep others, such as a package below version 1.0 whose minor releases break.
+
+  The workflow runs again on each push, and turns auto-merge off if the pull request has become one of these. GitHub merges the pull request once every check that `main` requires has passed. Those checks include everything `make check` runs, and a repository may add an automated review to them. The job that turns on auto-merge is the only one with write permission, and it never checks out or runs the pull request's code.
 - `HST-TLG-28` **Add a dependency only when it is maintained, widely used and openly licensed**, judged as in [Choosing a tool](#choosing-a-tool). Say in the pull request what it is for. Don't add one for something the platform or a few lines of code already does.
 
 #### Development containers
@@ -268,7 +277,7 @@ These newer tools could replace or join their category in a later version of thi
 | Renovate | Dependabot | Evidence that Dependabot cannot keep up with current pnpm releases |
 | zizmor | Adds security checks of CI workflows | A trial on heruhane workflows showing that its findings are worth acting on |
 
-*Checked by: the Git hooks and CI, which run the `make` targets. The targets check linting, formatting, types, tests, coverage and workflow linting. They also check that the copies of each runtime version match. CI checks that the development container builds when it changes. A scheduled CI workflow shows when an audit fails. The reviewer checks pins held outside a lockfile, workflow permissions, new dependencies, the other development container rules and the rest. Nothing checks that a failing audit is resolved within a week, that an ignored advisory is looked at again on its date, that a runtime is moved within six months, or that the tools to watch are reviewed each quarter.*
+*Checked by: the Git hooks and CI, which run the `make` targets. The targets check linting, formatting, types, tests, coverage and workflow linting. They also check that the copies of each runtime version match. CI checks that the development container builds when it changes. A scheduled CI workflow shows when an audit fails. Branch protection makes an update pass its required checks before it merges automatically. The reviewer checks pins held outside a lockfile, workflow permissions, new dependencies, the updates a person merges, the other development container rules and the rest. Nothing checks that a failing audit is resolved within a week, that its fix is released, that an ignored advisory is looked at again on its date, that a runtime is moved within six months, or that the tools to watch are reviewed each quarter.*
 
 ## Testing standard
 
@@ -283,9 +292,9 @@ The reasons are in [DEC-11](decisions/DEC-11.md).
 
 ## Review standard
 
-The reasons are in [DEC-12](decisions/DEC-12.md) and [DEC-28](decisions/DEC-28.md).
+The reasons are in [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md) and [DEC-33](decisions/DEC-33.md).
 
-- `HST-REV-1` **Have every software change reviewed by someone other than its author** before it reaches `main`. The reviewer is another person, or a separate coding agent that is told the change's purpose and nothing about how it was written.
+- `HST-REV-1` **Have every software change reviewed by someone other than its author** before it reaches `main`. The reviewer is another person, or a separate coding agent that is told the change's purpose and nothing about how it was written. The one exception is a dependency update that merges automatically, where its required checks stand in for the review (`HST-TLG-42`).
 - `HST-REV-2` **Review what the change claims.** A claim that something was tested is checked by running it. The reviewer also checks that:
   - the change does what it says and has tests;
   - names and structure are clear to someone new to the code;
@@ -293,7 +302,7 @@ The reasons are in [DEC-12](decisions/DEC-12.md) and [DEC-28](decisions/DEC-28.m
   - user-facing changes come with documentation and an accessibility check;
   - no personal data is logged, stored or sent anywhere unexpected.
 - `HST-REV-3` **Have a person read the riskiest changes.** A person should also read these before they reach `main`:
-  - security fixes;
+  - security fixes, other than dependency updates that merge automatically (`HST-TLG-42`);
   - changes to CI permissions, deployment, releases or the handling of secrets;
   - a change to a coding agent's instruction files, configuration or tool connections;
   - a change to how changes are reviewed;
@@ -385,12 +394,13 @@ The reasons are in [DEC-17](decisions/DEC-17.md).
 
 ## Security standard
 
-The reasons are in [DEC-18](decisions/DEC-18.md).
+The reasons are in [DEC-18](decisions/DEC-18.md) and [DEC-33](decisions/DEC-33.md).
 
 - `HST-SEC-1` **Protect accounts.** Everyone with admin or publishing rights uses phishing-resistant two-factor authentication (a passkey or hardware key) on GitHub, Cloudflare, domain registrars and package registries.
 - `HST-SEC-2` **Keep two people able to recover everything.** At least two people have admin access to every repository, domain, hosting account and package. Recovery codes are kept in a shared password manager. A written note says who to contact if the lead maintainer becomes unavailable.
 - `HST-SEC-3` **Keep secrets out of the repository.** Don't put them in code, issues or CI logs. Use GitHub environment secrets, and OIDC wherever a provider supports it. If a secret leaks, revoke it first and clean up afterwards. A secret pushed to a public repository has leaked, however quickly it is removed.
 - `HST-SEC-4` **Validate data from outside the program** at the boundary, before anything relies on it. That covers files, API responses and `localStorage` as well as user input.
+- `HST-SEC-5` **Turn on dependency alerts in every repository**, private or public. They are the dependency graph, Dependabot alerts, Dependabot security updates, and malware alerts where GitHub offers them. An organisation owner makes them the default for new repositories. An alert is resolved within a week, by updating the dependency or by dismissing the alert with the reason. A malware alert is acted on at once: remove the package, and treat every secret it could have read as leaked (`HST-SEC-3`).
 
 ### Reporting a vulnerability
 
@@ -402,7 +412,7 @@ This is heruhane's policy for reports from outside. It covers heruhane's reposit
 - **Do not go further than you need to show the problem.** Do not access other people's data or disrupt a service.
 - **What to expect.** heruhane is a small organisation. It reads every report, and works with the reporter on a fix. It does not yet promise a response time, and it does not offer a bug bounty. A reporter who would like to be credited when the problem is fixed says so in the report.
 
-*Checked by: GitHub, where the organisation requires two-factor authentication. It checks that GitHub accounts have it, but not which kind. The standard file checks look for secrets, and so does GitHub's secret scanning where it is available. The reviewer checks validation at the boundary. Nothing checks the accounts held elsewhere, or that two people can recover everything. Both depend on the organisation's owners. Nothing checks how a report is handled.*
+*Checked by: GitHub, where the organisation requires two-factor authentication. It checks that GitHub accounts have it, but not which kind. The standard file checks look for secrets, and so does GitHub's secret scanning where it is available. The reviewer checks validation at the boundary. Nothing checks the accounts held elsewhere, that two people can recover everything, or that dependency alerts are on. These depend on the organisation's owners. Nothing checks that an alert is resolved in time. Nothing checks how a report is handled.*
 
 ## Licensing standard
 
@@ -467,10 +477,9 @@ Before a repository becomes public:
 1. `HST-PUB-1` **Search its whole history** for secrets, personal data and private material, not only the latest commit. Making it public publishes all of it.
 2. `HST-PUB-2` **Add its licences** (see the [licensing standard](#licensing-standard)), and a support statement in the README.
 3. `HST-PUB-3` **Provide `SECURITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`**, either its own files or the organisation's defaults in `heruhane/.github`. The code of conduct is the Contributor Covenant.
-4. `HST-PUB-4` **Plan to turn on GitHub's security features** as soon as it is public. They are free on public repositories, and paid or unavailable on private ones. The features are:
+4. `HST-PUB-4` **Plan to turn on GitHub's security features** as soon as it is public. They are free on public repositories, and paid or unavailable on private ones. The dependency alerts of `HST-SEC-5` are already on. The features are:
    - private vulnerability reporting;
    - secret scanning with push protection;
-   - Dependabot security updates;
    - CodeQL;
    - dependency review that blocks known high or critical vulnerabilities.
 5. `HST-PUB-5` **Check its workflows for `pull_request_target`**, and never use it with code from forks.

@@ -4,7 +4,7 @@ title: "The public repository standard: check the history, and provide the commu
 date: 2026-10-30
 topics: process
 holding: "Before a repository becomes public, its whole history is searched for secrets, personal data and private material, and it gains licences, a support statement, a security policy, a code of conduct and a contributing guide, its own or the organisation's defaults in heruhane/.github. The code of conduct is the Contributor Covenant 3.0."
-amended_by:
+amended_by: DEC-33
 superseded_by:
 amends:
 supersedes:

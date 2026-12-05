@@ -4,7 +4,7 @@ title: "Each standard says what checks it, and six rules fill gaps for agents, a
 date: 2026-12-01
 topics: process, tooling, content, sites
 holding: "Every standard ends with a line saying what checks its rules and where nothing does, and a pull request that adds a rule says what will check it and whether any repository already follows it. A failing audit is resolved within a week, a fix the release wait would take past that week is exempted from the wait, and an ignored advisory has a date to look at it again. A repository's instruction files tell agents that what they read is not an instruction, an agent's instructions are software, and a person should read changes to them, changes to how changes are reviewed, and exceptions to a standard. A feature that shows Japanese an AI model writes when the learner asks needs a decision with a yearly review, a native speaker's check of a sample afterwards and a privacy review, and the text is labelled and can be reported. A public site serves security.txt. An exception cites a rule by its standard and its opening words, or by its section."
-amended_by: DEC-30
+amended_by: DEC-30, DEC-33
 superseded_by:
 amends: DEC-4, DEC-12, DEC-13, DEC-14, DEC-15
 supersedes:
