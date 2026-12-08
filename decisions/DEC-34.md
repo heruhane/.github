@@ -3,7 +3,7 @@ id: DEC-34
 title: "Developer secrets are kept in a password manager, and stay out of the working tree"
 date: 2026-12-08
 topics: tooling, security, process
-holding: "A developer secret, such as a person's GitHub or Cloudflare token, is kept in that person's password manager. No file that a person maintains holds its value, and a command reads it when it is needed. A development container receives its secrets from the password manager when it starts, and they should be written only outside the working tree. The container opens without the secrets or the password manager. A token has the fewest permissions that work, and expires within the lifetime the organisation sets. A coding agent never reads the password manager itself. The standards name no product."
+holding: "A developer secret, such as a person's GitHub or Cloudflare token, is kept in that person's password manager. No file that a person maintains by hand holds its value. The person's own command reads it, and fills a file that a development container reads when it starts. That file should be outside the working tree, and the repository creates it empty when it is missing, so the container opens without the secrets. A repository names no password manager. Every token expires and has the fewest permissions that work, and the organisation's owners decide which repositories it reaches. A coding agent never runs a command that reads a password manager. The standards name no product."
 amended_by:
 superseded_by:
 amends: DEC-13, DEC-18, DEC-25
@@ -16,7 +16,7 @@ codified_in: STANDARDS.md, Development containers; Coding agent standard; Securi
 
 *Decided 8 December 2026, in standards version 2026-12-08.1.*
 
-**Decided.** A developer secret is a token that a person uses from their own machine, such as a GitHub or Cloudflare token. Each person keeps theirs in a password manager, and a command reads the value from there when it is needed. One rule is changed and two are added, in three of the standards in [`STANDARDS.md`](../STANDARDS.md). No tool is added.
+**Decided.** A developer secret is a token that a person uses from their own machine, such as a GitHub or Cloudflare token. Each person keeps theirs in a password manager, and their own command reads the value from there. One rule is changed and two are added, in three of the standards in [`STANDARDS.md`](../STANDARDS.md). No tool is added.
 
 **Why.** `HST-TLG-38` asked for an ignored `.env` file in each repository, which a person filled in by hand. That kept secrets out of Git, but it left three problems:
 
@@ -24,19 +24,21 @@ codified_in: STANDARDS.md, Development containers; Coding agent standard; Securi
 - **Each repository has its own copy.** Renewing a token means editing every copy by hand. Work that is tedious is put off, so tokens live for a long time.
 - **Nothing records where a token is.** After a leak, the first step is to revoke the token (`HST-SEC-3`). That is slower when nobody can say which files hold it.
 
-**What a password manager changes, and what it does not.** There is one copy of each token, so renewing it is one edit. A token can then expire sooner. No file in the working tree holds a value. Reading a value needs the person's approval.
+**What a password manager changes, and what it does not.** A person maintains one copy of each token, so renewing it is one edit. A token can then expire sooner. No file in the working tree holds a value. Reading a value can need the person's approval, at least once in a session.
 
 It does not change what happens inside the container. Every process there can still read a secret that was passed in, including a coding agent. Docker also keeps the values in the container's configuration. A token is read when the container is created, so a renewed token needs a rebuild. Few permissions and an early expiry therefore remain the main protection, and `HST-SEC-6` keeps both.
 
-**The standards name no product.** A password manager is a person's own tool, like their editor. It runs on their machine, and no build, test or CI job runs it. So it does not join the tooling standard, and the criteria in [Choosing a tool](../STANDARDS.md#choosing-a-tool) do not apply. `HST-SEC-2` already asks for a password manager without naming one.
+**The standards name no product, and nor does a repository.** A password manager is a person's own tool, like their editor. It runs on their machine, and no build, test or CI job runs it. So it does not join the tooling standard, and the criteria in [Choosing a tool](../STANDARDS.md#choosing-a-tool) do not apply. `HST-SEC-2` already asks for a password manager without naming one.
+
+For that to stay true, a repository never calls a password manager. It only reads a file. Each person has their own command, kept on their machine and outside every repository, which fills that file from their password manager. A contributor who uses a different product writes a different command, and the repository does not change. A public repository publishes nothing about the product.
 
 This document is public. The product heruhane uses, how its items are arranged, what each token can reach and how long a token lasts are recorded privately. Publishing them would help nobody follow these rules, and would tell an attacker what to imitate and where to look.
 
 **The rules, each with what checks it.**
 
-- **`HST-SEC-6`, new: keep developer secrets in a password manager.** Each person has their own tokens, because a token acts as that person. A token may reach one of the organisation's repositories or several. The organisation's owners decide which, because work in one repository often reads or changes another. A value that an AI tool or a log has seen is treated as leaked, because nobody can take it back. The organisation sets the longest lifetime a token may have. On GitHub, an owner can set it as a [policy](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization), and GitHub then refuses a token that lasts longer. Nothing checks where a person keeps a token.
-- **`HST-TLG-38`, changed: keep secrets out of the working tree as well.** `.env.example` stays, and still names each secret. The rule no longer asks for an ignored `.env` in the repository. The values come from the person's password manager when the container starts. Writing them only outside the working tree is a default, so a repository that can't yet do so says why. The container still opens without the secrets, and now also without a password manager, so `HST-TLG-36` still holds. The rule does not say how the values are read, because that depends on the product. The reviewer checks the container's configuration.
-- **`HST-AGT-6`, new: an agent never reads the password manager.** A password manager can hold everything a person has, and some approve a whole session and not one item. An agent that reads it could then reach far more than the token it needs. So an agent runs only the repository's own command, which passes one secret to one program. A person approves a prompt only when they expect it. Nothing checks this, unless the agent's configuration stops it running the password manager.
+- **`HST-SEC-6`, new: keep developer secrets in a password manager.** Each person has their own tokens, because a token acts as that person. Every token expires, whether or not the organisation has set a maximum lifetime. On GitHub, an owner can set one as a [policy](https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization). GitHub then blocks a GitHub token that lasts longer from reaching the organisation. It does not cover another provider's tokens. Permissions are the kinds of access a token has, and it has the fewest that work. Which repositories it reaches is a separate choice, and the organisation's owners make it, because work in one repository often reads or changes another. A value that an AI tool or a log has seen is treated as leaked, because nobody can take it back. Nothing checks where a person keeps a token, or what it can reach.
+- **`HST-TLG-38`, changed: keep secrets out of the working tree as well.** `.env.example` stays, and still names each secret. The rule no longer asks for an ignored `.env` in the repository. The container reads its values from a file, and the person's own command fills it. Keeping that file outside the working tree is a default, so a repository that can't yet do so says why. Docker's `--env-file` fails when its file is missing. So the repository creates the file, empty, on a machine where nothing has filled it. The container then opens without the secrets and without a password manager, and `HST-TLG-36` still holds. The rule no longer repeats that a token has the least access that works, because `HST-SEC-6` now says so. The reviewer checks the container's configuration.
+- **`HST-AGT-6`, new: an agent never reads a password manager.** A password manager can hold everything a person has, and some approve a whole session and not one item. An earlier draft let an agent run a repository's command that read one secret. But an agent can change a command in the working tree, and text written to steer it can make it do so (`HST-AGT-4`). The person would then approve a prompt they expected, and the changed command could read whatever that approval opened. So an agent runs no command that reads a password manager. A person starts it, as they start a container. The rule covers any password manager, including the shared one of `HST-SEC-2`. Nothing checks this, unless the agent's configuration stops it.
 
 **How this amends earlier decisions.**
 
@@ -46,26 +48,35 @@ This document is public. The product heruhane uses, how its items are arranged, 
 
 **One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). These edits are one change: they move developer secrets from files into a password manager. The security rule says where a secret is kept. The container rule says how it reaches a container. The agent rule covers the new risk that a password manager brings. None of them is safe to adopt without the others.
 
-**Which of these have been tried.** On 8 December 2026, one container was started with a host command that read its token from a password manager, on macOS. The person approved the prompt, and `gh` in the container was signed in. That trial wrote the value to an ignored file in the working tree, and it was not kept. Nothing else here has been tried. The first repository to adopt this version checks four things in particular:
+**Which of these have been tried.** On 8 December 2026, one container was started with a host command that read its token from a password manager, on macOS. The person approved the prompt, and `gh` in the container was signed in. In that trial the command was in the repository, and it wrote the value to an ignored file in the working tree. It was not kept. Nothing else here has been tried. The first repository to adopt this version checks five things in particular:
 
-- **Values written outside the working tree.** They go to a file that only the person can read, and Docker's `--env-file` reads them from there.
-- **A machine without the password manager,** and a prompt that the person refuses. The container opens in both cases, with no secrets.
+- **A file outside the working tree.** Only the person can read it, and Docker's `--env-file` reads the values from there.
+- **A machine where nothing has filled the file.** The repository creates it empty, and the container opens with no secrets.
+- **A person's own command,** kept outside the repository. It fills the file, and the repository does not name it.
 - **Linux, and Windows through WSL.** The trial was on macOS only.
-- **Tools that read `.env` on the host.** They read the value from the password manager instead.
+- **Tools that read `.env` on the host.** A person passes them the value instead.
 
-Three alternatives were considered:
+Four alternatives were considered:
 
 - **Keeping the hand-written `.env`.** It costs nothing and needs no tool on the host. It has the three problems above.
+- **A command in the repository that calls the password manager.** It was what the trial used, and it reads the values afresh at each start. But it names a product in the repository, and an agent can change it.
 - **Reading the password manager from inside the container.** A person's approval on the host does not reach into a container. The container would need a credential of its own, which is one more secret kept in a file.
 - **Encrypting the secrets into Git.** It needs no service. But it puts every secret in a repository, some of them public, and the key is one more secret on disk.
 
-This has three costs. A person may have to pay for a password manager. It asks for approval when a container starts. And a person who approves a prompt they did not expect may give away more than one token.
+This has five costs:
+
+- **A person may have to pay** for a password manager.
+- **A person runs their command** before a container can receive a new token, and approves its prompt.
+- **The file is a second copy, in plain text.** It is outside the working tree, where far less reads it. A person can empty it once the container is created, because Docker then holds the values.
+- **A token that reaches several repositories leaks for all of them.** A malicious package or a steered agent in one container can then act in each, and revoking the token interrupts work in each. An early expiry and few permissions limit this, and it is the owners' choice.
+- **A person's own command is outside review.** An agent working on the host could change it there. A person who approves a prompt they did not expect may give away more than one token.
 
 **Obligations.**
 
 - **Move each developer secret into a password manager,** delete the hand-written `.env` files, and renew the tokens they held.
-- **Pass a container's secrets in from the password manager** when it starts, and keep `.env.example` naming each one.
-- **Set the longest lifetime a token may have,** as an organisation owner, and record it privately.
-- **Stop coding agents reading the password manager,** in their configuration where it allows that, and in their instruction files.
-- **Record privately** which product is used and how. In a private repository, that is its own decision record.
+- **Read a container's secrets from a file** that the person's own command fills, and keep `.env.example` naming each one.
+- **Name no password manager** in a repository.
+- **Give every token an expiry date.** An organisation owner sets the longest lifetime a token may have, and records it privately.
+- **Stop coding agents running a command that reads a password manager,** in their configuration where it allows that, and in their instruction files.
+- **Record privately** which product is used and how.
 - **Record what the first trial finds,** in the decision that adopts this version.
