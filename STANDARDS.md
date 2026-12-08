@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-05.1.*
+*Version 2026-12-08.1.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -217,7 +217,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 
 #### Development containers
 
-A repository with code should have a development container in `.devcontainer/`, so that a new contributor can run the tests within ten minutes of cloning. The project also works without it on Linux, macOS and Windows through WSL. These rules say how to set one up, and each repository decides what it contains. The reasons are in [DEC-25](decisions/DEC-25.md).
+A repository with code should have a development container in `.devcontainer/`, so that a new contributor can run the tests within ten minutes of cloning. The project also works without it on Linux, macOS and Windows through WSL. These rules say how to set one up, and each repository decides what it contains. The reasons are in [DEC-25](decisions/DEC-25.md) and [DEC-34](decisions/DEC-34.md).
 
 - `HST-TLG-29` **Set it up with `make setup`**, so that a container, a contributor's machine and CI install the same tools the same way. `postCreateCommand` runs it, directly or through a script, and installs the Git hooks. It can be run again safely, and needs no manual step apart from providing optional secrets. `make check` then passes.
 - `HST-TLG-30` **Build from a Dockerfile**, rather than naming an `image` in `devcontainer.json`, because Dependabot's `docker` updates read Dockerfiles and not `devcontainer.json`.
@@ -228,7 +228,7 @@ A repository with code should have a development container in `.devcontainer/`, 
 - `HST-TLG-35` **Lock any development container features.** Prefer the Dockerfile. A repository that does use a feature commits `devcontainer-lock.json` and adds Dependabot's `devcontainers` updates.
 - `HST-TLG-36` **Make it open on any contributor's machine.** Don't require a host path, or a file on the host that a new contributor won't have. It should work on both x86-64 and ARM64. A repository that needs something from the host records an exception.
 - `HST-TLG-37` **Keep host and container builds apart.** `.venv` and `node_modules` should be in named volumes, so that a build for one operating system doesn't overwrite a build for the other. Docker creates a new volume owned by root, so the setup script takes ownership of it.
-- `HST-TLG-38` **Keep secrets out of the image and out of Git.** Commit a `.env.example` that names each secret, keep `.env` ignored by Git, and pass the values in when the container starts. The container opens without them, and only the steps that need a secret fail. Give each token the least access that works, because everything running in the container can read it, including coding agents.
+- `HST-TLG-38` **Keep secrets out of the image, out of Git and out of the working tree.** Commit a `.env.example` that names each secret, with no values. When the container is created, it reads the values from a file that should be outside the working tree. The person's own command fills that file from their password manager (`HST-SEC-6`). The repository names no password manager, and creates the file empty when it is missing. The container then opens without the secrets, and only the steps that need a secret fail. Everything running in the container can read a secret, including coding agents, so `HST-SEC-6` limits each token.
 - `HST-TLG-39` **Put the project's tools first on `PATH` in every shell.** Set `PATH` and `VIRTUAL_ENV` in `remoteEnv`, where `${containerEnv:PATH}` is expanded. Check both an editor terminal and a login shell, which is what many coding agents use.
 - `HST-TLG-40` **Build it in CI when it changes.** Whenever `.devcontainer/` changes, a workflow should build the container and run `make check` inside it. An update that breaks the container is then found before it is merged.
 - `HST-TLG-41` **Compare screenshots only in the container**, in a repository that compares them, because fonts and rendering differ between systems. Install the fonts explicitly. Have the container set an environment variable that turns the comparisons on. Record the baselines again whenever the base image or the fonts change.
@@ -312,7 +312,7 @@ The reasons are in [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md) 
 
 ## Coding agent standard
 
-The reasons are in [DEC-13](decisions/DEC-13.md) and [DEC-28](decisions/DEC-28.md).
+The reasons are in [DEC-13](decisions/DEC-13.md), [DEC-28](decisions/DEC-28.md) and [DEC-34](decisions/DEC-34.md).
 
 - `HST-AGT-1` **The same rules apply to coding agents.** The person who asks for a change is responsible for it, whoever wrote it.
 - `HST-AGT-2` **Name the agent.** Every commit an agent makes ends with a `Co-Authored-By:` trailer naming the agent and model. Anything an agent posts under a person's account says who wrote it.
@@ -323,8 +323,9 @@ The reasons are in [DEC-13](decisions/DEC-13.md) and [DEC-28](decisions/DEC-28.m
   - the agent's own configuration;
   - those instruction files.
 - `HST-AGT-5` **An agent's instructions are software.** A change to an agent's instruction files, configuration or tool connections is a software change, and is reviewed as one (see the [review standard](#review-standard)).
+- `HST-AGT-6` **An agent never reads a password manager.** It never runs a command that reads one, and never prints a secret. A person starts such a command themselves, and approves a password manager's prompt only when they expect it.
 
-*Checked by: the reviewer, who checks trailers, and changes to an agent's instruction files, configuration or tool connections. The reviewer sees such a change only where the repository's required review covers those files. The reviewer also checks that the instruction files say what an agent may take as an instruction. Nothing checks that a post says who wrote it, what is pasted into an AI tool, or what an agent then does with what it reads.*
+*Checked by: the reviewer, who checks trailers, and changes to an agent's instruction files, configuration or tool connections. The reviewer sees such a change only where the repository's required review covers those files. The reviewer also checks that the instruction files say what an agent may take as an instruction. Nothing checks that a post says who wrote it, what is pasted into an AI tool, whether an agent reads a password manager, or what an agent then does with what it reads.*
 
 ## Japanese language content standard
 
@@ -394,13 +395,14 @@ The reasons are in [DEC-17](decisions/DEC-17.md).
 
 ## Security standard
 
-The reasons are in [DEC-18](decisions/DEC-18.md) and [DEC-33](decisions/DEC-33.md).
+The reasons are in [DEC-18](decisions/DEC-18.md), [DEC-33](decisions/DEC-33.md) and [DEC-34](decisions/DEC-34.md).
 
 - `HST-SEC-1` **Protect accounts.** Everyone with admin or publishing rights uses phishing-resistant two-factor authentication (a passkey or hardware key) on GitHub, Cloudflare, domain registrars and package registries.
 - `HST-SEC-2` **Keep two people able to recover everything.** At least two people have admin access to every repository, domain, hosting account and package. Recovery codes are kept in a shared password manager. A written note says who to contact if the lead maintainer becomes unavailable.
 - `HST-SEC-3` **Keep secrets out of the repository.** Don't put them in code, issues or CI logs. Use GitHub environment secrets, and OIDC wherever a provider supports it. If a secret leaks, revoke it first and clean up afterwards. A secret pushed to a public repository has leaked, however quickly it is removed.
 - `HST-SEC-4` **Validate data from outside the program** at the boundary, before anything relies on it. That covers files, API responses and `localStorage` as well as user input.
 - `HST-SEC-5` **Turn on dependency alerts in every repository**, private or public. They are the dependency graph, Dependabot alerts, Dependabot security updates, and malware alerts where GitHub offers them. An organisation owner makes them the default for new repositories. An alert is resolved within a week, by updating the dependency or by dismissing the alert with the reason. A malware alert is acted on at once: remove the package, and treat every secret it could have read as leaked (`HST-SEC-3`).
+- `HST-SEC-6` **Keep developer secrets in a password manager.** A developer secret is a token a person uses from their own machine, such as a GitHub or Cloudflare token. Each person keeps their own. No file that a person maintains by hand holds its value: their own command reads it from the password manager when it is used, or when a container is created. Every token expires, within the organisation's maximum lifetime where one is set. It has the fewest permissions that work. Which of the organisation's repositories it reaches, one or several, is for the organisation's owners to decide. A value that an AI tool or a log has seen has leaked (`HST-SEC-3`).
 
 ### Reporting a vulnerability
 
@@ -412,7 +414,7 @@ This is heruhane's policy for reports from outside. It covers heruhane's reposit
 - **Do not go further than you need to show the problem.** Do not access other people's data or disrupt a service.
 - **What to expect.** heruhane is a small organisation. It reads every report, and works with the reporter on a fix. It does not yet promise a response time, and it does not offer a bug bounty. A reporter who would like to be credited when the problem is fixed says so in the report.
 
-*Checked by: GitHub, where the organisation requires two-factor authentication. It checks that GitHub accounts have it, but not which kind. The standard file checks look for secrets, and so does GitHub's secret scanning where it is available. The reviewer checks validation at the boundary. Nothing checks the accounts held elsewhere, that two people can recover everything, or that dependency alerts are on. These depend on the organisation's owners. Nothing checks that an alert is resolved in time. Nothing checks how a report is handled.*
+*Checked by: GitHub, where the organisation requires two-factor authentication. It checks that GitHub accounts have it, but not which kind. The standard file checks look for secrets, and so does GitHub's secret scanning where it is available. The reviewer checks validation at the boundary. Nothing checks the accounts held elsewhere, that two people can recover everything, or that dependency alerts are on. These depend on the organisation's owners. Nothing checks that an alert is resolved in time. Once an owner sets a limit, GitHub blocks a GitHub token that outlasts it. Nothing checks where a person keeps a token, or what it can reach. Nothing checks how a report is handled.*
 
 ## Licensing standard
 
