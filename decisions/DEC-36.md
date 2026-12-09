@@ -4,7 +4,7 @@ title: "Review agents: recommended names, and what a shared name means"
 date: 2026-12-09
 topics: process
 holding: "The review standard recommends four names for review agents, each with the question it answers: engineer-review, architect-review, sre-review and cyber-assurance. An agent with one of those names answers that question in every repository. Its definition says what its verdict means, and the repository's instruction files name the gate, which should be engineer-review. An agent is taken from the repository being worked in, and a copied definition is rewritten and reviewed there. A review agent returns APPROVE or REQUEST CHANGES, starts with no memory of how the work was written, never commits or merges, and should change nothing but its own report."
-amended_by: DEC-41
+amended_by: DEC-41, DEC-43
 superseded_by:
 amends: DEC-12
 supersedes:
