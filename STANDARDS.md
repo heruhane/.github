@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-09.2.*
+*Version 2026-12-09.3.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -39,9 +39,17 @@ A repository adopts the standards it chooses, and does not have to adopt them al
 
 To adopt standards, a repository records a decision. The decision names the standards the repository follows and the version of this document, and lists any exceptions (see [Exceptions](#exceptions)). The document has one version, which covers every standard in it. So a repository follows one version for everything it has adopted ([DEC-4](decisions/DEC-4.md)).
 
+A repository that has adopted standards also says so in a file of its own, `docs/STANDARDS.md` ([DEC-38](decisions/DEC-38.md)). The file begins by saying that it is that repository's own statement, and links to this document. It says where the repository stands now, and gives:
+
+- the version of this document that the repository follows, with a link to that version and to the decision that adopted it;
+- the standards it has adopted, and the ones it has not;
+- each exception that is still open: the rule's code, the reason in a line, when the exception ends or is next reviewed, and the decision that records it.
+
+The decisions stay the record of why, and of how the repository got there. The file is changed in a pull request that records a decision, or that ends an exception as its decision says. Where the file and the decisions disagree, the decisions are right, and any pull request may correct the file to match them. It lists every open exception from the day it is written, including those recorded earlier. It holds no rules of the repository's own. A rule that one repository sets for itself is a decision of that repository, and a rule worth sharing is proposed for this document.
+
 To adopt another standard, a repository records a new decision.
 
-To move to a newer version, a repository reads the [Version history](#version-history) for the changes since its current version. Where an entry names the code of a rule that changed, the repository reads again any exception it has to that rule, and keeps, changes or ends it. It then records the move in a new decision, together with anything it has not yet done. A repository does not have to adopt a new version on the day it is published, but it checks for one at least once a quarter.
+To move to a newer version, a repository reads the [Version history](#version-history) for the changes since its current version. Where an entry names the code of a rule that changed, the repository reads again any exception it has to that rule, and keeps, changes or ends it. It then records the move in a new decision, together with anything it has not yet done, and writes or updates its `docs/STANDARDS.md`. A repository does not have to adopt a new version on the day it is published, but it checks for one at least once a quarter.
 
 A decision can be kept in whatever form the repository already uses for its decisions, such as a file in a `docs/decisions/` folder. Each one gives at least:
 
@@ -190,7 +198,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
   - In pre-commit, each lint, format, type-check and test hook is a `repo: local` hook with `language: system` in `.pre-commit-config.yaml`. `pre-commit/pre-commit-hooks` is the one fetched repository allowed, pinned by its `rev:`.
   - In Lefthook, each of those hooks is a job with `run:` in `lefthook.yml`, with no `remotes`. For the standard file checks, jobs run the commands of the `pre-commit-hooks` package. Where the repository has Python, they run through `uv run --locked`, with the package in its `dev` group. Otherwise they run through `uvx --from pre-commit-hooks==<version>`, with that command in one entry under `templates:`, so that the version has one pin.
 - `HST-TLG-19` **Put fast checks at commit time.** The commit stage runs at least the formatters (in check mode), the linters and the type checkers. A repository may run more there, including its tests. A repository that runs its tests at push time instead records that as a decision.
-- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push and pull request, as separate steps or jobs so that one failure doesn't hide another. It also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
+- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push, as separate steps or jobs so that one failure doesn't hide another. One run for each push is enough: every commit of a pull request arrives by a push, so CI need not run again for the pull request. A repository that takes pull requests from forks runs CI on those too, because a fork's commits are not pushed to it. A repository that runs CI once should have branch protection require a branch to be up to date before it merges, because a run on a push does not check the branch merged with `main`. CI also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
 - `HST-TLG-21` **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code.
   - A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory. A fix to something a site or service runs or serves is also released within that week.
   - If the wait before a new release is installed (see [Supply chain](#supply-chain)) would delay a fix beyond the week, exempt that one version from the wait, by its name and version, in `minimumReleaseAgeExclude`.
@@ -507,7 +515,7 @@ Before a repository becomes public:
 
 ## Exceptions
 
-A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception.
+A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception. Each exception that is still open is also listed in the repository's `docs/STANDARDS.md` (see [Adopting the standards](#adopting-the-standards)).
 
 The decision says where the repository differs. It names the tool, or cites the rule by its code, as in `HST-WEB-1` (see [Rule codes](#rule-codes)). Where the rule has several parts, the decision says which part. Something with no code is cited by its standard and its section, as in: tooling standard, "Development containers", first paragraph. An exception recorded before version 2026-12-01.2 stays valid as it was written.
 
