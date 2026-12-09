@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-09.3.*
+*Version 2026-12-09.4.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -225,7 +225,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
 
 #### Development containers
 
-A repository with code should have a development container in `.devcontainer/`, so that a new contributor can run the tests within ten minutes of cloning. The project also works without it on Linux, macOS and Windows through WSL. These rules say how to set one up, and each repository decides what it contains. The reasons are in [DEC-25](decisions/DEC-25.md) and [DEC-34](decisions/DEC-34.md).
+A repository with code should have a development container in `.devcontainer/`, so that a new contributor can run the tests within ten minutes of cloning. The project also works without it on Linux, macOS and Windows through WSL. These rules say how to set one up, and each repository decides what it contains. The reasons are in [DEC-25](decisions/DEC-25.md), [DEC-34](decisions/DEC-34.md) and [DEC-39](decisions/DEC-39.md).
 
 - `HST-TLG-29` **Set it up with `make setup`**, so that a container, a contributor's machine and CI install the same tools the same way. `postCreateCommand` runs it, directly or through a script, and installs the Git hooks. It can be run again safely, and needs no manual step apart from providing optional secrets. `make check` then passes.
 - `HST-TLG-30` **Build from a Dockerfile**, rather than naming an `image` in `devcontainer.json`, because Dependabot's `docker` updates read Dockerfiles and not `devcontainer.json`.
@@ -240,6 +240,7 @@ A repository with code should have a development container in `.devcontainer/`, 
 - `HST-TLG-39` **Put the project's tools first on `PATH` in every shell.** Set `PATH` and `VIRTUAL_ENV` in `remoteEnv`, where `${containerEnv:PATH}` is expanded. Check both an editor terminal and a login shell, which is what many coding agents use.
 - `HST-TLG-40` **Build it in CI when it changes.** Whenever `.devcontainer/` changes, a workflow should build the container and run `make check` inside it. An update that breaks the container is then found before it is merged.
 - `HST-TLG-41` **Compare screenshots only in the container**, in a repository that compares them, because fonts and rendering differ between systems. Install the fonts explicitly. Have the container set an environment variable that turns the comparisons on. Record the baselines again whenever the base image or the fonts change.
+- `HST-TLG-43` **Name the container after the repository.** `devcontainer.json` should pass Docker `--name` with the repository's own name, as in `"runArgs": ["--name", "<repository>"]`, so that the container can be told from another project's wherever containers are listed. Docker allows one container of a name on a machine, so a person who opens two checkouts of the repository at once changes the name in one of them.
 
 ### Conditional tools
 
