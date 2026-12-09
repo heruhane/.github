@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-08.1.*
+*Version 2026-12-09.1.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -61,9 +61,9 @@ The pull request:
 - when it adds a rule, says what will check the rule, and whether any repository already follows it;
 - when it adds, moves or removes a rule, follows [Rule codes](#rule-codes);
 - writes its changes in plain English, with most sentences no longer than 25 words ([DEC-29](decisions/DEC-29.md));
-- keeps this document within 64 KiB, which is 65,536 bytes ([DEC-32](decisions/DEC-32.md)).
+- keeps this document within 128 KiB, which is 131,072 bytes ([DEC-32](decisions/DEC-32.md), [DEC-35](decisions/DEC-35.md)).
 
-A pull request that would take the document over that size cuts words. It may also move out text that a repository does not need in order to follow its standards, as the version history was moved. It never removes a rule only to make room. The limit is raised only by a decision, and then to 128 KiB.
+A pull request that would take the document over that size cuts words. It may also move out text that a repository does not need in order to follow its standards, as the version history was moved. It never removes a rule only to make room. The limit is raised only by a decision, and then to 256 KiB.
 
 A decision in `decisions/` is a file named `DEC-N.md`, numbered in order, in the same form as [DEC-1](decisions/DEC-1.md). It is never rewritten afterwards. A later decision that changes an earlier one names it in `amends` or `supersedes`, and the earlier file gains the matching `amended_by` or `superseded_by`.
 
