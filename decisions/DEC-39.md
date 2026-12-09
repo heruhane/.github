@@ -4,7 +4,7 @@ title: "A development container is named after its repository"
 date: 2026-12-09
 topics: tooling
 holding: "A repository's devcontainer.json should pass Docker --name with the repository's own name, through runArgs, so that the container can be told from another project's wherever containers are listed. Docker allows one container of a name on a machine, so a person who opens two checkouts at once changes the name in one."
-amended_by:
+amended_by: DEC-41
 superseded_by:
 amends: DEC-25
 supersedes:

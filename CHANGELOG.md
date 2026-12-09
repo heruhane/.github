@@ -4,6 +4,48 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-09.6
+
+The standards were cut to what a repository needs written down, from 70,540 bytes to 39,265, and the size limit returns from 128 KiB to 64 KiB ([DEC-41](decisions/DEC-41.md)). All fifteen standards stay, with 104 of the 127 coded rules. Every kept rule was reworded more briefly, and keeps its code. No rule was added, and no kept rule asks more than it did. A repository that follows version 2026-12-09.5 already follows this one. When it moves, it reads again each place where it cites a code named below.
+
+Retired 23 rules.
+
+- Joined into another rule: `HST-CTG-5`, `HST-CTG-6`, `HST-CTG-7` and `HST-CTG-8` into `HST-CTG-4`; `HST-TLG-15` into `HST-TLG-14`; `HST-TLG-30` and `HST-TLG-35` into `HST-TLG-31`; `HST-TLG-32` into `HST-TLG-8`.
+- Now practice, and no longer rules: `HST-CTG-3`, `HST-TLG-33`, `HST-TLG-34`, `HST-TLG-36`, `HST-TLG-37`, `HST-TLG-39`, `HST-TLG-40`, `HST-TLG-41`, `HST-TLG-43`, `HST-REV-4`, `HST-REV-6`, `HST-WEB-10`, `HST-SVC-2`, `HST-SVC-3` and `HST-SVC-4`.
+
+Changed 23 rules, each of which now asks less, or holds what a joined rule asked.
+
+- `HST-CTG-4` holds the steps for making a change, without the Git commands for each.
+- `HST-TLG-3` no longer says when a small tool may have one maintainer.
+- `HST-TLG-7` holds the rule of one pin for each tool, which was a principle with no code.
+- `HST-TLG-8` and `HST-TLG-14` hold the rules joined into them.
+- `HST-TLG-18` no longer says how to configure pre-commit and Lefthook.
+- `HST-TLG-27` no longer repeats that an update merges only once CI passes, which `HST-CTG-11` says.
+- `HST-TLG-29` no longer mentions manual steps.
+- `HST-TLG-31` no longer recommends a base image.
+- `HST-TLG-38` no longer asks the repository to create the secrets file when it is missing.
+- `HST-TLG-42` no longer says which other packages a repository may keep for a person.
+- `HST-REV-5` lets a gate of any name check what `HST-REV-2` asks, or check that another agent did.
+- `HST-REV-8` no longer covers an agent that fixes what it finds.
+- `HST-AGT-6` no longer covers a password manager's prompt.
+- `HST-JPL-5` no longer asks for a trial on a slow connection.
+- `HST-WEB-1`, `HST-WEB-4` and `HST-WEB-9` no longer name the configuration file, the schema library or Astro's support for a Content Security Policy.
+- `HST-WEB-2` no longer asks for a message where a feature needs JavaScript, or for a reason in the pull request.
+- `HST-WEB-11` no longer gives the file's encoding.
+- `HST-PRV-5` no longer covers what people put in bug reports.
+- `HST-SEC-5` and `HST-SEC-6` no longer say what the organisation's owners set.
+
+These parts had no codes, and also changed.
+
+- The policy for reporting a vulnerability left the security standard. [`SECURITY.md`](SECURITY.md) is now the policy.
+- The service standard asks the decision behind a service to say how it is backed up, restored, monitored and supported, and how an incident is handled.
+- The review standard no longer has a table of recommended agent names.
+- The tooling standard no longer has its principles for running tools, or the lists "Not yet covered" and "Tools to watch".
+- Each "Checked by" line now names the tools that check a standard's rules, and the rules that nothing checks. The reviewer checks the rest.
+- The form of a decision file moved to [`README.md`](README.md).
+
+The text that left is still in [version 2026-12-09.5](https://github.com/heruhane/.github/blob/fb16a96d57d02de2e0678be777fdfeee8e9f7589/STANDARDS.md).
+
 ## 2026-12-09.5
 
 The version history moved from `README.md` to this file, [`CHANGELOG.md`](CHANGELOG.md), with one heading for each version in place of a row of a table ([DEC-40](decisions/DEC-40.md)). The entries are as they were written. A pull request to the standards now adds its entry here, at the top. The standards are not published as GitHub releases, and their versions are not tagged, for the time being. No rule was added, changed or retired.
