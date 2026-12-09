@@ -51,7 +51,7 @@ This has two costs:
 
 **Whether any repository already follows it.** Every repository whose CI runs on `push` for all branches meets the new wording, as it met the old. One repository has removed its `pull_request` trigger in a pull request that was open when this was decided. That pull request's own check came from its push run alone, which shows that branch protection accepts it.
 
-**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). This pull request changes one rule.
+**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). This rule is in the same pull request as [DEC-38](DEC-38.md), which has each repository state what it has adopted. They are separate changes. The owner chose to review and merge them together, as one version, so that a repository moves to both in one step.
 
 **Obligations.**
 

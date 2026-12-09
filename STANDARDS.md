@@ -39,9 +39,17 @@ A repository adopts the standards it chooses, and does not have to adopt them al
 
 To adopt standards, a repository records a decision. The decision names the standards the repository follows and the version of this document, and lists any exceptions (see [Exceptions](#exceptions)). The document has one version, which covers every standard in it. So a repository follows one version for everything it has adopted ([DEC-4](decisions/DEC-4.md)).
 
+A repository that has adopted standards also says so in a file of its own, `docs/STANDARDS.md` ([DEC-38](decisions/DEC-38.md)). The file says where the repository stands now, and gives:
+
+- the version of this document that the repository follows, with a link to that version and to the decision that adopted it;
+- the standards it has adopted, and the ones it has not;
+- each exception that is still open: the rule's code, the reason in a line, when the exception ends or is next reviewed, and the decision that records it.
+
+The decisions stay the record of why, and of how the repository got there. The file is changed only in a pull request that records a decision, or that ends an exception as its decision says. It lists every open exception from the day it is written, including those recorded earlier. It holds no rules of the repository's own. A rule that one repository sets for itself is a decision of that repository, and a rule worth sharing is proposed for this document.
+
 To adopt another standard, a repository records a new decision.
 
-To move to a newer version, a repository reads the [Version history](#version-history) for the changes since its current version. Where an entry names the code of a rule that changed, the repository reads again any exception it has to that rule, and keeps, changes or ends it. It then records the move in a new decision, together with anything it has not yet done. A repository does not have to adopt a new version on the day it is published, but it checks for one at least once a quarter.
+To move to a newer version, a repository reads the [Version history](#version-history) for the changes since its current version. Where an entry names the code of a rule that changed, the repository reads again any exception it has to that rule, and keeps, changes or ends it. It then records the move in a new decision, together with anything it has not yet done, and updates its `docs/STANDARDS.md`. A repository does not have to adopt a new version on the day it is published, but it checks for one at least once a quarter.
 
 A decision can be kept in whatever form the repository already uses for its decisions, such as a file in a `docs/decisions/` folder. Each one gives at least:
 
@@ -507,7 +515,7 @@ Before a repository becomes public:
 
 ## Exceptions
 
-A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception.
+A repository may differ from a standard it has adopted only through a decision in its own decision record. Not adopting a standard is not an exception. Each exception that is still open is also listed in the repository's `docs/STANDARDS.md` (see [Adopting the standards](#adopting-the-standards)).
 
 The decision says where the repository differs. It names the tool, or cites the rule by its code, as in `HST-WEB-1` (see [Rule codes](#rule-codes)). Where the rule has several parts, the decision says which part. Something with no code is cited by its standard and its section, as in: tooling standard, "Development containers", first paragraph. An exception recorded before version 2026-12-01.2 stays valid as it was written.
 
