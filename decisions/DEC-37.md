@@ -3,7 +3,7 @@ id: DEC-37
 title: "CI runs once for each push, and need not run again for the pull request"
 date: 2026-12-09
 topics: tooling
-holding: "CI runs every part of make check on every push. One run for each push is enough: every commit of a pull request arrives by a push, so CI need not run again for the pull request. A repository that takes pull requests from forks runs CI on those too. A repository may still run CI on both."
+holding: "CI runs every part of make check on every push. One run for each push is enough: every commit of a pull request arrives by a push, so CI need not run again for the pull request. A repository that takes pull requests from forks runs CI on those too. A repository that runs CI once should have branch protection require a branch to be up to date before it merges. A repository may still run CI on both."
 amended_by:
 superseded_by:
 amends:
@@ -44,14 +44,14 @@ Three alternatives were considered:
 
 This has two costs:
 
-- **A pull request is no longer checked as merged with `main`** before it merges, where a repository drops the second run. A branch that is behind `main` can pass and then fail on `main`. `HST-CTG-12` is what prevents that. The reviewer checks it, and an update that merges automatically has no reviewer. So a dependency update on a branch that is behind `main` can merge with no run on the merged result, before or after. GitHub's branch protection setting "Require branches to be up to date before merging" closes that gap for every pull request, and a repository that drops the second run should turn it on for `main`. It costs a further run each time a branch has to be updated. A repository that leaves it off accepts the gap, and relies on the next push to `main` to show a failure.
+- **A pull request is no longer checked as merged with `main`** before it merges, where a repository drops the second run. A branch that is behind `main` can pass and then fail on `main`. `HST-CTG-12` is what prevents that. The reviewer checks it, and an update that merges automatically has no reviewer. So a dependency update on a branch that is behind `main` can merge with no run on the merged result, before or after. GitHub's branch protection setting "Require branches to be up to date before merging" closes that gap for every pull request, and a repository that drops the second run should turn it on for `main`. It costs a further run each time a branch has to be updated, and [DEC-33](DEC-33.md) says how it bears on updates that merge automatically. A repository that leaves it off accepts the gap, and relies on the next push to `main` to show a failure.
 - **The rule now names a case,** pull requests from forks, that a repository has to notice for itself when it becomes public.
 
 **What checks this.** The reviewer, who reads a change to a CI workflow's triggers. Branch protection checks that a branch is up to date, where that setting is on. Branch protection checks that a required result exists on a pull request's head commit, whichever event produced it.
 
 **Whether any repository already follows it.** Every repository whose CI runs on `push` for all branches meets the new wording, as it met the old. One repository has removed its `pull_request` trigger in a pull request that was open when this was decided. That pull request's own check came from its push run alone, which shows that branch protection accepts it.
 
-**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). This rule is in the same pull request as [DEC-38](DEC-38.md), which has each repository state what it has adopted. They are separate rules that came from one piece of work: both were found while the first repository to adopt each version brought its own practice into line. The owner asked for them in one pull request and one version. The cost is that the two cannot be merged or reverted separately: taking one back means a new pull request that removes it by hand.
+**One change.** The contributing standard asks for one change per pull request (`HST-CTG-9`). This rule is in the same pull request as [DEC-38](DEC-38.md), which has each repository state what it has adopted. They are separate rules that came from one piece of work in one repository. The owner asked for them in one pull request and one version. The cost is that the two cannot be merged or reverted separately: taking one back means a new pull request that removes it by hand.
 
 **Obligations.**
 

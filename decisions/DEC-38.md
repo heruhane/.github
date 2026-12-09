@@ -52,7 +52,7 @@ Three alternatives were considered:
 
 This has two costs:
 
-- **Two records can drift apart.** The file is a second copy of facts that decisions hold. The rule that it changes with a decision limits that, any pull request may put a difference right, and only a reviewer checks it.
+- **Two records can drift apart.** The file is a second copy of facts that decisions hold. The decisions are right where the two disagree, which limits the harm, and any pull request may put a difference right. Only a reviewer checks it.
 - **Each repository has a file to write.** One that has moved through several versions has to collect its open exceptions from each decision.
 
 **What checks this.** The reviewer checks that a pull request which records an adoption, a move or an exception also updates the file. A repository that pins this document, as a submodule or otherwise, can check by script that the file's version is the pinned one, and that no review date in it has passed. No tool here checks either.
