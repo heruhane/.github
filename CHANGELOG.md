@@ -4,6 +4,10 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-09.7
+
+A convenience tool now takes its latest version, with no pin ([DEC-42](decisions/DEC-42.md)). A convenience tool is one that no check, build, deployment or release runs, such as the GitHub CLI or an editor extension. Added one rule. `HST-TLG-44` (new): a convenience tool should have no pin, and is installed at its latest version. In a development container it should come from a feature. The feature itself is still locked, as `HST-TLG-31` asks. A tool that the checks use, or that runs with the secrets of a deployment or a release, is never a convenience tool. Changed one rule. `HST-TLG-7`: a convenience tool is the one exception to the rule of one pin for each tool. No rule was retired. A repository with an exception to `HST-TLG-7` or `HST-TLG-31` reads it again.
+
 ## 2026-12-09.6
 
 The standards were cut to what a repository needs written down, from 70,540 bytes to 39,265, and the size limit returns from 128 KiB to 64 KiB ([DEC-41](decisions/DEC-41.md)). All fifteen standards stay, with 104 of the 127 coded rules. Every kept rule was reworded more briefly, and keeps its code. No rule was added, and no kept rule asks more than it did. A repository that follows version 2026-12-09.5 already follows this one. When it moves, it reads again each place where it cites a code named below.

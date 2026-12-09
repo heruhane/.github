@@ -4,7 +4,7 @@ title: "Development containers install tools the way the project does, from an e
 date: 2026-10-30
 topics: tooling
 holding: "A development container is built from a Dockerfile on an exactly pinned base image with no language runtime. uv and pnpm install the runtimes from the repository's own pins, the image holds only what make setup cannot install, and CI builds the container whenever it changes."
-amended_by: DEC-34, DEC-39, DEC-41
+amended_by: DEC-34, DEC-39, DEC-41, DEC-42
 superseded_by:
 amends:
 supersedes:

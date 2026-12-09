@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-09.6.*
+*Version 2026-12-09.7.*
 
 The heruhane engineering standards are fifteen separate standards, kept in one document with one version. heruhane is a small Japanese language education organisation, and coding agents do much of its programming. So the rules are written to be followed by both people and agents.
 
@@ -113,14 +113,15 @@ For a job with no tool named here, a repository chooses one by [the criteria](#c
 
 ### Rules
 
-Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md).
+Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md).
 
 #### Installing and pinning
 
-- `HST-TLG-7` **Install through the lockfiles, and give everything one pin.** Development tools are development dependencies, run with `pnpm exec` and `uv run --locked`. `make setup` installs them with `pnpm install --frozen-lockfile` and `uv sync --locked`. Don't install a tool globally, through `npx`, or through `uvx` without a version. A tool that no lockfile can hold has one place that sets its version, which the documentation names.
+- `HST-TLG-7` **Install through the lockfiles, and give everything one pin.** Development tools are development dependencies, run with `pnpm exec` and `uv run --locked`. `make setup` installs them with `pnpm install --frozen-lockfile` and `uv sync --locked`. Don't install a tool globally, through `npx`, or through `uvx` without a version. A tool that no lockfile can hold has one place that sets its version, which the documentation names. A convenience tool is the one exception (`HST-TLG-44`).
 - `HST-TLG-8` **Keep every copy of a runtime version in step.** `.python-version` and `.node-version` are the pins. Every other copy reads its pin, or is checked against it by a test or a step of `make check`. That includes `requires-python`, the linter's and type checker's settings, `engines`, container images and CI steps.
 - `HST-TLG-9` **Stay on current runtimes.** Move to each new stable Python and each new Active LTS Node.js within six months, once the dependencies support it. Write TypeScript as ES modules.
 - `HST-TLG-10` **Turn off tools' telemetry**, in the `Makefile`, for Astro, Wrangler and any other tool that reports usage.
+- `HST-TLG-44` **Let a convenience tool take its latest version.** A convenience tool is one that no check, build, deployment or release runs, such as the GitHub CLI or an editor extension. It should have no pin, and is installed at its latest version. In a development container, it should come from a feature. The feature itself is still locked (`HST-TLG-31`), and only the tool's version inside it floats. A tool that the checks use, or that runs with the secrets of a deployment or a release, is never a convenience tool.
 
 #### Checking
 
