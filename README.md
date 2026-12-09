@@ -17,7 +17,7 @@ The version history is in [`CHANGELOG.md`](CHANGELOG.md), with one entry for eac
 
 [Changing the standards](STANDARDS.md#changing-the-standards) says what a pull request to `STANDARDS.md` must do. The rest is about this repository's own files:
 
-- The pull request updates the version line of `STANDARDS.md`, and adds its entry at the top of `CHANGELOG.md`.
+- The pull request updates the `version` key in the frontmatter of `STANDARDS.md`, and adds its entry at the top of `CHANGELOG.md`.
 - A decision in `decisions/` is a file named `DEC-N.md`, numbered in order, in the same form as [DEC-1](decisions/DEC-1.md).
 - A decision is never rewritten afterwards. A later decision that changes an earlier one names it in `amends` or `supersedes`, and the earlier file gains the matching `amended_by` or `superseded_by`.
 - `STANDARDS.md` is kept within 64 KiB, which `wc -c STANDARDS.md` measures. This repository has no CI, so the reviewer checks it.

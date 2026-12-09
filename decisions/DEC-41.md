@@ -4,7 +4,7 @@ title: "The standards are cut to what a repository needs, and the size limit ret
 date: 2026-12-09
 topics: process
 holding: "STANDARDS.md says only what a repository needs written down in order to write good software. Configuration detail, step-by-step instructions and the rules for running a service leave it, and 23 rule codes are retired. The document is kept within 64 KiB, which is 65,536 bytes, in place of 128 KiB. The policy for reporting a vulnerability is SECURITY.md alone."
-amended_by: DEC-42
+amended_by: DEC-42, DEC-43
 superseded_by:
 amends: DEC-15, DEC-22, DEC-25, DEC-26, DEC-31, DEC-32, DEC-35, DEC-36, DEC-39
 supersedes:

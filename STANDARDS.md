@@ -1,6 +1,8 @@
-# heruhane engineering standards
+---
+version: 2026-12-09.8
+---
 
-*Version 2026-12-09.7.*
+# heruhane engineering standards
 
 The heruhane engineering standards are fifteen separate standards, kept in one document with one version. heruhane is a small Japanese language education organisation, and coding agents do much of its programming. So the rules are written to be followed by both people and agents.
 
@@ -32,21 +34,29 @@ A repository follows the standards it has adopted. They apply as follows:
 
 A repository adopts the standards it chooses, by recording a decision. The decision names the standards, the version of this document, and any [exceptions](#exceptions). A repository follows one version for everything it has adopted ([DEC-4](decisions/DEC-4.md)).
 
-It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/DEC-38.md)). The file links to this document, and gives:
+It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/DEC-38.md)). The file begins with frontmatter whose `target-version` key gives the version the repository follows, in the same form as the `version` key at the top of this document ([DEC-43](decisions/DEC-43.md)):
 
-- the version the repository follows, with a link to that version and to the decision that adopted it;
+```yaml
+---
+target-version: 2026-12-09.8
+---
+```
+
+The file links to this document, and gives:
+
+- a link to the version it follows, and to the decision that adopted it;
 - the standards it has adopted, and the ones it has not;
 - each open exception: the rule's code, the reason in a line, when it ends or is next reviewed, and its decision.
 
 Where the file and the decisions disagree, the decisions are right. The file holds no rules of the repository's own.
 
-To move to a newer version, a repository reads the entries in [`CHANGELOG.md`](CHANGELOG.md) since its current version. Where an entry names a rule that changed, it reads again any exception it has to that rule. It records the move in a new decision, with anything it has not yet done, and updates its `docs/STANDARDS.md`. It checks for a new version at least once a quarter.
+To move to a newer version, a repository reads the entries in [`CHANGELOG.md`](CHANGELOG.md) since its current version. Where an entry names a rule that changed, it reads again any exception it has to that rule. It records the move in a new decision, with anything it has not yet done, and updates its `docs/STANDARDS.md`, including its `target-version`. It checks for a new version at least once a quarter.
 
 A decision gives at least a title, the date, what was decided in one or two sentences, and the reason. A change to an earlier decision names it.
 
 ### Changing the standards
 
-Changes are made by pull request to this document. Each merged change gives it a new version, `YYYY-MM-DD.N`: the date of the merge, then a count of that day's changes. The pull request adds an entry to [`CHANGELOG.md`](CHANGELOG.md) that names the code of each rule it adds, changes or retires. It says what will check each rule it adds, and follows [Rule codes](#rule-codes). It adds a decision to `decisions/` when it chooses a tool or sets a policy. It writes in plain English, with most sentences no longer than 25 words ([DEC-29](decisions/DEC-29.md)). It keeps this document within 64 KiB, which is 65,536 bytes ([DEC-41](decisions/DEC-41.md)). A pull request that would take it over that size cuts words, or moves out text that a repository does not need in order to follow its standards. It never removes a rule only to make room. The limit is raised only by a decision.
+Changes are made by pull request to this document. Each merged change gives it a new version, `YYYY-MM-DD.N`: the date of the merge, then a count of that day's changes. The `version` key in the frontmatter at the top of this document gives it. The pull request adds an entry to [`CHANGELOG.md`](CHANGELOG.md) that names the code of each rule it adds, changes or retires. It says what will check each rule it adds, and follows [Rule codes](#rule-codes). It adds a decision to `decisions/` when it chooses a tool or sets a policy. It writes in plain English, with most sentences no longer than 25 words ([DEC-29](decisions/DEC-29.md)). It keeps this document within 64 KiB, which is 65,536 bytes ([DEC-41](decisions/DEC-41.md)). A pull request that would take it over that size cuts words, or moves out text that a repository does not need in order to follow its standards. It never removes a rule only to make room. The limit is raised only by a decision.
 
 The document is reviewed once a quarter, and rules that are no longer useful are removed.
 
@@ -182,7 +192,7 @@ Reasons: [DEC-11](decisions/DEC-11.md).
 
 ## Review standard
 
-Reasons: [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](decisions/DEC-33.md), [DEC-36](decisions/DEC-36.md).
+Reasons: [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](decisions/DEC-33.md), [DEC-36](decisions/DEC-36.md), [DEC-43](decisions/DEC-43.md).
 
 - `HST-REV-1` **Have every software change reviewed by someone other than its author** before it reaches `main`. The reviewer is another person, or a separate coding agent that is told the change's purpose and nothing about how it was written. The one exception is a dependency update that merges automatically, where its required checks stand in for the review (`HST-TLG-42`).
 - `HST-REV-2` **Review what the change claims.** A claim that something was tested is checked by running it. The reviewer also checks that the change does what it says and has tests, and that names and structure are clear to someone new. Any new dependency is justified. User-facing changes come with documentation and an accessibility check. No personal data is logged, stored or sent anywhere unexpected.
@@ -192,6 +202,15 @@ Reasons: [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](
   - a change to a coding agent's instruction files, configuration or tool connections;
   - a change to how changes are reviewed;
   - an exception to a standard.
+
+For a repository that defines a coding agent to review work, these names are recommended. Each name stands for a real profession. An agent with that name should review as a member of that profession would, using its knowledge, methods and judgement. Its definition is written for the repository it works in: the repository's code, decisions and checks, and what can go wrong there. A repository uses the agents whose job it needs, and may define others.
+
+| Name | Profession | The question it answers | What it reviews |
+|---|---|---|---|
+| `engineer-review` | Software engineering | Is the code correct and tested, and do the change's claims hold? | A software change |
+| `architect-review` | Software architecture | Will the design do what it is for, at a cost the organisation can accept? | A design, a decision, or a change to a system's structure |
+| `sre-review` | Site reliability engineering and platform engineering | What will the change do to the running system, and to the person who runs it? | A change that runs or is applied, and a document for operating a service |
+| `cyber-assurance` | Cybersecurity | How far can a service's security claims be believed, for what its next phase puts at risk? | A whole service, before it moves to its next phase |
 
 These rules are for a repository that defines a coding agent to review work:
 

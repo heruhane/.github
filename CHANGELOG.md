@@ -4,6 +4,14 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-09.8
+
+The review standard again recommends four names for review agents, and versions are given in frontmatter ([DEC-43](decisions/DEC-43.md)). No rule was added, changed or retired.
+
+- The review standard has the table of recommended agent names again: `engineer-review`, `architect-review`, `sre-review` and `cyber-assurance`, with the question each answers and what each reviews. The table now also names the profession each one stands for: software engineering, software architecture, site reliability and platform engineering, and cybersecurity. An agent should review as a member of its profession would, with a definition written for its own repository. `HST-REV-4` and `HST-REV-6` stay retired.
+- `STANDARDS.md` gives its version as the `version` key in frontmatter, in place of the italic line under its title.
+- A repository's `docs/STANDARDS.md` begins with frontmatter whose `target-version` key gives the version it follows. A repository adds the key when it moves to this version.
+
 ## 2026-12-09.7
 
 A convenience tool now takes its latest version, with no pin ([DEC-42](decisions/DEC-42.md)). A convenience tool is one that no check, build, deployment or release runs, such as the GitHub CLI or an editor extension. Added one rule. `HST-TLG-44` (new): a convenience tool should have no pin, and is installed at its latest version. In a development container it should come from a feature. The feature itself is still locked, as `HST-TLG-31` asks. A tool that the checks use, or that runs with the secrets of a deployment or a release, is never a convenience tool. Changed one rule. `HST-TLG-7`: a convenience tool is the one exception to the rule of one pin for each tool. No rule was retired. A repository with an exception to `HST-TLG-7` or `HST-TLG-31` reads it again.

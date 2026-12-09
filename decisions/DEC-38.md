@@ -4,7 +4,7 @@ title: "Each repository states what it has adopted in its own docs/STANDARDS.md"
 date: 2026-12-09
 topics: process
 holding: "A repository that has adopted standards keeps a file, docs/STANDARDS.md. It gives the version of the standards the repository follows, the standards it has and has not adopted, and each exception still open, with a link to the decision behind each. The file says where the repository stands now, and its decisions stay the record of why. The file changes with a decision, or when an exception ends as its decision says. Where the file and the decisions disagree, the decisions are right, and any pull request may correct the file. It holds no rules of the repository's own."
-amended_by:
+amended_by: DEC-43
 superseded_by:
 amends: DEC-4
 supersedes:
