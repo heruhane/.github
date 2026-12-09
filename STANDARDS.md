@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-09.2.*
+*Version 2026-12-09.3.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -190,7 +190,7 @@ The reasons for the rules added in version 2026-10-30.1 are in [DEC-10](decision
   - In pre-commit, each lint, format, type-check and test hook is a `repo: local` hook with `language: system` in `.pre-commit-config.yaml`. `pre-commit/pre-commit-hooks` is the one fetched repository allowed, pinned by its `rev:`.
   - In Lefthook, each of those hooks is a job with `run:` in `lefthook.yml`, with no `remotes`. For the standard file checks, jobs run the commands of the `pre-commit-hooks` package. Where the repository has Python, they run through `uv run --locked`, with the package in its `dev` group. Otherwise they run through `uvx --from pre-commit-hooks==<version>`, with that command in one entry under `templates:`, so that the version has one pin.
 - `HST-TLG-19` **Put fast checks at commit time.** The commit stage runs at least the formatters (in check mode), the linters and the type checkers. A repository may run more there, including its tests. A repository that runs its tests at push time instead records that as a decision.
-- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push and pull request, as separate steps or jobs so that one failure doesn't hide another. It also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
+- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push, as separate steps or jobs so that one failure doesn't hide another. One run for each push is enough: every commit of a pull request arrives by a push, so CI need not run again for the pull request. A repository that takes pull requests from forks runs CI on those too, because a fork's commits are not pushed to it. It also repeats the commit-stage hooks over every file, because anyone can skip a hook with `--no-verify`. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
 - `HST-TLG-21` **Audit on a schedule.** A scheduled CI workflow runs `pnpm audit` and pip-audit, through a `make audit` target, at least weekly, and can be started by hand. They don't run before each commit, because new advisories appear without any change to the code.
   - A failing audit is resolved within a week, by updating the dependency or by ignoring the advisory. A fix to something a site or service runs or serves is also released within that week.
   - If the wait before a new release is installed (see [Supply chain](#supply-chain)) would delay a fix beyond the week, exempt that one version from the wait, by its name and version, in `minimumReleaseAgeExclude`.
