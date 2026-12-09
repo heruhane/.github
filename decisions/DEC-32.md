@@ -4,7 +4,7 @@ title: "STANDARDS.md is kept within 64 KiB, and the version history is in README
 date: 2026-12-01
 topics: process
 holding: "STANDARDS.md is kept within 64 KiB, which is 65,536 bytes. A pull request that would take it over the limit cuts words, or moves out text that a repository does not need in order to follow its standards. It never removes a rule only to make room. The limit is raised only by a decision, to the next power of two. The version history is in README.md."
-amended_by: DEC-35
+amended_by: DEC-35, DEC-40
 superseded_by:
 amends: DEC-4
 supersedes:

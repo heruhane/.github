@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-09.4.*
+*Version 2026-12-09.5.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -64,7 +64,7 @@ Changes to the standards are made by pull request to this document. Each merged 
 The pull request:
 
 - updates the version line;
-- adds an entry to the version history, which names the code of each rule it adds, changes or retires;
+- adds an entry at the top of the version history in [`CHANGELOG.md`](CHANGELOG.md), which names the code of each rule it adds, changes or retires;
 - adds a decision to `decisions/` when it chooses or replaces a tool or sets a policy;
 - when it adds a rule, says what will check the rule, and whether any repository already follows it;
 - when it adds, moves or removes a rule, follows [Rule codes](#rule-codes);
@@ -570,4 +570,4 @@ No code has been retired yet. When one is, this list gives the code, the version
 
 ## Version history
 
-The version history is in [`README.md`](README.md#version-history-of-the-standards), with one entry for each version and the newest first. It is kept there so that this document stays within its size limit ([DEC-32](decisions/DEC-32.md)).
+The version history is in [`CHANGELOG.md`](CHANGELOG.md), with one entry for each version and the newest first. It is kept there so that this document stays within its size limit ([DEC-32](decisions/DEC-32.md), [DEC-40](decisions/DEC-40.md)).
