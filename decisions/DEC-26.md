@@ -4,7 +4,7 @@ title: "The contributing rules are a standard in STANDARDS.md, and CONTRIBUTING.
 date: 2026-11-30
 topics: process
 holding: "The rules for how a change reaches main are the contributing standard in STANDARDS.md, adopted and versioned like the other standards. CONTRIBUTING.md is a short summary that links to it and adds no rule of its own, so STANDARDS.md is the only document a contributor needs to read."
-amended_by:
+amended_by: DEC-41
 superseded_by:
 amends: DEC-3
 supersedes:

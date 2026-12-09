@@ -4,7 +4,7 @@ title: "The size limit of STANDARDS.md is raised to 128 KiB"
 date: 2026-12-09
 topics: process
 holding: "STANDARDS.md is kept within 128 KiB, which is 131,072 bytes, in place of 64 KiB. Everything else in DEC-32 stands: a pull request at the limit cuts words or moves text out, never removes a rule only to make room, and the limit is raised only by a decision, to the next power of two, which is now 256 KiB."
-amended_by:
+amended_by: DEC-41
 superseded_by:
 amends: DEC-32
 supersedes:

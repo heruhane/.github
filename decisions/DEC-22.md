@@ -4,7 +4,7 @@ title: "The service standard: prefer no server, and record why when one is neede
 date: 2026-10-30
 topics: services
 holding: "A library or static site is preferred. A project that needs a server or stores users' data first records why, with a privacy review and a short threat model, and then meets rules on running safely, keeping the service running, stating its support and handling incidents."
-amended_by:
+amended_by: DEC-41
 superseded_by:
 amends:
 supersedes:

@@ -4,7 +4,7 @@ title: "The policy for reporting a vulnerability is in the security standard, an
 date: 2026-12-01
 topics: process, security
 holding: "The policy for reporting a vulnerability is part of the security standard in STANDARDS.md. SECURITY.md repeats it for the person reporting, links to the standard and adds no rule of its own. A change to the policy is made in both, in the same pull request."
-amended_by:
+amended_by: DEC-41
 superseded_by:
 amends: DEC-18
 supersedes:

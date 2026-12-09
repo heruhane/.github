@@ -9,4 +9,4 @@ In `heruhane/.github`, and in every repository that has adopted the contributing
 - **Keep each pull request to one change**, and say in it what changes and why.
 - **Merge only once the checks pass** and the branch is up to date with `main`.
 
-The [contributing standard](STANDARDS.md#contributing-standard) gives the steps for [making a change](STANDARDS.md#making-a-change) and the rules for [writing a pull request](STANDARDS.md#writing-a-pull-request). [Adopting the standards](STANDARDS.md#adopting-the-standards) says how a repository adopts it.
+The [contributing standard](STANDARDS.md#contributing-standard) gives each rule in full. [Adopting the standards](STANDARDS.md#adopting-the-standards) says how a repository adopts it.
