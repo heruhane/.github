@@ -1,6 +1,6 @@
 # heruhane engineering standards
 
-*Version 2026-12-08.1.*
+*Version 2026-12-09.2.*
 
 The heruhane engineering standards are a set of separate standards, kept in one document with one version. They are called engineering standards because they cover more than writing software. Here, engineering includes software development, software architecture and site reliability engineering.
 
@@ -61,9 +61,9 @@ The pull request:
 - when it adds a rule, says what will check the rule, and whether any repository already follows it;
 - when it adds, moves or removes a rule, follows [Rule codes](#rule-codes);
 - writes its changes in plain English, with most sentences no longer than 25 words ([DEC-29](decisions/DEC-29.md));
-- keeps this document within 64 KiB, which is 65,536 bytes ([DEC-32](decisions/DEC-32.md)).
+- keeps this document within 128 KiB, which is 131,072 bytes ([DEC-32](decisions/DEC-32.md), [DEC-35](decisions/DEC-35.md)).
 
-A pull request that would take the document over that size cuts words. It may also move out text that a repository does not need in order to follow its standards, as the version history was moved. It never removes a rule only to make room. The limit is raised only by a decision, and then to 128 KiB.
+A pull request that would take the document over that size cuts words. It may also move out text that a repository does not need in order to follow its standards, as the version history was moved. It never removes a rule only to make room. The limit is raised only by a decision, and then to 256 KiB.
 
 A decision in `decisions/` is a file named `DEC-N.md`, numbered in order, in the same form as [DEC-1](decisions/DEC-1.md). It is never rewritten afterwards. A later decision that changes an earlier one names it in `amends` or `supersedes`, and the earlier file gains the matching `amended_by` or `superseded_by`.
 
@@ -292,7 +292,7 @@ The reasons are in [DEC-11](decisions/DEC-11.md).
 
 ## Review standard
 
-The reasons are in [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md) and [DEC-33](decisions/DEC-33.md).
+The reasons are in [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](decisions/DEC-33.md) and [DEC-36](decisions/DEC-36.md).
 
 - `HST-REV-1` **Have every software change reviewed by someone other than its author** before it reaches `main`. The reviewer is another person, or a separate coding agent that is told the change's purpose and nothing about how it was written. The one exception is a dependency update that merges automatically, where its required checks stand in for the review (`HST-TLG-42`).
 - `HST-REV-2` **Review what the change claims.** A claim that something was tested is checked by running it. The reviewer also checks that:
@@ -308,7 +308,24 @@ The reasons are in [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md) 
   - a change to how changes are reviewed;
   - an exception to a standard.
 
-*Checked by: a required check on `main`, where the repository records the reviewer's verdict as one. Where it does not, nothing checks that the review happened. Nothing checks that a person has read the riskiest changes.*
+### Review agents
+
+A review agent is a coding agent that a repository defines to review work. These rules are for a repository that has one. The names below are recommended. A repository uses the ones whose job it needs, and may define others.
+
+| Name | The question it answers | What it reviews |
+|---|---|---|
+| `engineer-review` | Is the code correct and tested, and do the change's claims hold? | A software change |
+| `architect-review` | Will the design do what it is for, at a cost the organisation can accept? | A design, a decision, or a change to a system's structure |
+| `sre-review` | What will the change do to the running system, and to the person who runs it? | A change that runs or is applied, and a document for operating a service |
+| `cyber-assurance` | How far can a service's security claims be believed, for what its next phase puts at risk? | A whole service, before it moves to its next phase |
+
+- `HST-REV-4` **A shared name means a shared question.** An agent with a name in the table answers that name's question, in every repository. An agent that answers a different question takes a different name.
+- `HST-REV-5` **An agent's definition says what its verdict means.** It says whether a merge waits for the verdict, and what the agent writes and where. The repository's instruction files name the gate, which is the agent whose approval is the review that `HST-REV-1` asks for. The gate should be `engineer-review`. Where it is another agent, that agent checks what `HST-REV-2` asks, or checks that `engineer-review` did.
+- `HST-REV-6` **Take an agent from the repository you are working in.** Assume nothing about it from an agent of the same name elsewhere: its verdict may mean something different there. A definition copied from another repository is rewritten for this repository's facts, and is reviewed here as a new software change (`HST-AGT-5`).
+- `HST-REV-7` **A review agent returns one of two verdicts.** They are APPROVE and REQUEST CHANGES. There is no conditional approval. REQUEST CHANGES names at least one finding that blocks, or the evidence that is missing.
+- `HST-REV-8` **A review agent only reviews.** It starts with no memory of how the work was written. It never commits and never merges. It should change nothing in the repository apart from its own report. Where a repository lets it fix what it finds, it lists each edit for the author to read. The gate may also record its verdict, such as in a commit status.
+
+*Checked by: a required check on `main`, where the repository records the reviewer's verdict as one. Where it does not, nothing checks that the review happened. Nothing checks that a person has read the riskiest changes. The reviewer checks a change to a review agent's definition (`HST-AGT-5`). Nothing checks that agents with the same name answer the same question in different repositories.*
 
 ## Coding agent standard
 
