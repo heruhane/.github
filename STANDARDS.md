@@ -203,14 +203,14 @@ Reasons: [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](
   - a change to how changes are reviewed;
   - an exception to a standard.
 
-For a repository that defines a coding agent to review work, these names are recommended. A repository uses the ones whose job it needs, and may define others.
+For a repository that defines a coding agent to review work, these names are recommended. Each name stands for a real profession. An agent with that name should review as a member of that profession would, using its knowledge, methods and judgement. Its definition is written for the repository it works in: the repository's code, decisions and checks, and what can go wrong there. A repository uses the agents whose job it needs, and may define others.
 
-| Name | The question it answers | What it reviews |
-|---|---|---|
-| `engineer-review` | Is the code correct and tested, and do the change's claims hold? | A software change |
-| `architect-review` | Will the design do what it is for, at a cost the organisation can accept? | A design, a decision, or a change to a system's structure |
-| `sre-review` | What will the change do to the running system, and to the person who runs it? | A change that runs or is applied, and a document for operating a service |
-| `cyber-assurance` | How far can a service's security claims be believed, for what its next phase puts at risk? | A whole service, before it moves to its next phase |
+| Name | Profession | The question it answers | What it reviews |
+|---|---|---|---|
+| `engineer-review` | Software engineering | Is the code correct and tested, and do the change's claims hold? | A software change |
+| `architect-review` | Software architecture | Will the design do what it is for, at a cost the organisation can accept? | A design, a decision, or a change to a system's structure |
+| `sre-review` | Site reliability engineering and platform engineering | What will the change do to the running system, and to the person who runs it? | A change that runs or is applied, and a document for operating a service |
+| `cyber-assurance` | Cybersecurity | How far can a service's security claims be believed, for what its next phase puts at risk? | A whole service, before it moves to its next phase |
 
 These rules are for a repository that defines a coding agent to review work:
 

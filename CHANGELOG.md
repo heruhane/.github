@@ -8,7 +8,7 @@ A repository that moves to a newer version reads every entry after its current v
 
 The review standard again recommends four names for review agents, and versions are given in frontmatter ([DEC-43](decisions/DEC-43.md)). No rule was added, changed or retired.
 
-- The review standard has the table of recommended agent names again: `engineer-review`, `architect-review`, `sre-review` and `cyber-assurance`, with the question each answers and what each reviews. `HST-REV-4` and `HST-REV-6` stay retired.
+- The review standard has the table of recommended agent names again: `engineer-review`, `architect-review`, `sre-review` and `cyber-assurance`, with the question each answers and what each reviews. The table now also names the profession each one stands for: software engineering, software architecture, site reliability and platform engineering, and cybersecurity. An agent should review as a member of its profession would, with a definition written for its own repository. `HST-REV-4` and `HST-REV-6` stay retired.
 - `STANDARDS.md` gives its version as the `version` key in frontmatter, in place of the italic line under its title.
 - A repository's `docs/STANDARDS.md` begins with frontmatter whose `target-version` key gives the version it follows. A repository adds the key when it moves to this version.
 
