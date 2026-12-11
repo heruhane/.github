@@ -4,6 +4,26 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-11.1
+
+A standard now changes when two or more repositories need the same lasting exception, and this version makes the first changes by that test ([DEC-44](decisions/DEC-44.md)). No rule was added or retired. A repository that follows version 2026-12-09.8 already follows this one.
+
+Changed six rules, each of which now asks less.
+
+- `HST-JPL-2` asks for known answers from software that scores or marks Japanese, or generates explanations of it. Prose that a person writes, such as a book or an article, is checked under `HST-JPL-1`.
+- `HST-TLG-17` still asks `make check` and CI to run the same checks on each push, and now names two exceptions. CI may also run a check that `HST-TST-3` keeps out of `make check`. `make check` may also run a check that needs data CI cannot have. A decision names each one, and each has a `make` target of its own.
+- `HST-TLG-20` no longer asks CI to run a part of `make check` that needs data CI cannot have.
+- `HST-TLG-42` asks that the checks `main` requires include every part of `make check` that CI runs.
+- `HST-TLG-28` leaves a tool that a decision chose for a job to be judged by that decision.
+- `HST-CTG-12` lets a dependency update that merges automatically merge while its branch is behind. Every other pull request is still brought up to date first.
+
+These parts have no codes, and also changed.
+
+- [Exceptions](STANDARDS.md#exceptions) counts the lasting exceptions that repositories need. It counted any exception that appeared in more than one repository.
+- [Core tools](STANDARDS.md#core-tools): for a job with no tool named there, a repository chooses its own tool by a decision that weighs the six criteria. Where the tool misses a criterion, the decision names it and says why the tool is still the choice. It also gives a date to look again within a year. That is no longer an exception.
+
+A repository reads again any exception it has to one of these six rules. It also reads again any exception it has to one of the criteria, `HST-TLG-1` to `HST-TLG-6`, for a tool of its own. Where the new wording allows what the exception allowed, the exception ends with the move to this version.
+
 ## 2026-12-09.8
 
 The review standard again recommends four names for review agents, and versions are given in frontmatter ([DEC-43](decisions/DEC-43.md)). No rule was added, changed or retired.

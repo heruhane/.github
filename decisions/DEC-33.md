@@ -4,7 +4,7 @@ title: "Routine dependency updates merge without waiting for a person, and depen
 date: 2026-12-05
 topics: tooling, security, process
 holding: "A workflow turns on GitHub's auto-merge for a Dependabot pull request that is a security update, or a minor or patch update, to packages pinned in a lockfile, and that moves no package to a new major version. It merges once every required check passes, and those checks stand in for the review. A person merges major updates, updates to GitHub Actions and container images, and updates to the packages a repository keeps for a person. Dependabot should check weekly, groups minor and patch updates, and has a cooldown of at least three days, which should be seven. The dependency graph, Dependabot alerts, Dependabot security updates and malware alerts are on in every repository, private or public. An alert is resolved within a week, and a malware alert at once. A fix to something a site or service runs or serves is released within the audit's week."
-amended_by:
+amended_by: DEC-44
 superseded_by:
 amends: DEC-12, DEC-18, DEC-23, DEC-28
 supersedes:
