@@ -1,5 +1,5 @@
 ---
-version: 2026-12-09.8
+version: 2026-12-11.1
 ---
 
 # heruhane engineering standards
@@ -38,7 +38,7 @@ It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/
 
 ```yaml
 ---
-target-version: 2026-12-09.8
+target-version: 2026-12-11.1
 ---
 ```
 
@@ -62,7 +62,7 @@ The document is reviewed once a quarter, and rules that are no longer useful are
 
 ## Contributing standard
 
-Reasons: [DEC-3](decisions/DEC-3.md), [DEC-26](decisions/DEC-26.md).
+Reasons: [DEC-3](decisions/DEC-3.md), [DEC-26](decisions/DEC-26.md), [DEC-44](decisions/DEC-44.md).
 
 - `HST-CTG-1` **Every change reaches `main` through a pull request.** Nobody commits directly to `main`. This applies to everyone with write access, to coding agents, to small changes such as a typo, and on your own machine.
 - `HST-CTG-2` **Protect `main`.** Once a repository has adopted this standard, an organisation owner adds branch protection to its `main`.
@@ -70,7 +70,7 @@ Reasons: [DEC-3](decisions/DEC-3.md), [DEC-26](decisions/DEC-26.md).
 - `HST-CTG-9` **One change per pull request.** Two unrelated changes go in two pull requests, so that each can be reviewed, merged or reverted on its own.
 - `HST-CTG-10` **Say what changes and why.** The description is the record of the change. Name the issue or decision it carries out.
 - `HST-CTG-11` **Do not merge while a check fails.** Fix the failure on the branch. If a check is wrong, fix the check first, in its own pull request.
-- `HST-CTG-12` **Keep the branch current.** If `main` changes while the pull request is open, update the branch before merging, so that CI has run on what will reach `main`.
+- `HST-CTG-12` **Keep the branch current.** If `main` changes while the pull request is open, update the branch before merging, so that CI has run on what will reach `main`. A dependency update that merges automatically (`HST-TLG-42`) may merge while its branch is behind.
 
 *Checked by: branch protection, for the pull request and its required checks.*
 
@@ -119,11 +119,11 @@ A repository adopts these once it has the code they apply to:
 | Starlight ([DEC-8](decisions/DEC-8.md)) | The project publishes documentation or a long reference work as a site |
 | React ([DEC-7](decisions/DEC-7.md)) | An Astro page needs more interaction than a few lines of JavaScript give, as an island. Or almost every screen of an app is dynamic, with Vite. |
 
-For a job with no tool named here, a repository chooses one by [the criteria](#choosing-a-tool) and records a decision. When a second repository needs the same thing, the choice is proposed for this standard.
+For a job with no tool named here, a repository chooses its own tool by a decision that weighs [the six criteria](#choosing-a-tool). Where the tool does not meet a criterion, the decision names it and says why the tool is still the choice. It also gives a date to look again, no more than a year away. That is not an exception. When a second repository needs the same thing, the choice is proposed for this standard.
 
 ### Rules
 
-Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md).
+Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md).
 
 #### Installing and pinning
 
@@ -143,10 +143,10 @@ Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](
 
 #### Running
 
-- `HST-TLG-17` **Give every check a `make` target**, which people, agents and CI all run. At minimum: `make setup`, `lint`, `format`, `typecheck`, `test`, `check` and `help`. `make check` runs everything CI runs on each push.
+- `HST-TLG-17` **Give every check a `make` target**, which people, agents and CI all run. At minimum: `make setup`, `lint`, `format`, `typecheck`, `test`, `check` and `help`. `make check` and CI run the same checks on each push, with two exceptions. CI may also run a check that `HST-TST-3` keeps out of `make check`, because it reads a deployed site or a hosted service such as GitHub's API. `make check` may also run a check that needs data CI cannot have. A decision names each such check and says why, and each has a `make` target of its own.
 - `HST-TLG-18` **Run only local hooks, plus the standard file checks.** Every lint, format, type-check and test hook calls a `make` target, `uv run --locked` or `pnpm exec`, so it uses the lockfile versions. No hook is fetched from another repository, except the standard file checks from `pre-commit-hooks`, at a pinned version. They are: valid JSON, YAML and TOML, merge-conflict markers, large files, private keys, trailing whitespace and final newlines.
 - `HST-TLG-19` **Put fast checks at commit time**: at least the formatters in check mode, the linters and the type checkers. Running the tests at push time, and not at commit time, takes a decision.
-- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push, as separate steps or jobs. It repeats the commit-stage hooks over every file, because a hook can be skipped. One run for each push is enough, and branch protection should then require a branch to be up to date before it merges. A repository that takes pull requests from forks runs CI on those too. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
+- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push, as separate steps or jobs, apart from a check that needs data CI cannot have (`HST-TLG-17`). It repeats the commit-stage hooks over every file, because a hook can be skipped. One run for each push is enough, and branch protection should then require a branch to be up to date before it merges. A repository that takes pull requests from forks runs CI on those too. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
 - `HST-TLG-21` **Audit on a schedule.** A scheduled workflow runs `make audit` (`pnpm audit` and pip-audit) at least weekly, and can be started by hand.
   - A failing audit is resolved within a week, by updating the dependency or ignoring the advisory. A fix to something a site or service runs or serves is released within that week.
   - If the wait of `HST-TLG-25` would delay the fix, exempt that one version from it, by name and version.
@@ -166,8 +166,8 @@ Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](
   - an update to a package that the repository keeps for a person;
   - a pull request that anyone but Dependabot has pushed to.
 
-  A repository keeps for a person each package that its required checks never run, and each tool that runs with the secrets of a deployment or a release. The workflow runs again on each push, and turns auto-merge off if the pull request has become one of these. The checks that `main` requires include everything `make check` runs. The job that turns on auto-merge is the only one with write permission, and it never checks out or runs the pull request's code.
-- `HST-TLG-28` **Add a dependency only when it is maintained, widely used and openly licensed**, judged by [the criteria](#choosing-a-tool). Say in the pull request what it is for. Don't add one for something the platform or a few lines of code already does.
+  A repository keeps for a person each package that its required checks never run, and each tool that runs with the secrets of a deployment or a release. The workflow runs again on each push, and turns auto-merge off if the pull request has become one of these. The checks that `main` requires include every part of `make check` that CI runs. The job that turns on auto-merge is the only one with write permission, and it never checks out or runs the pull request's code.
+- `HST-TLG-28` **Add a dependency only when it is maintained, widely used and openly licensed**, judged by [the criteria](#choosing-a-tool). Say in the pull request what it is for. Don't add one for something the platform or a few lines of code already does. A tool that a decision chose for a job ([Core tools](#core-tools)) is judged by that decision instead.
 
 #### Development containers
 
@@ -235,10 +235,10 @@ Reasons: [DEC-13](decisions/DEC-13.md), [DEC-28](decisions/DEC-28.md), [DEC-34](
 
 ## Japanese language content standard
 
-These rules apply to any repository that shows, teaches or processes Japanese. Reasons: [DEC-14](decisions/DEC-14.md), [DEC-28](decisions/DEC-28.md).
+These rules apply to any repository that shows, teaches or processes Japanese. Reasons: [DEC-14](decisions/DEC-14.md), [DEC-28](decisions/DEC-28.md), [DEC-44](decisions/DEC-44.md).
 
 - `HST-JPL-1` **Have a native speaker check the Japanese that learners read.** No automated check can tell a natural sentence from one nobody would say. A project names who has the final decision on its language content, and records what has been checked. Content is not finished until it has been checked, and only a speaker's own judgement marks it as checked.
-- `HST-JPL-2` **Keep known answers for anything that scores, marks or explains Japanese.** A fixture set of questions and answers, checked by a language expert, runs in the tests. A fixture changes only with that expert's agreement.
+- `HST-JPL-2` **Keep known answers for software that scores or marks Japanese, or generates explanations of it.** A fixture set of questions and answers, checked by a language expert, runs in the tests. A fixture changes only with that expert's agreement. Prose that a person writes to explain Japanese, such as a book or an article, is checked under `HST-JPL-1` instead.
 - `HST-JPL-3` **Mark the language.** Put `lang="ja"` on every stretch of Japanese in a page whose language is something else. Otherwise a screen reader may use the wrong voice, and a browser may draw Chinese forms of the characters. Do this in the build where possible, and check it with a browser test.
 - `HST-JPL-4` **Use real text.** Japanese is text, never an image of text. Furigana above the line uses `<ruby>`, `<rt>` and `<rp>`, so that the text reflows and can be searched, copied and read aloud.
 - `HST-JPL-5` **Don't send a whole Japanese font**, which is several megabytes. Give `:lang(ja)` a stack of system fonts, or self-host a font split into Unicode-range subsets.
@@ -370,7 +370,7 @@ The decision names the tool, or cites the rule by its code, and says which part 
 - **A temporary exception** sets a condition that ends it, such as a stable release or the end of a migration.
 - **A lasting exception** is for a repository of a different kind from the one the standard was written for, such as one that is mostly prose. It gives a review date no more than a year away.
 
-When the same exception appears in more than one repository, the standard is probably wrong. The exception then belongs in a pull request to this document.
+When two or more repositories need the same lasting exception, the standard is probably wrong. The change then belongs in a pull request to this document ([DEC-44](decisions/DEC-44.md)).
 
 ## Rule codes
 

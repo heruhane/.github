@@ -4,7 +4,7 @@ title: "CI runs once for each push, and need not run again for the pull request"
 date: 2026-12-09
 topics: tooling
 holding: "CI runs every part of make check on every push. One run for each push is enough: every commit of a pull request arrives by a push, so CI need not run again for the pull request. A repository that takes pull requests from forks runs CI on those too. A repository that runs CI once should have branch protection require a branch to be up to date before it merges. A repository may still run CI on both."
-amended_by:
+amended_by: DEC-44
 superseded_by:
 amends:
 supersedes:
