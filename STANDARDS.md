@@ -70,9 +70,9 @@ Reasons: [DEC-3](decisions/DEC-3.md), [DEC-26](decisions/DEC-26.md), [DEC-44](de
 - `HST-CTG-9` **One change per pull request.** Two unrelated changes go in two pull requests, so that each can be reviewed, merged or reverted on its own.
 - `HST-CTG-10` **Say what changes, why, and how it was checked.** The description is the record of the change. Name the issue or decision it carries out. Say what was run to check it, and what was not checked.
 - `HST-CTG-11` **Do not merge while a check fails.** Fix the failure on the branch. If a check is wrong, fix the check first, in its own pull request.
-- `HST-CTG-12` **Update the branch only when it needs it.** A pull request may merge while its branch is behind `main`. Update the branch first where it conflicts with `main`, or where `main` has changed something the change relies on. CI on `main` then checks the merged result. If it fails there, fix `main` before merging anything else.
+- `HST-CTG-12` **Update the branch only when it needs it.** A pull request may merge while its branch is behind `main`. Update the branch first where it conflicts with `main`, or where `main` has changed something the change relies on. Whoever merges a branch that is behind should first run `make check` on it merged with `main`, in a copy on their own machine. CI on `main` then checks the merged result. If it fails there, fix `main` before merging anything else by hand. A dependency update that merges automatically (`HST-TLG-42`) may still merge, and its merge gets no CI run of its own.
 
-*Checked by: branch protection, for the pull request and its required checks, and CI on `main`, for the merged result.*
+*Checked by: branch protection, for the pull request and its required checks, and CI on `main`, for the merged result. Nothing checks that `make check` was run on the merged result first, or that `main` is fixed before the next merge.*
 
 ## Tooling standard
 
