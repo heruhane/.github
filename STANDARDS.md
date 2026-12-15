@@ -1,5 +1,5 @@
 ---
-version: 2026-12-15.1
+version: 2026-12-15.2
 ---
 
 # heruhane engineering standards
@@ -38,7 +38,7 @@ It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/
 
 ```yaml
 ---
-target-version: 2026-12-15.1
+target-version: 2026-12-15.2
 ---
 ```
 
@@ -253,7 +253,7 @@ These rules apply to any repository that shows, teaches or processes Japanese. R
 
 ## Site standard
 
-These rules apply to any repository that builds a website or web app. Those that name Astro features apply to Astro sites. Reasons: [DEC-15](decisions/DEC-15.md), [DEC-28](decisions/DEC-28.md).
+These rules apply to any repository that builds a website or web app. Those that name Astro features apply to Astro sites. Reasons: [DEC-15](decisions/DEC-15.md), [DEC-28](decisions/DEC-28.md), [DEC-46](decisions/DEC-46.md).
 
 - `HST-WEB-1` **Build static output**, and deploy it with Wrangler. Keep the output portable to another static host. A server adapter needs a decision (see the [service standard](#service-standard)).
 - `HST-WEB-2` **Send no JavaScript unless a feature needs it.** Pages work with JavaScript turned off. Use plain `<script>` tags for small behaviour and React islands for more, with no second UI framework. Load an island as late as still works: no directive, then `client:visible`, then `client:idle`, then `client:load`.
@@ -265,8 +265,10 @@ These rules apply to any repository that builds a website or web app. Those that
 - `HST-WEB-8` **Load nothing from third parties.** Fonts and scripts are self-hosted, and nothing on a page calls another company's servers while it loads.
 - `HST-WEB-9` **Set security headers.** Serve HTTPS only, with HSTS, a strict Content Security Policy and `X-Content-Type-Options: nosniff`. Use `set:html` only with sanitised content.
 - `HST-WEB-11` **Publish a security contact.** A public site serves `/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)). Its `Contact` is the way of reporting that `SECURITY.md` names, and its `Expires` date is less than a year ahead. A `make` target outside `make check` fails when that date is less than 30 days away, and a scheduled workflow runs it at least weekly.
+- `HST-WEB-12` **Serve a private site from behind Cloudflare Access.** A site that its repository has decided will never be public is served from the organisation's hostname for private sites, at a path named for its repository. One Access application covers that whole hostname and admits nobody, so a site there is reached only through an application of its own. This document does not name the hostname: a private repository records it. A site that may become public later is served at the address it will then have, behind an application of its own until it launches. A private site sets `workers_dev` and `preview_urls` to `false`. Before and after it deploys, its deploy checks that Access itself refuses a request without sign-in to each of its routes. On the hostname for private sites, it also checks a path that no site uses. A missing page or an error is not a refusal.
+- `HST-WEB-13` **Admit named people to a private site.** A decision names the identity provider its readers sign in with, such as Google or GitHub, and its application accepts no other way of signing in. Each person is admitted by their own account or exact email address, never by a domain, a group or everyone. A service token may admit CI.
 
-*Checked by: the build and CI, for content schemas and the JavaScript budget, and a scheduled workflow for `security.txt`.*
+*Checked by: the build and CI, for content schemas and the JavaScript budget, a scheduled workflow for `security.txt`, and a private site's deploy, for Access's refusal of a request without sign-in. Nothing checks whom an Access application admits.*
 
 ## Accessibility standard
 
