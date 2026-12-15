@@ -16,14 +16,14 @@ Changed five rules, each of which now asks more.
 - `HST-REV-7` asks that either verdict comes with what the agent ran, and what it did not check. A limit never covers what `HST-REV-2` asks for.
 - `HST-CTG-10` asks a pull request's description to say what was run to check the change, and what was not checked.
 
-Changed two rules, each of which now asks less.
+Changed two rules, each of which now asks less of a branch that is behind `main`. `HST-CTG-12` also asks for two new things.
 
-- `HST-CTG-12` lets any pull request merge while its branch is behind `main`. The branch is updated first only where it conflicts with `main`, or where `main` has changed something the change relies on. Whoever merges a branch that is behind should first run `make check` on it merged with `main`, on their own machine. CI on `main` checks the merged result, and a failure there is fixed before anything else is merged by hand. A dependency update that merges automatically may still merge, as before, and its merge gets no CI run of its own.
+- `HST-CTG-12` lets any pull request merge while its branch is behind `main`. The branch is updated first only where it conflicts with `main`, or where `main` has changed something the change relies on. It newly asks that whoever merges a branch that is behind should first run `make check` on it merged with `main`, in a local copy and not in CI. It also newly asks that a failure of CI on `main` is fixed before anything else merges. A dependency update that merges automatically may still merge, as before, and its merge may get no CI run of its own.
 - `HST-TLG-20` no longer says that branch protection should require a branch to be up to date before it merges.
 
 The contributing standard's "Checked by" line now names CI on `main`, for the merged result, and the two things that nothing checks. The review standard's names the reviewed commit. [`CONTRIBUTING.md`](CONTRIBUTING.md) follows the two contributing rules.
 
-A repository that moves to this version checks itself against the five rules that ask more. It reads again any exception it has to `HST-CTG-12`: one that lets a branch merge while behind ends with the move.
+A repository that moves to this version checks itself against the five rules that ask more, and against the two new things that `HST-CTG-12` asks: the local check before merging a branch that is behind, and fixing `main` first when CI fails on it. It reads again any exception it has to `HST-CTG-12`: one that lets a branch merge while behind ends with the move.
 
 ## 2026-12-11.1
 
