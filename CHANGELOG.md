@@ -21,7 +21,7 @@ Changed two rules, each of which now asks less.
 - `HST-CTG-12` lets any pull request merge while its branch is behind `main`. The branch is updated first only where it conflicts with `main`, or where `main` has changed something the change relies on. CI on `main` checks the merged result, and a failure there is fixed before anything else merges.
 - `HST-TLG-20` no longer says that branch protection should require a branch to be up to date before it merges.
 
-The "Checked by" lines of the contributing and review standards say the same things, and [`CONTRIBUTING.md`](CONTRIBUTING.md) follows the two contributing rules.
+The contributing standard's "Checked by" line now names CI on `main`, for the merged result, and the review standard's names the reviewed commit. [`CONTRIBUTING.md`](CONTRIBUTING.md) follows the two contributing rules.
 
 A repository that moves to this version checks itself against the five rules that ask more. It reads again any exception it has to `HST-CTG-12`: one that lets a branch merge while behind ends with the move.
 

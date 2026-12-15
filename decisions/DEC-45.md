@@ -3,7 +3,7 @@ id: DEC-45
 title: "An approval covers one commit, tests must be able to fail, and a branch may merge while behind"
 date: 2026-12-15
 topics: process, testing, tooling
-holding: "A review is of the pull request's final commit, and a push after the review needs a new one. Each new or changed test fails when the behaviour it covers is broken, and the reviewer breaks that code to check. A review agent's verdict comes with what it ran and what it did not check, and a pull request's description says how the change was checked. A pull request may merge while its branch is behind main, and CI on main checks the merged result."
+holding: "A review is of the pull request's final commit, and a push after the review needs a new one. Each new or changed test fails when the behaviour it covers is broken, and the reviewer breaks what the test covers, in a copy of the work, to check. A review agent's verdict comes with what it ran and what it did not check, and a pull request's description says how the change was checked. A pull request may merge while its branch is behind main, and CI on main checks the merged result."
 amended_by:
 superseded_by:
 amends: DEC-11, DEC-12, DEC-36, DEC-37, DEC-44
@@ -66,7 +66,7 @@ A branch is still updated in two cases. The first is a conflict. The second is w
 **How this amends earlier decisions.**
 
 - **[DEC-11](DEC-11.md), in one respect.** Every new or changed test must be able to fail, and not only the test for a bug fix.
-- **[DEC-12](DEC-12.md), in two respects.** The review is of the final commit. The reviewer breaks the code that a new or changed test covers.
+- **[DEC-12](DEC-12.md), in two respects.** The review is of the final commit. The reviewer breaks what a new or changed test covers, in a copy of the work.
 - **[DEC-36](DEC-36.md), in one respect.** A review agent's verdict comes with what it ran and what it did not check.
 - **[DEC-37](DEC-37.md), in one respect.** A repository that runs CI once for each push no longer needs an up-to-date branch. It accepts the gap that DEC-37 named, and relies on the run on `main`.
 - **[DEC-44](DEC-44.md), in one respect.** What it allowed for a dependency update that merges automatically, `HST-CTG-12` now allows for every pull request.
