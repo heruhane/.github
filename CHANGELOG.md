@@ -4,6 +4,19 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-15.2
+
+A site that will never be public is served from one hostname kept for private sites, behind Cloudflare Access, and every private site admits only named people ([DEC-46](decisions/DEC-46.md)). No rule was changed or retired.
+
+Added two rules to the site standard.
+
+- `HST-WEB-12` (new): a site that its repository has decided will never be public is served from the organisation's hostname for private sites, at a path named for its repository. One Access application covers the whole hostname and admits nobody, and each site there has an application of its own. The standards do not name the hostname, and a private repository records it. A site that may become public later is served at the address it will then have, behind Access until it launches. A private site has no `workers.dev` or preview address. Before and after it deploys, its deploy checks that Access itself refuses a request without sign-in to each of its routes, and on the hostname for private sites to a path that no site uses. A missing page or an error is not a refusal. That check shows that Access is in front of the site, and the reviewer checks the rest.
+- `HST-WEB-13` (new): a private site admits named people, each by their own account or exact email address. A decision names the identity provider they sign in with, and the application accepts no other. A service token may admit CI. Nothing checks whom an application admits.
+
+The site standard's "Checked by" line now names the deploy's check, and says that nothing checks whom an application admits.
+
+A repository that moves to this version and serves a private site checks itself against both rules. One heruhane repository already serves a site at its future public address behind Access, with the deploy check. No site is served from the hostname for private sites yet.
+
 ## 2026-12-15.1
 
 An approval now covers one named commit, tests must be able to fail, and a branch may merge while it is behind `main` ([DEC-45](decisions/DEC-45.md)). No rule was added or retired.
