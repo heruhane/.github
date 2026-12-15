@@ -4,7 +4,7 @@ title: "A standard changes when two or more repositories need the same lasting e
 date: 2026-12-11
 topics: process, tooling, content
 holding: "When two or more repositories need the same lasting exception, the standard is probably wrong, and the change belongs in a pull request to STANDARDS.md. By that test, HST-JPL-2 asks for known answers from software and not from prose, HST-TLG-17 lets a check run in only one of make check and CI where it can run in only one, and a repository's own tool for a job the tooling standard names no tool for is chosen by a decision that weighs the six criteria. HST-CTG-12 also lets a dependency update that merges automatically merge while its branch is behind."
-amended_by:
+amended_by: DEC-45
 superseded_by:
 amends: DEC-14, DEC-33, DEC-37
 supersedes:

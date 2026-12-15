@@ -4,6 +4,27 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-15.1
+
+An approval now covers one named commit, tests must be able to fail, and a branch may merge while it is behind `main` ([DEC-45](decisions/DEC-45.md)). No rule was added or retired.
+
+Changed five rules, each of which now asks more.
+
+- `HST-REV-1` says that the review is of the pull request's final commit. A push after the review needs a new one.
+- `HST-TST-1` asks that each new or changed test fails when the behaviour it covers is broken. It asked this only of the test for a bug fix.
+- `HST-REV-2` has the reviewer break the code that a new or changed test covers, and check that the test fails.
+- `HST-REV-7` asks that either verdict comes with what the agent ran, and what it did not check.
+- `HST-CTG-10` asks a pull request's description to say what was run to check the change, and what was not checked.
+
+Changed two rules, each of which now asks less.
+
+- `HST-CTG-12` lets any pull request merge while its branch is behind `main`. The branch is updated first only where it conflicts with `main`, or where `main` has changed something the change relies on. CI on `main` checks the merged result, and a failure there is fixed before anything else merges.
+- `HST-TLG-20` no longer says that branch protection should require a branch to be up to date before it merges.
+
+The "Checked by" lines of the contributing and review standards say the same things, and [`CONTRIBUTING.md`](CONTRIBUTING.md) follows the two contributing rules.
+
+A repository that moves to this version checks itself against the five rules that ask more. It reads again any exception it has to `HST-CTG-12`: one that lets a branch merge while behind ends with the move.
+
 ## 2026-12-11.1
 
 A standard now changes when two or more repositories need the same lasting exception, and this version makes the first changes by that test ([DEC-44](decisions/DEC-44.md)). No rule was added or retired. A repository that follows version 2026-12-09.8 already follows this one.

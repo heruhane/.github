@@ -4,7 +4,7 @@ title: "The testing standard: tests prove the change and do not depend on the ou
 date: 2026-10-30
 topics: testing
 holding: "New behaviour arrives with tests, and a bug fix arrives with a test that fails without the fix. make check does not depend on the internet, the date or the order tests run in. A flaky test is fixed or removed within a week, not retried until it passes."
-amended_by:
+amended_by: DEC-45
 superseded_by:
 amends:
 supersedes:
