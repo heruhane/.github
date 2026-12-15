@@ -1,5 +1,5 @@
 ---
-version: 2026-12-11.1
+version: 2026-12-15.1
 ---
 
 # heruhane engineering standards
@@ -38,7 +38,7 @@ It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/
 
 ```yaml
 ---
-target-version: 2026-12-11.1
+target-version: 2026-12-15.1
 ---
 ```
 
@@ -62,17 +62,17 @@ The document is reviewed once a quarter, and rules that are no longer useful are
 
 ## Contributing standard
 
-Reasons: [DEC-3](decisions/DEC-3.md), [DEC-26](decisions/DEC-26.md), [DEC-44](decisions/DEC-44.md).
+Reasons: [DEC-3](decisions/DEC-3.md), [DEC-26](decisions/DEC-26.md), [DEC-44](decisions/DEC-44.md), [DEC-45](decisions/DEC-45.md).
 
 - `HST-CTG-1` **Every change reaches `main` through a pull request.** Nobody commits directly to `main`. This applies to everyone with write access, to coding agents, to small changes such as a typo, and on your own machine.
 - `HST-CTG-2` **Protect `main`.** Once a repository has adopted this standard, an organisation owner adds branch protection to its `main`.
 - `HST-CTG-4` **Work on a branch made from a current `main`.** Local `main` should always equal `origin/main`, so update it with `git pull --ff-only`. Name the branch after what the change does, in lowercase words joined by hyphens. Run `make check` before pushing. Merge once the checks pass, then delete the branch.
 - `HST-CTG-9` **One change per pull request.** Two unrelated changes go in two pull requests, so that each can be reviewed, merged or reverted on its own.
-- `HST-CTG-10` **Say what changes and why.** The description is the record of the change. Name the issue or decision it carries out.
+- `HST-CTG-10` **Say what changes, why, and how it was checked.** The description is the record of the change. Name the issue or decision it carries out. Say what was run to check it, and what was not checked.
 - `HST-CTG-11` **Do not merge while a check fails.** Fix the failure on the branch. If a check is wrong, fix the check first, in its own pull request.
-- `HST-CTG-12` **Keep the branch current.** If `main` changes while the pull request is open, update the branch before merging, so that CI has run on what will reach `main`. A dependency update that merges automatically (`HST-TLG-42`) may merge while its branch is behind.
+- `HST-CTG-12` **Update the branch only when it needs it.** A pull request may merge while its branch is behind `main`. Update the branch first where it conflicts with `main`, or where `main` has changed something the change relies on. Whoever merges a branch that is behind should first run `make check` on it merged with `main`, in a local copy and not in CI. CI on `main` then checks the merged result. If it fails there, fix `main` before merging anything else, apart from a dependency update that merges automatically (`HST-TLG-42`). That update may still merge, and its merge may get no CI run of its own.
 
-*Checked by: branch protection, for the pull request and its required checks.*
+*Checked by: branch protection, for the pull request and its required checks, and CI on `main`, for the merged result. Nothing checks that `make check` was run on the merged result first, or that `main` is fixed before the next merge.*
 
 ## Tooling standard
 
@@ -123,7 +123,7 @@ For a job with no tool named here, a repository chooses its own tool by a decisi
 
 ### Rules
 
-Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md).
+Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md), [DEC-45](decisions/DEC-45.md).
 
 #### Installing and pinning
 
@@ -146,7 +146,7 @@ Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](
 - `HST-TLG-17` **Give every check a `make` target**, which people, agents and CI all run. At minimum: `make setup`, `lint`, `format`, `typecheck`, `test`, `check` and `help`. `make check` and CI run the same checks on each push, with two exceptions. CI may also run a check that `HST-TST-3` keeps out of `make check`, because it reads a deployed site or a hosted service such as GitHub's API. `make check` may also run a check that needs data CI cannot have. A decision names each such check and says why, and each has a `make` target of its own.
 - `HST-TLG-18` **Run only local hooks, plus the standard file checks.** Every lint, format, type-check and test hook calls a `make` target, `uv run --locked` or `pnpm exec`, so it uses the lockfile versions. No hook is fetched from another repository, except the standard file checks from `pre-commit-hooks`, at a pinned version. They are: valid JSON, YAML and TOML, merge-conflict markers, large files, private keys, trailing whitespace and final newlines.
 - `HST-TLG-19` **Put fast checks at commit time**: at least the formatters in check mode, the linters and the type checkers. Running the tests at push time, and not at commit time, takes a decision.
-- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push, as separate steps or jobs, apart from a check that needs data CI cannot have (`HST-TLG-17`). It repeats the commit-stage hooks over every file, because a hook can be skipped. One run for each push is enough, and branch protection should then require a branch to be up to date before it merges. A repository that takes pull requests from forks runs CI on those too. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
+- `HST-TLG-20` **Let CI make the final call.** CI runs every part of `make check` on every push, as separate steps or jobs, apart from a check that needs data CI cannot have (`HST-TLG-17`). It repeats the commit-stage hooks over every file, because a hook can be skipped. One run for each push is enough. A repository that takes pull requests from forks runs CI on those too. CI should finish within ten minutes. A site deploys only from a commit whose CI passed.
 - `HST-TLG-21` **Audit on a schedule.** A scheduled workflow runs `make audit` (`pnpm audit` and pip-audit) at least weekly, and can be started by hand.
   - A failing audit is resolved within a week, by updating the dependency or ignoring the advisory. A fix to something a site or service runs or serves is released within that week.
   - If the wait of `HST-TLG-25` would delay the fix, exempt that one version from it, by name and version.
@@ -181,9 +181,9 @@ A repository with code should have a development container, so that a new contri
 
 ## Testing standard
 
-Reasons: [DEC-11](decisions/DEC-11.md).
+Reasons: [DEC-11](decisions/DEC-11.md), [DEC-45](decisions/DEC-45.md).
 
-- `HST-TST-1` **Test what changes.** New behaviour comes with tests, and a bug fix comes with a test that fails without the fix.
+- `HST-TST-1` **Test what changes, with tests that can fail.** New behaviour comes with tests, and a bug fix comes with a test that fails without the fix. Each new or changed test fails when the behaviour it covers is broken.
 - `HST-TST-2` **Test at the cheapest level that proves the point.** Most logic gets fast unit tests. Integration tests use real dependencies where they can, such as a real database or file format, not mocks. Browser tests cover the journeys that matter most, and run against the built site, never the development server.
 - `HST-TST-3` **Keep `make check` independent of the outside world.** Its tests do not reach the internet, and do not depend on the date or on the order they run in. A test of a deployed site is a separate target.
 - `HST-TST-4` **Don't live with flaky tests.** A flaky test is fixed or removed within a week. Retrying it until it passes only hides the failure.
@@ -192,10 +192,10 @@ Reasons: [DEC-11](decisions/DEC-11.md).
 
 ## Review standard
 
-Reasons: [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](decisions/DEC-33.md), [DEC-36](decisions/DEC-36.md), [DEC-43](decisions/DEC-43.md).
+Reasons: [DEC-12](decisions/DEC-12.md), [DEC-28](decisions/DEC-28.md), [DEC-33](decisions/DEC-33.md), [DEC-36](decisions/DEC-36.md), [DEC-43](decisions/DEC-43.md), [DEC-45](decisions/DEC-45.md).
 
-- `HST-REV-1` **Have every software change reviewed by someone other than its author** before it reaches `main`. The reviewer is another person, or a separate coding agent that is told the change's purpose and nothing about how it was written. The one exception is a dependency update that merges automatically, where its required checks stand in for the review (`HST-TLG-42`).
-- `HST-REV-2` **Review what the change claims.** A claim that something was tested is checked by running it. The reviewer also checks that the change does what it says and has tests, and that names and structure are clear to someone new. Any new dependency is justified. User-facing changes come with documentation and an accessibility check. No personal data is logged, stored or sent anywhere unexpected.
+- `HST-REV-1` **Have every software change reviewed by someone other than its author** before it reaches `main`. The reviewer is another person, or a separate coding agent that is told the change's purpose and nothing about how it was written. The review is of the pull request's final commit, and a push after the review needs a new one. The one exception is a dependency update that merges automatically, where its required checks stand in for the review (`HST-TLG-42`).
+- `HST-REV-2` **Review what the change claims.** A claim that something was tested is checked by running it. The reviewer breaks what a new or changed test covers, in a copy of the work, and checks that the test fails. The reviewer also checks that the change does what it says and has tests, and that names and structure are clear to someone new. Any new dependency is justified. User-facing changes come with documentation and an accessibility check. No personal data is logged, stored or sent anywhere unexpected.
 - `HST-REV-3` **Have a person read the riskiest changes.** A person should also read these before they reach `main`:
   - security fixes, other than dependency updates that merge automatically;
   - changes to CI permissions, deployment, releases or the handling of secrets;
@@ -215,10 +215,10 @@ For a repository that defines a coding agent to review work, these names are rec
 These rules are for a repository that defines a coding agent to review work:
 
 - `HST-REV-5` **An agent's definition says what its verdict means**: whether a merge waits for it, and what the agent writes and where. The repository's instruction files name the gate, the agent whose approval is the review that `HST-REV-1` asks for. The gate should be called `engineer-review`. Whatever its name, it checks what `HST-REV-2` asks, or checks that another agent did.
-- `HST-REV-7` **A review agent returns one of two verdicts**, APPROVE or REQUEST CHANGES, with no conditional approval. REQUEST CHANGES names a finding that blocks, or the evidence that is missing.
+- `HST-REV-7` **A review agent returns one of two verdicts**, APPROVE or REQUEST CHANGES, with no conditional approval. REQUEST CHANGES names a finding that blocks, or the evidence that is missing. Either verdict comes with what the agent ran, and what it did not check. A limit never covers what `HST-REV-2` asks for: that is missing evidence.
 - `HST-REV-8` **A review agent only reviews.** It starts with no memory of how the work was written. It never commits and never merges. It should change nothing apart from its own report, and the gate may also record its verdict, such as in a commit status.
 
-*Checked by: a required check on `main`, where the repository records the reviewer's verdict as one. Where it does not, nothing checks that the review happened. Nothing checks that a person has read the riskiest changes.*
+*Checked by: a required check on `main`, where the repository records the reviewer's verdict on the reviewed commit as one. Where it does not, nothing checks that the review happened. Nothing checks that a person has read the riskiest changes.*
 
 ## Coding agent standard
 
