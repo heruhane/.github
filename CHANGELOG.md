@@ -12,8 +12,8 @@ Changed five rules, each of which now asks more.
 
 - `HST-REV-1` says that the review is of the pull request's final commit. A push after the review needs a new one.
 - `HST-TST-1` asks that each new or changed test fails when the behaviour it covers is broken. It asked this only of the test for a bug fix.
-- `HST-REV-2` has the reviewer break the code that a new or changed test covers, and check that the test fails.
-- `HST-REV-7` asks that either verdict comes with what the agent ran, and what it did not check.
+- `HST-REV-2` has the reviewer break what a new or changed test covers, in a copy of the work, and check that the test fails.
+- `HST-REV-7` asks that either verdict comes with what the agent ran, and what it did not check. A limit never covers what `HST-REV-2` asks for.
 - `HST-CTG-10` asks a pull request's description to say what was run to check the change, and what was not checked.
 
 Changed two rules, each of which now asks less.

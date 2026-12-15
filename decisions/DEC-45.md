@@ -19,7 +19,7 @@ codified_in: STANDARDS.md, Contributing standard; Rules; Testing standard; Revie
 **Decided.** Seven rules change, so that an approval means what it says, at a cost the organisation can pay. No rule is added or retired, and no tool changes.
 
 - **`HST-REV-1`** says which commit a review covers: the pull request's final commit. A push after the review needs a new one.
-- **`HST-TST-1`** asks that each new or changed test fails when the behaviour it covers is broken. **`HST-REV-2`** has the reviewer break that code, and check that the test fails.
+- **`HST-TST-1`** asks that each new or changed test fails when the behaviour it covers is broken. **`HST-REV-2`** has the reviewer break what the test covers, in a copy of the work, and check that the test fails.
 - **`HST-REV-7`** asks that either verdict comes with what the agent ran, and what it did not check. **`HST-CTG-10`** asks the same of a pull request's description.
 - **`HST-CTG-12`** lets any pull request merge while its branch is behind `main`. **`HST-TLG-20`** no longer says that branch protection should require an up-to-date branch.
 
@@ -31,9 +31,9 @@ Five of the rules ask more than they did. `HST-CTG-12` and `HST-TLG-20` ask less
 - **A test could check nothing.** `HST-TST-1` asked a bug fix for a test that fails without the fix. It asked new behaviour only for "tests". `HST-TLG-16` sets a coverage floor. A test that runs the code and asserts nothing meets both. An author who is held to a floor, and above all an agent, is the likeliest to write one.
 - **Every APPROVE read the same,** whether the reviewer had run everything or very little.
 
-**`HST-REV-1`: the review is of the final commit.** The reviewed commit is the one that merges. Where a repository records the verdict as a required check on that commit, GitHub checks this: a new commit has no verdict, and cannot merge until it has one. The rule has no exception for a small push. Who would decide that a push was small enough is the author, and the rule exists because the author is not the reviewer.
+**`HST-REV-1`: the review is of the final commit.** The reviewed commit is the head of the branch that merges. The review covers the branch, and not its combination with a newer `main`. CI checks that combination after the merge, and only CI does. Where a repository records the verdict as a required check on that commit, GitHub checks this: a new commit has no verdict, and cannot merge until it has one. The rule has no exception for a small push. Who would decide that a push was small enough is the author, and the rule exists because the author is not the reviewer.
 
-**`HST-TST-1` and `HST-REV-2`: a test must be able to fail.** A test is evidence only if it fails when the code is wrong. The surest way to learn that is to make the code wrong and run the test. So the reviewer does that, in a copy of the work, for the code that each new or changed test covers.
+**`HST-TST-1` and `HST-REV-2`: a test must be able to fail.** A test is evidence only if it fails when the code is wrong. The surest way to learn that is to make the code wrong and run the test. So the reviewer does that for whatever each new or changed test covers: code, data or configuration. The break is made in a copy of the work, so that it can never be committed (`HST-REV-8`).
 
 The check is the reviewer's and not the author's. The usual advice is that an author watches each test fail before writing the code. That is a good habit, but nobody can check afterwards that an author kept it. A reviewer can break the code of any change, however it was written. One repository's review agent already does this.
 
@@ -41,7 +41,7 @@ No tool is added. A mutation testing tool would break the code automatically, an
 
 **`HST-REV-7` and `HST-CTG-10`: say what was checked, and what was not.** A reader of a review should know what stands behind the verdict. So the agent says what it ran, and what it did not check. The author does the same in the description. `HST-REV-2` already has the reviewer check what a change claims, and now the description says what to check.
 
-A stated limit is not a conditional approval. Where the reviewer could not check something that `HST-REV-2` asks for, the verdict is still REQUEST CHANGES, for missing evidence. The limits are for what lies beyond that, such as a check that needs a deployed site.
+A stated limit is not a conditional approval, and `HST-REV-7` says so. Where the reviewer could not check something that `HST-REV-2` asks for, the verdict is still REQUEST CHANGES, for missing evidence. The limits are for what lies beyond that, such as a check that needs a deployed site.
 
 A review's findings are not sorted into kinds, such as defect, risk and improvement. The two verdicts, and "a finding that blocks", already say what a reader needs to know.
 
@@ -55,11 +55,11 @@ What the rule bought was a check of the merged result before it reached `main`. 
 - **A site deploys only from a commit whose CI passed** (`HST-TLG-20`), so a break is found before it is served.
 - **Git catches overlap in the text.** A branch that conflicts with `main` cannot merge until it is updated.
 
-What is left is two changes that each pass alone and fail together. That is rare, and the run on `main` finds it. The rule then says what to do: fix `main` before merging anything else.
+What is left is two changes that each pass alone and fail together. How often that happens is not known. It is likelier for changes to code than for dependency updates, and likelier when several pull requests are open at once. The owner accepted it, to save the runs and the reviews. The run on `main` finds a break that the checks can see, and the rule then says what to do: fix `main` before merging anything else. A wrong result that passes every check is found by nobody.
 
 A branch is still updated in two cases. The first is a conflict. The second is where `main` has changed something the change relies on, such as a function it calls or a check it must pass. The author judges the second. Either update is a push, so the review is done again, on a commit that does hold something new.
 
-**`HST-TLG-20`.** The rule said that branch protection should require a branch to be up to date before it merges. That default is removed. A repository may still turn the setting on, or use a merge queue, where it judges that a broken `main` would cost more than the extra runs.
+**`HST-TLG-20`.** The rule said that branch protection should require a branch to be up to date before it merges. That default is removed. A repository may still turn the setting on, where it judges that a broken `main` would cost more than the extra runs.
 
 **An alternative for the update, which was not taken.** The gate could confirm that a push brought in nothing but `main`, and record its verdict again without a full review. That saves the review. It still costs the CI run, and it adds a second, lighter kind of review that each repository would have to define.
 
@@ -98,8 +98,8 @@ This has four costs:
 **Obligations.**
 
 - **Review the final commit of each pull request,** and review again after any push.
-- **Break the code that each new or changed test covers,** as the reviewer, and check that the test fails.
+- **Break what each new or changed test covers,** as the reviewer and in a copy of the work, and check that the test fails.
 - **Say in each review report what was run, and what was not checked.**
 - **Say in each pull request's description what was run to check the change, and what was not checked.**
 - **Fix `main` before merging anything else** when CI fails on it.
-- **Keep `STANDARDS.md` within 65,536 bytes.** It is 43,189 bytes at this version.
+- **Keep `STANDARDS.md` within 65,536 bytes.** It is 43,277 bytes at this version.
