@@ -4,7 +4,7 @@ title: "A site that will never be public is served from one hostname kept for pr
 date: 2026-12-15
 topics: sites, security, privacy
 holding: "A site that its repository has decided will never be public is served from the organisation's hostname for private sites, at a path named for its repository. One Cloudflare Access application covers that whole hostname and admits nobody, and each site there has an application of its own. The standards do not name the hostname, and a private repository records it. A site that may become public later is served at the address it will then have, behind Access until it launches. A private site has no workers.dev or preview address, and its deploy checks, before and after deploying, that Access itself refuses a request without sign-in to each of its routes. A private site admits named people, each by their own account or exact email address, through the one identity provider its decision names. A service token may admit CI."
-amended_by:
+amended_by: DEC-47
 superseded_by:
 amends: DEC-15
 supersedes:
