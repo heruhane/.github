@@ -4,6 +4,19 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-17.1
+
+The hostname for private sites may have a homepage at its root, and a private site's deploy checks which Access application refuses a request ([DEC-47](decisions/DEC-47.md)). No rule was added or retired.
+
+Changed two rules of the site standard.
+
+- `HST-WEB-12` lets the hostname's root hold a homepage: one page on a route for the root alone, built by the private repository that records the hostname. The application that covers the whole hostname then admits the homepage's readers, where it admitted nobody. It still admits nobody where there is no homepage. The rule asks two new things of every private site. Its configuration records its application's audience tag. Its deploy checks that the refusal of each route names that application. On the hostname for private sites, the deploy also checks which application refuses a path that no site uses. For the homepage it is its own, and for a site at a path it is another.
+- `HST-WEB-13` asks two new things. The homepage admits only people who may read every site on the hostname, and a decision of the repository that builds it names them. After a change to whom an application admits, its existing tokens are revoked.
+
+The site standard's "Checked by" line now names the application that refuses a request, and says that nothing checks that tokens were revoked.
+
+A repository that moves to this version and serves a private site checks itself against both rules. It records its application's audience tag, and adds the comparison to its deploy's check. It reads again any exception it has to `HST-WEB-12`: one that lets the hostname's application admit the readers of a homepage ends with the move, once the repository meets the rule as it now stands.
+
 ## 2026-12-15.2
 
 A site that will never be public is served from one hostname kept for private sites, behind Cloudflare Access, and every private site admits only named people ([DEC-46](decisions/DEC-46.md)). No rule was changed or retired.
