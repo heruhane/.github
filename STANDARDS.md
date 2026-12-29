@@ -1,5 +1,5 @@
 ---
-version: 2026-12-17.1
+version: 2026-12-29.1
 ---
 
 # heruhane engineering standards
@@ -38,7 +38,7 @@ It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/
 
 ```yaml
 ---
-target-version: 2026-12-17.1
+target-version: 2026-12-29.1
 ---
 ```
 
@@ -123,7 +123,7 @@ For a job with no tool named here, a repository chooses its own tool by a decisi
 
 ### Rules
 
-Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md), [DEC-45](decisions/DEC-45.md).
+Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md), [DEC-45](decisions/DEC-45.md), [DEC-48](decisions/DEC-48.md).
 
 #### Installing and pinning
 
@@ -175,9 +175,9 @@ A repository with code should have a development container, so that a new contri
 
 - `HST-TLG-29` **Set it up with `make setup`**, so that a container, a contributor's machine and CI install the same tools the same way. It installs the Git hooks, can be run again safely, and leaves `make check` passing.
 - `HST-TLG-31` **Pin what the image is built from.** Build from a Dockerfile, which Dependabot can update, and name the base image's exact version. Lock any development container features. Verify anything downloaded directly against a checksum in the Dockerfile.
-- `HST-TLG-38` **Keep secrets out of the image, out of Git and out of the working tree.** Commit a `.env.example` that names each secret, with no values. The container reads the values from a file that should be outside the working tree, which the person's own command fills (`HST-SEC-6`). The repository names no password manager, and the container opens without the secrets.
+- `HST-TLG-38` **Keep secrets out of the image, out of Git and out of the working tree.** Commit a `.env.example` that names each secret the container reads, with no values. The container reads the values from a file that should be outside the working tree, which the person's own command fills (`HST-SEC-6`). The repository names no password manager, and the container opens without the secrets. Give the container only the secrets that everyday work in it needs, and never a production credential: one that can itself change a hosting account, a package registry or a live service. A GitHub token for pull requests and issues may stay. When a person needs a production credential, their own command passes it to that one task, on their own machine and outside the container. It should write the value to no file ([DEC-48](decisions/DEC-48.md)).
 
-*Checked by: the Git hooks and CI, which run the `make` targets, a scheduled workflow for the audit, and branch protection for updates that merge automatically. Nothing checks that an audit is resolved and its fix released within a week, that an ignored advisory is looked at again, or that a runtime is moved within six months.*
+*Checked by: the Git hooks and CI, which run the `make` targets, a scheduled workflow for the audit, and branch protection for updates that merge automatically. Nothing checks that an audit is resolved and its fix released within a week, that an ignored advisory is looked at again, that a runtime is moved within six months, or that a container holds only the secrets `.env.example` names.*
 
 ## Testing standard
 

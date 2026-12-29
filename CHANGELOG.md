@@ -4,6 +4,18 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-29.1
+
+A development container holds only the secrets that everyday work needs, and no production credential ([DEC-48](decisions/DEC-48.md)). No rule was added or retired.
+
+Changed one rule of the tooling standard, which now asks more.
+
+- `HST-TLG-38` says which secrets a container may be given, where it said only how they reach it. A production credential stays out: one that can itself change a hosting account, a package registry or a live service. A GitHub token for everyday work may stay. When a person needs a production credential, such as to roll a site back, their own command passes it to that one task, on their own machine and outside the container. It should write the value to no file. `.env.example` names each secret the container reads, and the reviewer checks those names.
+
+The tooling standard's "Checked by" line now says that nothing checks that a container holds only the secrets `.env.example` names.
+
+A repository that moves to this version checks which secrets its container reads. If one is a production credential, it first checks that a person can still roll back, and deploy while CI is down, from the provider's dashboard or their own machine. It then removes the name from `.env.example` and the container's configuration, and updates its documentation. DEC-48 says why a person runs such a task from a fresh clone, and not from their usual checkout. Each person takes the value out of the file that fills their container, and creates the container again. The credential is then renewed, because a copy may already have been taken. Removing the value from a container does not affect CI's own copy. Renewing it does, if CI holds the same one, so CI gets the new value before the old one is deleted.
+
 ## 2026-12-17.1
 
 The hostname for private sites may have a homepage at its root, and a private site's deploy checks which Access application refuses a request ([DEC-47](decisions/DEC-47.md)). No rule was added or retired.

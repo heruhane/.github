@@ -4,7 +4,7 @@ title: "Developer secrets are kept in a password manager, and stay out of the wo
 date: 2026-12-08
 topics: tooling, security, process
 holding: "A developer secret, such as a person's GitHub or Cloudflare token, is kept in that person's password manager. No file that a person maintains by hand holds its value. The person's own command reads it, and fills a file that a development container reads when it is created. That file should be outside the working tree, and the repository creates it empty when it is missing, so the container opens without the secrets. A repository names no password manager, apart from a private record that only a private repository may hold. Every token expires and has the fewest permissions that work, and the organisation's owners decide which repositories it reaches. A coding agent never runs a command that reads a password manager. The standards name no product."
-amended_by:
+amended_by: DEC-48
 superseded_by:
 amends: DEC-13, DEC-18, DEC-25
 supersedes:
