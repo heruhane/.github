@@ -4,6 +4,16 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-29.1
+
+A development container holds only the secrets that everyday work needs, and no production credential ([DEC-48](decisions/DEC-48.md)). No rule was added or retired.
+
+Changed one rule of the tooling standard, which now asks more.
+
+- `HST-TLG-38` says which secrets a container may be given, where it said only how they reach it. A production credential stays out: a token that can directly change a hosting account, a package registry or a live service. When a person needs one, such as to roll a site back, their own command passes it to that one task on their own machine, and should write it to no file. A GitHub token for everyday work may stay. The reviewer checks the names in `.env.example`.
+
+A repository that moves to this version checks which secrets its container reads. If one is a production credential, it first checks that a person can do without it there, from their own machine or the provider's dashboard. It then removes the name from `.env.example` and the container's configuration, and updates its documentation. Each person takes the value out of the file that fills their container, and creates the container again. CI's own copy is not affected.
+
 ## 2026-12-17.1
 
 The hostname for private sites may have a homepage at its root, and a private site's deploy checks which Access application refuses a request ([DEC-47](decisions/DEC-47.md)). No rule was added or retired.
