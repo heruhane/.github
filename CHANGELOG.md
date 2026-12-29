@@ -10,9 +10,11 @@ A development container holds only the secrets that everyday work needs, and no 
 
 Changed one rule of the tooling standard, which now asks more.
 
-- `HST-TLG-38` says which secrets a container may be given, where it said only how they reach it. A production credential stays out: a token that can directly change a hosting account, a package registry or a live service. When a person needs one, such as to roll a site back, their own command passes it to that one task on their own machine, and should write it to no file. A GitHub token for everyday work may stay. The reviewer checks the names in `.env.example`.
+- `HST-TLG-38` says which secrets a container may be given, where it said only how they reach it. A production credential stays out: one that can itself change a hosting account, a package registry or a live service. A GitHub token for everyday work may stay. When a person needs a production credential, such as to roll a site back, their own command passes it to that one task, on their own machine and outside the container. It should write the value to no file. `.env.example` names each secret the container reads, and the reviewer checks those names.
 
-A repository that moves to this version checks which secrets its container reads. If one is a production credential, it first checks that a person can do without it there, from their own machine or the provider's dashboard. It then removes the name from `.env.example` and the container's configuration, and updates its documentation. Each person takes the value out of the file that fills their container, and creates the container again. CI's own copy is not affected.
+The tooling standard's "Checked by" line now says that nothing checks that a container holds only the secrets `.env.example` names.
+
+A repository that moves to this version checks which secrets its container reads. If one is a production credential, it first checks that a person can still roll back, and deploy while CI is down, from the provider's dashboard or their own machine. It then removes the name from `.env.example` and the container's configuration, and updates its documentation. DEC-48 says why a person runs such a task from a fresh clone, and not from their usual checkout. Each person takes the value out of the file that fills their container, and creates the container again. The credential is then renewed, because a copy may already have been taken. Removing the value from a container does not affect CI's own copy. Renewing it does, if CI holds the same one, so CI gets the new value before the old one is deleted.
 
 ## 2026-12-17.1
 
