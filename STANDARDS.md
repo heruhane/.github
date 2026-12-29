@@ -123,7 +123,7 @@ For a job with no tool named here, a repository chooses its own tool by a decisi
 
 ### Rules
 
-Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md), [DEC-45](decisions/DEC-45.md).
+Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](decisions/DEC-33.md), [DEC-34](decisions/DEC-34.md), [DEC-42](decisions/DEC-42.md), [DEC-44](decisions/DEC-44.md), [DEC-45](decisions/DEC-45.md), [DEC-48](decisions/DEC-48.md).
 
 #### Installing and pinning
 

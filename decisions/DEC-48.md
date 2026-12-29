@@ -3,7 +3,7 @@ id: DEC-48
 title: "A development container holds only the secrets that everyday work needs, and no production credential"
 date: 2026-12-29
 topics: tooling, security
-holding: "A development container is given only the secrets that everyday work in it needs. A production credential, which is one that can itself change a hosting account, a package registry or a live service, stays out of it. A GitHub token for everyday work may stay. When a person needs one, such as to roll a site back, their own command reads it from their password manager and passes it to that one task on their own machine and outside the container, or they use the provider's dashboard. The command should write the value to no file. CI keeps its own copy, as an environment secret or through OIDC. A credential that a container has held is renewed."
+holding: "A development container is given only the secrets that everyday work in it needs. A production credential, which is one that can itself change a hosting account, a package registry or a live service, stays out of it. A GitHub token for everyday work may stay. When a person needs a production credential, such as to roll a site back, their own command reads it from their password manager and passes it to that one task on their own machine and outside the container, or they use the provider's dashboard. The command should write the value to no file. CI keeps its own copy, as an environment secret or through OIDC. A production credential that a container has held is renewed."
 amended_by:
 superseded_by:
 amends: DEC-34
@@ -28,7 +28,7 @@ The cost of removing it is small. Where CI deploys and releases with its own cop
 
 **What counts as a production credential.** It is one that can itself change a hosting account, a package registry or a live service. Signing in to a provider from inside the container stores the same kind of credential there, so nobody does that either. A token for a separate test account, which can reach nothing live, is not one. A repository whose everyday work does need a production credential records an [exception](../STANDARDS.md#exceptions).
 
-**A GitHub token may stay.** People and agents use it all day, for pull requests and issues. It does not change the live service itself, but it is not harmless. In a repository that releases from CI, a token that can merge, or push a release tag, can start a deployment. That path leaves a history on GitHub. Branch protection covers a merge, but not a new tag, and it holds only where the token cannot change settings or workflows. A repository can narrow the path by limiting who creates release tags, or by requiring a person's approval on the environment that deploys. This decision accepts the risk that is left, and does not remove it. `HST-SEC-6` still asks that the token expires and has the fewest permissions that work.
+**A GitHub token may stay.** People and agents use it all day, for pull requests and issues. It does not change the live service itself, but it is not harmless. In a repository that releases from CI, a token that can merge, or push a release tag, can start a deployment. That path leaves a history on GitHub. Branch protection covers a merge, but not a new tag, and it holds only where the token cannot change settings or workflows. A repository can narrow the path by limiting who creates release tags, or by requiring a person's approval on the environment that deploys. GitHub offers that approval for a private repository only on some plans. A token acts as its owner, so either limit works only if that token cannot meet it. This decision accepts the risk that is left, and does not remove it. `HST-SEC-6` still asks that the token expires and has the fewest permissions that work.
 
 **How a person uses one.** Their own command reads the credential from their password manager, and passes it to one task, on their own machine. Many password managers have a command that does this through the environment of a single process, so the value should reach no file. A person starts it, and never an agent (`HST-AGT-6`). So an agent can no longer deploy or roll back by hand, and asks a person.
 
@@ -42,6 +42,8 @@ The cost of removing it is small. Where CI deploys and releases with its own cop
 1. clones the repository afresh from GitHub, into a folder that no container mounts, at a commit on `main` or a release's tag;
 2. installs the tools, and builds what they can, before the credential is passed;
 3. runs the one task, in a terminal that no agent shares, and closes that terminal afterwards.
+
+This closes the direct route, and not every route. Using Git in the usual checkout on the person's machine can already have run code from the container there. That code could have changed the person's own settings, which a fresh clone also obeys. So the provider's dashboard comes first.
 
 **What checks this.** `.env.example` names each secret the container reads, so the reviewer can see a production credential there. Nothing checks what a person's own file holds beyond those names, or whether someone has signed in to a provider inside the container.
 
