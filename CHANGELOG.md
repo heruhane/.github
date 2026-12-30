@@ -4,6 +4,16 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-30.1
+
+An alert with no fixed version is not dismissed until someone has checked whether the dependency can be removed. No rule was added or retired.
+
+Changed one rule of the security standard, which now asks more.
+
+- `HST-SEC-5` adds a step before an alert is dismissed. Where an advisory names no fixed version, a newer release of the package that depends on the vulnerable one may have replaced or dropped it. Updating that package then removes the vulnerable one. Dependabot does not suggest this, because it looks for a fixed version of the vulnerable package itself.
+
+As before, nothing checks how an alert is resolved. A repository that moves to this version has nothing to change in its files. It follows the new step from its next alert.
+
 ## 2026-12-29.1
 
 A development container holds only the secrets that everyday work needs, and no production credential ([DEC-48](decisions/DEC-48.md)). No rule was added or retired.
