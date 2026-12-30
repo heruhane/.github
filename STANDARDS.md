@@ -1,5 +1,5 @@
 ---
-version: 2026-12-29.1
+version: 2026-12-30.1
 ---
 
 # heruhane engineering standards
@@ -38,7 +38,7 @@ It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/
 
 ```yaml
 ---
-target-version: 2026-12-29.1
+target-version: 2026-12-30.1
 ---
 ```
 
@@ -302,7 +302,7 @@ Reasons: [DEC-18](decisions/DEC-18.md), [DEC-31](decisions/DEC-31.md), [DEC-33](
 - `HST-SEC-2` **Keep two people able to recover everything.** At least two people have admin access to every repository, domain, hosting account and package. Recovery codes are kept in a shared password manager. A written note says who to contact if the lead maintainer becomes unavailable.
 - `HST-SEC-3` **Keep secrets out of the repository**, and out of issues and CI logs. Use GitHub environment secrets, and OIDC wherever a provider supports it. If a secret leaks, revoke it first and clean up afterwards. A secret pushed to a public repository has leaked, however quickly it is removed.
 - `HST-SEC-4` **Validate data from outside the program** at the boundary, before anything relies on it. That covers files, API responses and `localStorage` as well as user input.
-- `HST-SEC-5` **Turn on dependency alerts in every repository**: the dependency graph, Dependabot alerts and security updates, and malware alerts where GitHub offers them. An alert is resolved within a week, by updating the dependency or by dismissing the alert with the reason. A malware alert is acted on at once: remove the package, and treat every secret it could have read as leaked.
+- `HST-SEC-5` **Turn on dependency alerts in every repository**: the dependency graph, Dependabot alerts and security updates, and malware alerts where GitHub offers them. An alert is resolved within a week, by updating the dependency or by dismissing the alert with the reason. Where an advisory names no fixed version, check whether a newer release of the package that depends on it has replaced or dropped it, before dismissing the alert. A malware alert is acted on at once: remove the package, and treat every secret it could have read as leaked.
 - `HST-SEC-6` **Keep developer secrets in a password manager.** A developer secret is a token a person uses from their own machine. Each person keeps their own. No file that a person maintains by hand holds its value: their own command reads it from the password manager when it is needed. Every token expires, and has the fewest permissions that work. A value that an AI tool or a log has seen has leaked.
 
 *Checked by: GitHub, which checks that its accounts have two-factor authentication, but not which kind. The standard file checks and secret scanning look for secrets. Nothing checks accounts held elsewhere, that two people can recover everything, that alerts are resolved in time, or where a person keeps a token.*
