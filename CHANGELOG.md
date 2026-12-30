@@ -4,6 +4,16 @@ Each entry says what changed in one version of [`STANDARDS.md`](STANDARDS.md), w
 
 A repository that moves to a newer version reads every entry after its current version ([Adopting the standards](STANDARDS.md#adopting-the-standards)).
 
+## 2026-12-30.2
+
+A correction to how one rule describes a package. No rule was added or retired, and none asks for anything new.
+
+Changed one rule of the tooling standard.
+
+- `HST-TLG-24` says that actionlint is pinned through the `actionlint-py` package, where it said wheel. The newest release on PyPI, 1.7.12.25, has a source distribution and no wheel.
+
+A repository that follows version 2026-12-30.1 already follows this one.
+
 ## 2026-12-30.1
 
 An alert with no fixed version is not dismissed until someone has checked whether the dependency can be removed. No rule was added or retired.

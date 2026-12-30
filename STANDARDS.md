@@ -1,5 +1,5 @@
 ---
-version: 2026-12-30.1
+version: 2026-12-30.2
 ---
 
 # heruhane engineering standards
@@ -38,7 +38,7 @@ It also says where it stands in its own `docs/STANDARDS.md` ([DEC-38](decisions/
 
 ```yaml
 ---
-target-version: 2026-12-30.1
+target-version: 2026-12-30.2
 ---
 ```
 
@@ -156,7 +156,7 @@ Reasons: [DEC-10](decisions/DEC-10.md), [DEC-25](decisions/DEC-25.md), [DEC-33](
 
 - `HST-TLG-22` **Pin GitHub Actions to a full commit SHA**, with the version in a comment after it.
 - `HST-TLG-23` **Give workflows only the permissions they need.** Set `permissions: contents: read` at the top of every workflow, and grant more to a single job only when it needs it. Check out with `persist-credentials: false` unless a later step pushes.
-- `HST-TLG-24` **Lint the CI workflows** with actionlint, in the commit stage and in CI, pinned through the `actionlint-py` wheel.
+- `HST-TLG-24` **Lint the CI workflows** with actionlint, in the commit stage and in CI, pinned through the `actionlint-py` package.
 - `HST-TLG-25` **Wait before installing a new release.** pnpm's `minimumReleaseAge` is a day or longer, with `trustPolicy: no-downgrade`. Dependabot has a `cooldown` in every ecosystem, of at least three days and never shorter than pnpm's wait. It should be seven. The only release exempted is a fix that `HST-TLG-21` allows.
 - `HST-TLG-26` **Allow install scripts by name.** pnpm runs only the install scripts that `pnpm-workspace.yaml` lists.
 - `HST-TLG-27` **Update weekly, in groups.** Dependabot covers every ecosystem the repository uses, including GitHub Actions and container images. It should check weekly, and checks at least monthly. It groups minor and patch updates into one pull request for each ecosystem, and gives each major update its own.
